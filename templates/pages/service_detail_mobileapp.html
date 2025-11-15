@@ -1,0 +1,1154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Best Mobile App Development Services India USA - Native iOS Android, Cross-Platform Flutter React Native. 7-Stage Lifecycle, Enterprise Security, ASO Optimization. Get free consultation.">
+    <meta name="keywords"
+        content="mobile app development, iOS app development, Android app development, Flutter development, React Native, cross-platform app development, native app development, app development cost, ASO, mobile app design, enterprise app development">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="author" content="WebsiteExpress IT Solution">
+    <meta name="copyright" content="WebsiteExpress IT Solution">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7">
+    <meta name="geo.position" content="22.7196;75.8577">
+    <meta property="og:title"
+        content="Mobile App Development Services India USA - iOS Android, Flutter | WebsiteExpress">
+    <meta property="og:description"
+        content="Professional mobile app development with 7-stage lifecycle, enterprise security, ASO optimization. Native & Cross-Platform development for India & USA.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/websiteexpresslogo.gif">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mobile App Development - iOS Android, Flutter, React Native">
+    <meta name="twitter:description"
+        content="Best Mobile App Agency India USA. Expert development, enterprise security, App Store optimization.">
+    <link rel="canonical" href="https://yourwebsite.com/mobile-app-development/">
+    <link rel="icon" type="image/gif" href="images/websiteexpresslogo.gif">
+    <link rel="apple-touch-icon" href="images/websiteexpresslogo.gif">
+    <link rel="alternate" hreflang="en" href="https://yourwebsite.com/mobile-app-development/">
+    <link rel="alternate" hreflang="en-IN" href="https://yourwebsite.com/mobile-app-development/">
+    <link rel="alternate" hreflang="en-US" href="https://yourwebsite.com/mobile-app-development/">
+    <title>Mobile App Development Services India USA - iOS Android, Flutter, React Native | WebsiteExpress</title>
+
+    <!-- Favicon And Images -->
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/websiteexpresslogo.gif' %}" />
+    <link rel="icon" type="image/gif" sizes="32x32" href="{% static 'images/websiteexpresslogo.gif' %}" />
+    <link rel="icon" type="image/gif" sizes="16x16" href="{% static 'images/websiteexpresslogo.gif' %}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/websiteexpresslogo.gif' %}" />
+    <link rel="manifest" href="{% static 'images/websiteexpresslogo.gif' %}" />
+    <meta name="theme-color" content="#00fffc" />
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"LocalBusiness",
+      "name":"WebsiteExpress IT Solution - Mobile App Development",
+      "image":"images/websiteexpresslogo.gif",
+      "description":"Professional mobile app development services with native iOS/Android and cross-platform Flutter/React Native for India and USA markets",
+      "url":"https://yourwebsite.com",
+      "telephone":"+91-70007-48316",
+      "address":{"@type":"PostalAddress","streetAddress":"Your Address","addressLocality":"Indore","addressRegion":"Madhya Pradesh","postalCode":"452001","addressCountry":"IN"},
+      "areaServed":[{"@type":"Country","name":"India"},{"@type":"Country","name":"United States"}],
+      "priceRange":"₹80000-3500000",
+      "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"180"}
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"Service",
+      "name":"Mobile App Development",
+      "description":"Comprehensive mobile app development services including iOS, Android, Flutter, React Native, enterprise apps, e-commerce apps, gaming, SaaS applications for India and USA",
+      "provider":{"@type":"LocalBusiness","name":"WebsiteExpress IT Solution"},
+      "areaServed":["IN","US"],
+      "hasOfferCatalog":{"@type":"OfferCatalog","name":"Mobile App Development Services","itemListElement":[
+        {"@type":"Offer","name":"Basic Mobile App","price":"80000","priceCurrency":"INR"},
+        {"@type":"Offer","name":"Professional Mobile App","price":"180000","priceCurrency":"INR"},
+        {"@type":"Offer","name":"Enterprise Mobile App","price":"350000","priceCurrency":"INR"}
+      ]}
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"What is the difference between Native and Cross-Platform app development?","acceptedAnswer":{"@type":"Answer","text":"Native apps (iOS/Android) are built separately for each platform using Swift/Kotlin, offering superior performance but higher cost. Cross-platform apps (Flutter/React Native) use a single codebase for both platforms, reducing cost by 40% while maintaining near-native performance."}},
+        {"@type":"Question","name":"How long does it take to develop a mobile app?","acceptedAnswer":{"@type":"Answer","text":"Basic apps take 2-3 months, professional apps 3-6 months, and enterprise apps 6-12 months. Timeline depends on features, complexity, and platform choice."}},
+        {"@type":"Question","name":"What is ASO (App Store Optimization)?","acceptedAnswer":{"@type":"Answer","text":"ASO is the equivalent of SEO for mobile apps. It involves optimizing app title, description, keywords, screenshots, and reviews to increase visibility and downloads on Apple App Store and Google Play Store."}}
+      ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: #00fffc;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00fffc;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 252, .3);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 252, .8);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 255, 252, 0);
+            }
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 252, .1);
+            animation: scan 5s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            grid-column: 1/-1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 252, .3);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .2rem;
+            background: linear-gradient(to right, #00fffc, #0084ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 252, 0.5));
+        }
+
+        .back-btn {
+            background: rgba(0, 255, 252, .1);
+            border: 1px solid rgba(0, 255, 252, .3);
+            color: #00fffc;
+            padding: .8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all .3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 255, 252, .2);
+            box-shadow: 0 0 15px rgba(0, 255, 252, .4);
+            transform: translateX(-5px);
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            max-height: calc(100vh-40px);
+            padding: 2rem 1rem;
+            background: rgba(0, 20, 30, .6);
+            border: 1px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            overflow-y: auto;
+        }
+
+        .sidebar h4 {
+            color: #00ff41;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(0, 255, 65, .3);
+            padding-bottom: .5rem;
+        }
+
+        .sidebar-nav-item {
+            display: block;
+            padding: .7rem 0 .7rem 1rem;
+            cursor: pointer;
+            transition: all .3s;
+            border-left: 3px solid transparent;
+            text-decoration: none;
+            color: rgba(255, 255, 255, .7);
+        }
+
+        .sidebar-nav-item:hover,
+        .sidebar-nav-item.active {
+            color: #00fffc;
+            border-left-color: #00fffc;
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            min-height: 100vh;
+        }
+
+        .page-hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            animation: heroGlow 4s ease-in-out infinite;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 252, .05) 0%, transparent 70%);
+            animation: heroRotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes heroGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 255, 252, .3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 252, .5);
+            }
+        }
+
+        @keyframes heroRotate {
+            0% {
+                transform: rotate(0);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .page-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41, #00fffc);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, .8);
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 252, .5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(0, 255, 252, .8);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #00fffc;
+            border: 2px solid #00fffc;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 252, .1);
+            box-shadow: 0 0 25px #00fffc;
+        }
+
+        .section {
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            transition: all .4s;
+        }
+
+        .section:hover {
+            border-color: #00fffc;
+            box-shadow: 0 0 30px rgba(0, 255, 252, .5);
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #00fffc;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(0, 255, 252, .5);
+        }
+
+        .blog-content h3 {
+            font-size: 1.6rem;
+            color: #00ff41;
+            margin: 1.5rem 0 .8rem;
+        }
+
+        .blog-content h4 {
+            font-size: 1.2rem;
+            color: #00fffc;
+            margin: 1rem 0 .6rem;
+        }
+
+        .blog-content p {
+            color: rgba(255, 255, 255, .9);
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .blog-content strong {
+            color: #00ff41;
+        }
+
+        .blog-content ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .blog-content ul li {
+            padding: .6rem 0 .6rem 2rem;
+            position: relative;
+            color: rgba(255, 255, 255, .9);
+        }
+
+        .blog-content ul li::before {
+            content: '▸';
+            color: #00ff41;
+            position: absolute;
+            left: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0, 255, 252, .05);
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+
+        table th {
+            padding: 1rem;
+            text-align: left;
+            color: #00fffc;
+            font-weight: 700;
+            background: rgba(0, 255, 252, .1);
+            border-bottom: 1px solid rgba(0, 255, 252, .2);
+        }
+
+        table td {
+            padding: .9rem 1rem;
+            border-bottom: 1px solid rgba(0, 255, 252, .1);
+            color: rgba(255, 255, 255, .9);
+        }
+
+        table tr:hover {
+            background: rgba(0, 255, 252, .08);
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .type-card {
+            background: rgba(0, 20, 30, .5);
+            border: 2px solid rgba(0, 255, 252, .2);
+            padding: 1.6rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all .3s;
+        }
+
+        .type-card:hover {
+            border-color: #0084ff;
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 132, 255, .4);
+        }
+
+        .type-icon {
+            font-size: 2.4rem;
+            margin-bottom: .6rem;
+            color: #0084ff;
+        }
+
+        .type-title {
+            font-size: 1.2rem;
+            color: #00fffc;
+            font-weight: 700;
+            margin-bottom: .6rem;
+        }
+
+        .type-description {
+            color: rgba(255, 255, 255, .85);
+            line-height: 1.6;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .pricing-card {
+            background: rgba(0, 20, 30, .7);
+            border: 3px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            padding: 1.6rem;
+            cursor: pointer;
+            position: relative;
+            transition: all .4s;
+        }
+
+        .pricing-card.featured {
+            border-color: #00fffc;
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(0, 255, 252, .3);
+        }
+
+        .pricing-card:hover {
+            border-color: #00ff41;
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 255, 65, .2);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(45deg, #00ff41, #00fffc);
+            color: #000;
+            padding: .4rem 1rem;
+            border-radius: 0 12px 0 12px;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        .pricing-tier {
+            font-size: 1.1rem;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: .5rem;
+        }
+
+        .pricing-amount {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #00fffc;
+            margin: .6rem 0;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: .8rem 0;
+        }
+
+        .pricing-features li {
+            padding: .5rem 0 .5rem 1.6rem;
+            position: relative;
+            color: rgba(255, 255, 255, .9);
+            border-bottom: 1px solid rgba(255, 255, 255, .03);
+        }
+
+        .pricing-features li::before {
+            content: '▸';
+            color: #00ff41;
+            position: absolute;
+            left: 0;
+        }
+
+        .form-section {
+            background: rgba(0, 5, 10, .7);
+            border: 2px solid #00fffc;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            animation: terminalGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes terminalGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 6px rgba(0, 255, 252, .3);
+            }
+
+            50% {
+                box-shadow: 0 0 18px rgba(0, 255, 252, .5);
+            }
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            color: #00ff41;
+            margin-bottom: .5rem;
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: .9rem;
+            background: rgba(0, 255, 252, .06);
+            border: 1px solid #00fffc;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Rajdhani', monospace;
+            transition: all .3s;
+        }
+
+        .form-textarea {
+            grid-column: 1/-1;
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: #00ff41;
+            background: rgba(0, 255, 65, .06);
+            box-shadow: 0 0 12px rgba(0, 255, 65, .2);
+            outline: none;
+        }
+
+        .form-submit {
+            grid-column: 1/-1;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: linear-gradient(45deg, #00ff41, #00fffc);
+            color: #000;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all .3s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(0, 255, 252, .5);
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                max-height: none;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .page-hero,
+            .section,
+            .form-section {
+                padding: 1.2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+    <div class="scan-line"></div>
+    <div class="custom-cursor">
+        <div class="cursor-pulse"></div>
+    </div>
+
+    <div class="content-wrapper">
+        <header class="header">
+            <h1 class="logo" id="logoContainer">Loading...</h1>
+            <a href="#" class="back-btn">← Back</a>
+        </header>
+
+        <nav class="sidebar" role="navigation">
+            <h4>Navigation</h4>
+            <div id="sidebarNav"></div>
+        </nav>
+
+        <main class="main-content">
+            <section class="page-hero" id="hero-section">
+                <h1 class="page-title">Mobile App Development: Build Your Revenue Channel</h1>
+                <p class="page-subtitle">Professional iOS, Android, Flutter & React Native Development for India & USA.
+                    7-Stage Lifecycle, Enterprise Security, App Store Optimization. Transform your idea into a
+                    profitable digital asset.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Get Free App Consultation</a>
+                    <a href="#strategy" class="btn btn-secondary">Read Full Guide</a>
+                </div>
+            </section>
+
+            <div id="contentSections"></div>
+            <div id="typesSection"></div>
+            <div id="pricingSection"></div>
+            <div id="contactSection"></div>
+        </main>
+    </div>
+
+    <script>
+        const pageData = {
+            logo: {
+                image: "{% static 'images/websiteexpresslogo.gif' %}",  // ./ add karo
+                text: "WebsiteExpress IT Solution – Mobile App Devlopment"
+            },
+            navigation: [
+                { label: "Intro", href: "#hero-section" },
+                { label: "Strategic Value", href: "#strategy" },
+                { label: "Native vs Cross", href: "#platform" },
+                { label: "7-Stage Lifecycle", href: "#lifecycle" },
+                { label: "App Types", href: "#types" },
+                { label: "Security & Tech", href: "#technical" },
+                { label: "Costing", href: "#costing" },
+                { label: "ROI Summary", href: "#roi" },
+                { label: "Pricing", href: "#pricing" },
+                { label: "Contact", href: "#contact" }
+            ],
+            sections: [
+                {
+                    id: "strategy",
+                    title: "Part 1: Strategic Value of Mobile App Development",
+                    content: `<p>A custom mobile app secures customer relationships, drives loyalty, and creates a direct 24/7 revenue channel. Your app becomes a permanent fixture on customer devices.</p>
+                    <table>
+                        <thead><tr><th>Strategic Advantage</th><th>Business Benefit</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Customer Loyalty</strong></td><td>Push Notifications create 3x higher engagement than email</td></tr>
+                            <tr><td><strong>Operational Efficiency</strong></td><td>Automate field operations, inventory, data collection</td></tr>
+                            <tr><td><strong>New Revenue Streams</strong></td><td>In-app purchases, subscriptions, targeted advertising</td></tr>
+                            <tr><td><strong>Data & Analytics</strong></td><td>Capture user behavior to optimize marketing spend</td></tr>
+                        </tbody>
+                    </table>
+                    <h3>Three Foundational Pillars:</h3>
+                    <ul>
+                        <li><strong>UI/UX Design:</strong> Intuitive user flow, speed, brand consistency guarantee high retention</li>
+                        <li><strong>Platform Architecture:</strong> Right technology ensures stability, performance, scalability</li>
+                        <li><strong>ASO (App Store Optimization):</strong> Equivalent to SEO for apps, essential for app discovery</li>
+                    </ul>`
+                },
+                {
+                    id: "platform",
+                    title: "Part 2: Native vs Cross-Platform Development",
+                    content: `<p>First critical decision: selecting the right development approach impacts cost, timeline, and performance.</p>
+                    <table>
+                        <thead><tr><th>Criterion</th><th>Native (iOS/Android)</th><th>Cross-Platform (Flutter/React)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Technology</td><td>Swift/Kotlin separate codebases</td><td>Flutter/React Native single codebase</td></tr>
+                            <tr><td>Performance</td><td><strong>Superior:</strong> Direct device access</td><td><strong>Near-Native:</strong> Excellent for business apps</td></tr>
+                            <tr><td>Cost & Timeline</td><td><strong>Highest cost, longest timeline</strong></td><td><strong>40% cost reduction, faster</strong></td></tr>
+                            <tr><td>Best For</td><td>Gaming, resource-intensive, high-security</td><td>E-commerce, B2B, utility apps</td></tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Recommendation:</strong> Native only for hardware-intensive apps. Cross-Platform for most businesses (best cost/quality balance).</p>`
+                },
+                {
+                    id: "lifecycle",
+                    title: "Part 3: 7-Stage Mobile App Development Lifecycle",
+                    content: `<p>Disciplined process minimizing risk, ensuring quality, guaranteeing business objectives achievement.</p>
+                    <table>
+                        <thead><tr><th>Stage</th><th>Action & Deliverables</th><th>Client Value</th></tr></thead>
+                        <tbody>
+                            <tr><td>1. Strategy & Scoping</td><td>Business analysis, competitor study, feasibility, monetization</td><td>Clear KPIs ensuring ROI</td></tr>
+                            <tr><td>2. UX/UI Design</td><td>Wireframes, flows, mockups, interactive prototypes</td><td>Test usability before coding</td></tr>
+                            <tr><td>3. Core Development</td><td>Frontend UI & Backend APIs per platform</td><td>Clean, scalable architecture</td></tr>
+                            <tr><td>4. API Integration</td><td>External services, payment gateways, CRM</td><td>Seamless secure data flow</td></tr>
+                            <tr><td>5. QA & Testing</td><td>Manual, automated, load testing, beta</td><td>Bug-free smooth launch</td></tr>
+                            <tr><td>6. Deployment & ASO</td><td>App Store listings, optimization, submission</td><td>Maximize discoverability</td></tr>
+                            <tr><td>7. Post-Launch Support</td><td>Monitoring, updates, OS compatibility</td><td>Long-term investment protection</td></tr>
+                        </tbody>
+                    </table>`
+                },
+                {
+                    id: "technical",
+                    title: "Part 4: Technical Deep Dive - Security & Scalability",
+                    content: `<p>Enterprise-grade technology ensuring fast, secure, scalable applications for millions of users.</p>
+                    <h3>Architecture & Scalability</h3>
+                    <ul>
+                        <li><strong>Microservices:</strong> Independent services prevent complete failure, enable rapid scaling</li>
+                        <li><strong>Serverless Computing:</strong> AWS Lambda/Firebase reduce costs, provide infinite scalability</li>
+                        <li><strong>Code Obfuscation:</strong> Protect IP and algorithms from reverse-engineering</li>
+                    </ul>
+                    <h3>Cybersecurity (Non-Negotiable)</h3>
+                    <ul>
+                        <li><strong>Data Encryption:</strong> Protect data at rest & in transit via SSL/TLS</li>
+                        <li><strong>API Key Protection:</strong> Secure handling prevents unauthorized access</li>
+                        <li><strong>OWASP Mobile Top 10:</strong> Industry highest security standards</li>
+                        <li><strong>GDPR/CCPA/HIPAA:</strong> Global data privacy compliance</li>
+                        <li><strong>Penetration Testing:</strong> Regular ethical hacking simulations</li>
+                    </ul>`
+                },
+                {
+                    id: "costing",
+                    title: "Part 5: Project Costing & Estimation",
+                    content: `<p>Mobile app development cost driven by functionality, platform choice, and external integrations.</p>
+                    <table>
+                        <thead><tr><th>Cost Driver</th><th>Description</th><th>Impact</th></tr></thead>
+                        <tbody>
+                            <tr><td>Functionality & Complexity</td><td>Custom logic, GPS tracking, ML integration</td><td><strong>Highest Impact</strong></td></tr>
+                            <tr><td>Platform Choice</td><td>Native vs Cross-Platform framework</td><td>Moderate Impact</td></tr>
+                            <tr><td>External Integration</td><td>APIs, ERP, biometric security</td><td>Moderate Impact</td></tr>
+                            <tr><td>Quality & Maintenance</td><td>QA cycles, post-launch support</td><td>Variable but Essential</td></tr>
+                        </tbody>
+                    </table>`
+                },
+                {
+                    id: "roi",
+                    title: "Part 6: ROI Summary - Your Return on Investment",
+                    content: `<p>Mobile app acts as your sophisticated digital channel, driving loyal users and predictable revenue.</p>
+                    <table>
+                        <thead><tr><th>Strategic Use</th><th>Business Profit/Benefit</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Customer Retention</strong></td><td>Push notifications drive 3x higher repurchase frequency, lower CAC</td></tr>
+                            <tr><td><strong>Data Advantage</strong></td><td>In-app analytics optimize product, increase AOV</td></tr>
+                            <tr><td><strong>Competitive Edge</strong></td><td>App creates moat with features websites cannot offer</td></tr>
+                            <tr><td><strong>Automation</strong></td><td>Gateway for future AI/ML integration, saves labor costs</td></tr>
+                        </tbody>
+                    </table>`
+                }
+            ],
+            services: [
+                { icon: "📱", title: "E-Commerce Mobile App", description: "Build powerful shopping experience with catalogs, secure payments, order tracking, personalized recommendations for India & USA", service: "E-Commerce App" },
+                { icon: "🚗", title: "On-Demand Service App", description: "Connect providers with customers via real-time tracking, booking systems, automated payments (Uber model)", service: "On-Demand App" },
+                { icon: "💬", title: "Social Networking App", description: "Build communities with profiles, news feeds, messaging, media sharing, engagement features", service: "Social App" },
+                { icon: "💼", title: "Enterprise/Productivity App", description: "Streamline operations with CRM integration, task management, employee portals, reporting", service: "Enterprise App" },
+                { icon: "🎮", title: "Gaming/Entertainment App", description: "Create engaging experiences with graphics, multiplayer support, leaderboards, monetization", service: "Gaming App" },
+                { icon: "🎓", title: "Educational/Learning App", description: "Deliver learning with video lessons, progress tracking, assessments, certificates, offline access", service: "Educational App" }
+            ],
+            pricing: [
+                {
+                    tier: "Basic App",
+                    amount: "₹80,000",
+                    features: ["Cross-Platform (Flutter/React)", "5-7 core features", "Basic backend & database", "Push notifications", "Analytics setup", "3 months support", "App Store submission"],
+                    service: "Basic Mobile App Package"
+                },
+                {
+                    tier: "Professional App",
+                    amount: "₹1,80,000",
+                    featured: true,
+                    features: ["Advanced Cross-Platform or Native", "10-15 feature-rich screens", "Custom UI/UX design", "Complete backend APIs", "Payment gateway integration", "Social media login", "Admin dashboard", "6 months support", "ASO optimization", "Beta testing"],
+                    service: "Professional Mobile App Package"
+                },
+                {
+                    tier: "Enterprise App",
+                    amount: "₹3,50,000+",
+                    features: ["Native iOS & Android", "Unlimited complex features", "Advanced integrations (ERP/CRM/IoT)", "Real-time features (chat/GPS)", "Machine learning capabilities", "Microservices architecture", "Advanced security & compliance", "12 months premium support", "Dedicated project manager", "Scalability for millions"],
+                    service: "Enterprise Mobile App Package"
+                }
+            ]
+        };
+
+        const setHTML = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+        const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+        function loadLogo() {
+            setHTML('logoContainer', `<img src="${pageData.logo.image}" alt="WebsiteExpress Logo" class="logo-img" onerror="this.style.display='none'"> ${pageData.logo.text}`);
+        }
+
+        function loadNav() {
+            setHTML('sidebarNav', pageData.navigation.map(item => `<a href="${item.href}" class="sidebar-nav-item">${item.label}</a>`).join(''));
+            document.querySelectorAll('.sidebar-nav-item').forEach(a => {
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = document.querySelector(a.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        }
+
+        function loadSections() {
+            setHTML('contentSections', pageData.sections.map(s => `
+                <section class="section" id="${s.id}">
+                    <h2 class="section-title">${s.title}</h2>
+                    <div class="blog-content">${s.content}</div>
+                </section>
+            `).join(''));
+        }
+
+        function loadServices() {
+            setHTML('typesSection', `
+                <section class="section" id="types">
+                    <h2 class="section-title">Mobile App Types & Services</h2>
+                    <p class="section-subtitle">Choose the right app type for your business goals. Click any service for details.</p>
+                    <div class="types-grid">
+                        ${pageData.services.map(s => `
+                            <div class="type-card" onclick="prefill('${s.service}')">
+                                <div class="type-icon">${s.icon}</div>
+                                <div class="type-title">${s.title}</div>
+                                <div class="type-description">${s.description}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `);
+        }
+
+        function loadPricing() {
+            setHTML('pricingSection', `
+                <section class="section" id="pricing">
+                    <h2 class="section-title">Mobile App Pricing Tiers</h2>
+                    <p class="section-subtitle">Professional pricing for India & USA markets. Click any tier to get a free consultation.</p>
+                    <div class="pricing-grid">
+                        ${pageData.pricing.map(p => `
+                            <div class="pricing-card ${p.featured ? 'featured' : ''}">
+                                ${p.featured ? '<div class="pricing-badge">Most Popular</div>' : ''}
+                                <div class="pricing-tier">${p.tier}</div>
+                                <div class="pricing-amount">${p.amount}</div>
+                                <ul class="pricing-features">
+                                    ${p.features.map(f => `<li>${f}</li>`).join('')}
+                                </ul>
+                                <a href="#contact" class="btn btn-primary" style="margin-top:1rem;display:block;text-align:center" onclick="prefill('${p.service}')">Select Plan</a>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `);
+        }
+
+        function loadContact() {
+            setHTML('contactSection', `
+                <section class="form-section" id="contact">
+                    <h2 style="font-size:2rem;color:#00fffc;text-align:center;margin-bottom:1rem">Start Your Mobile App Project</h2>
+                    <p style="color:rgba(255,255,255,.8);text-align:center;margin-bottom:1rem">Get personalized consultation on Native vs Cross-Platform development, cost estimation, and 90-day roadmap.</p>
+                    <form class="form-container" onsubmit="submit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" id="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-input" id="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-input" id="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Company/Project Name</label>
+                            <input type="text" class="form-input" id="company" placeholder="Your company or app name">
+                        </div>
+                        <div class="form-group" style="grid-column:1/-1">
+                            <label class="form-label">App Requirements & Goals *</label>
+                            <textarea class="form-textarea" id="details" placeholder="Describe your app idea, target platforms (iOS/Android/Both), app type, budget, timeline, and target market (India/USA)..." required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">Get Free Consultation</button>
+                    </form>
+                </section>
+            `);
+        }
+
+        window.prefill = (service) => {
+            document.getElementById('details').value = `Service: ${service}. Please provide detailed proposal, platform recommendation, estimated cost, timeline, and implementation roadmap.`;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.submit = (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const company = document.getElementById('company').value;
+            const details = document.getElementById('details').value;
+            if (!name || !phone || !email || !details) {
+                alert('Please fill all required fields');
+                return;
+            }
+            const msg = `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nCompany: ${company || 'N/A'}\n\n${details}`;
+            window.open(`https://wa.me/917000748316?text=${encodeURIComponent(msg)}`, '_blank');
+            alert('✓ Redirecting to WhatsApp for instant consultation...');
+        };
+
+        function initCursor() {
+            const cursor = document.querySelector('.custom-cursor');
+            document.addEventListener('mousemove', e => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+        }
+
+        function initScroll() {
+            const sections = document.querySelectorAll('.main-content section[id]');
+            const links = document.querySelectorAll('.sidebar-nav-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        links.forEach(l => l.classList.remove('active'));
+                        const link = document.querySelector(`[href="#${entry.target.id}"]`);
+                        if (link) link.classList.add('active');
+                    }
+                });
+            }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+            sections.forEach(s => observer.observe(s));
+        }
+
+        function initThree() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !window.THREE) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+
+            const pg = new THREE.BufferGeometry();
+            const count = 1000;
+            const pos = new Float32Array(count * 3);
+            const col = new Float32Array(count * 3);
+            for (let i = 0; i < count * 3; i++) {
+                pos[i] = (Math.random() - 0.5) * 10;
+                col[i] = Math.random() * 0.5 + 0.5;
+            }
+            pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+
+            const pm = new THREE.PointsMaterial({ size: 0.03, vertexColors: true, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending });
+            const pmesh = new THREE.Points(pg, pm);
+            scene.add(pmesh);
+
+            const grid = new THREE.GridHelper(20, 20, 0x00a1a1, 0x005050);
+            grid.rotation.x = Math.PI / 2;
+            scene.add(grid);
+
+            const nodes = [];
+            const ng = new THREE.IcosahedronGeometry(0.1, 3);
+            const nm = new THREE.MeshBasicMaterial({ color: 0x00fffc, transparent: true, opacity: 0.6, wireframe: true });
+            for (let i = 0; i < 15; i++) {
+                const node = new THREE.Mesh(ng, nm);
+                node.position.set((Math.random() - 0.5) * 5, (Math.random() - 0.5) * 5, (Math.random() - 0.5) * 5);
+                node.userData = { speedX: Math.random() * 0.02 - 0.01, speedY: Math.random() * 0.02 - 0.01, speedZ: Math.random() * 0.02 - 0.01 };
+                nodes.push(node);
+                scene.add(node);
+            }
+
+            const connections = [];
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    if (Math.random() > 0.7) connections.push([i, j]);
+                }
+            }
+
+            const lines = connections.map(([i, j]) => {
+                const g = new THREE.BufferGeometry().setFromPoints([nodes[i].position, nodes[j].position]);
+                const m = new THREE.LineBasicMaterial({ color: 0x008cff, transparent: true, opacity: 0.3 });
+                const line = new THREE.Line(g, m);
+                scene.add(line);
+                return line;
+            });
+
+            camera.position.z = 5;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                pmesh.rotation.x += 0.0005;
+                pmesh.rotation.y += 0.0005;
+                nodes.forEach(node => {
+                    node.position.x += node.userData.speedX;
+                    node.position.y += node.userData.speedY;
+                    node.position.z += node.userData.speedZ;
+                    if (Math.abs(node.position.x) > 3) node.userData.speedX *= -1;
+                    if (Math.abs(node.position.y) > 3) node.userData.speedY *= -1;
+                    if (Math.abs(node.position.z) > 3) node.userData.speedZ *= -1;
+                });
+                lines.forEach((line, idx) => {
+                    const [i, j] = connections[idx];
+                    const positions = line.geometry.attributes.position.array;
+                    positions[0] = nodes[i].position.x;
+                    positions[1] = nodes[i].position.y;
+                    positions[2] = nodes[i].position.z;
+                    positions[3] = nodes[j].position.x;
+                    positions[4] = nodes[j].position.y;
+                    positions[5] = nodes[j].position.z;
+                    line.geometry.attributes.position.needsUpdate = true;
+                });
+                renderer.render(scene, camera);
+            }
+            animate();
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        function initialize() {
+            loadLogo();
+            loadNav();
+            loadSections();
+            loadServices();
+            loadPricing();
+            loadContact();
+            initCursor();
+            initScroll();
+            initThree();
+        }
+
+        document.addEventListener('DOMContentLoaded', initialize);
+    </script>
+</body>
+
+</html>

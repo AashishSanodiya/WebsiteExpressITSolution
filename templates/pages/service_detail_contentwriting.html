@@ -1,0 +1,1157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags - Pan India & USA Targeting -->
+    <title>Content Writing & Strategy Services | SEO Copywriting | WebsiteExpress India USA</title>
+    <meta name="description"
+        content="Expert content writing and strategy services in India & USA. SEO-optimized blog posts, web copy, case studies, and email sequences that convert. Drive 30-50% more traffic. Free content audit." />
+    <meta name="keywords"
+        content="content writing services, SEO copywriting, content strategy, blog writing, web copy, case studies, email marketing, content agency India USA, copywriting services, digital content marketing" />
+    <meta name="author" content="WebsiteExpress" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://websiteexpress.com/services/content-writing-strategy/" />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://websiteexpress.com/services/content-writing-strategy/" />
+    <meta property="og:title" content="Content Writing & Strategy Services | SEO Copywriting" />
+    <meta property="og:description"
+        content="Transform your content into a revenue-generating asset. SEO-optimized writing that ranks on Google and converts readers into customers." />
+    <meta property="og:image" content="{% static 'images/websiteexpresslogo.gif' %}" />
+    <meta property="og:site_name" content="WebsiteExpress" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Content Writing & Strategy | SEO Copywriting Services" />
+    <meta name="twitter:description"
+        content="Expert content strategy that drives traffic and conversions. Rank on Google. Convert readers into customers." />
+    <meta name="twitter:image" content="{% static 'images/websiteexpresslogo.gif' %}" />
+
+    <!-- Geo Targeting -->
+    <meta name="geo.region" content="IN-MP,US" />
+    <meta name="geo.placename" content="Indore, India" />
+    <meta name="geo.position" content="22.7196;75.8577" />
+    <meta name="ICBM" content="22.7196, 75.8577" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/gif" href="{% static 'images/websiteexpresslogo.gif' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/websiteexpresslogo.gif' %}">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Scripts & Fonts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Structured Data - Service Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Content Writing & Strategy Services",
+      "description": "Expert content writing, SEO copywriting, and content strategy services for businesses in India and USA",
+      "url": "https://websiteexpress.com/services/content-writing-strategy",
+      "logo": "{% static 'images/websiteexpresslogo.gif' %}",
+      "image": "{% static 'images/websiteexpresslogo.gif' %}",
+      "telephone": "+91-7000748316",
+      "email": "info@websiteexpress.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Indore",
+        "addressRegion": "Madhya Pradesh",
+        "postalCode": "452001",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {"@type": "Country", "name": "India"},
+        {"@type": "Country", "name": "United States"}
+      ],
+      "serviceType": "Content Writing & Strategy",
+      "priceRange": "₹25,000 - Custom",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "250"
+      }
+    }
+    </script>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is SEO copywriting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SEO copywriting is writing content that ranks high on Google AND persuades readers to buy. It combines keyword optimization with compelling storytelling to drive both traffic and conversions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much traffic increase can I expect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Clients typically see 30-50% more organic traffic within 3-6 months through strategic content. Some see 100%+ increases depending on current baseline and competition."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does content take to rank?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most content ranks within 3-6 months for competitive keywords, 2-4 weeks for less competitive ones. We focus on high-intent keywords that convert faster."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Courier New', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: #000;
+            color: #00fffc;
+            line-height: 1.7;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border: 2px solid #00fffc;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 252, .3);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 252, .8);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 255, 252, 0);
+            }
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 252, .1);
+            animation: scan 5s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(200px, 250px) 1fr;
+            gap: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 252, .3);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .2rem;
+            background: linear-gradient(to right, #00fffc, #0084ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 252, 0.6));
+            transition: all 0.3s ease;
+        }
+
+        .logo img:hover {
+            filter: drop-shadow(0 0 15px rgba(0, 255, 252, 1));
+            transform: scale(1.05);
+        }
+
+        .back-btn {
+            background: rgba(0, 255, 252, .1);
+            border: 1px solid rgba(0, 255, 252, .3);
+            color: #00fffc;
+            padding: .8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all .3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 255, 252, .2);
+            border-color: #00fffc;
+            box-shadow: 0 0 15px rgba(0, 255, 252, .4);
+            transform: translateX(-5px);
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            max-height: calc(100vh - 40px);
+            padding: 2rem 1rem;
+            background: rgba(0, 20, 30, .6);
+            border: 1px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            overflow-y: auto;
+        }
+
+        .sidebar h4 {
+            color: #00ff41;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(0, 255, 65, .3);
+            padding-bottom: 0.5rem;
+        }
+
+        .sidebar-nav-item {
+            display: block;
+            padding: .7rem 0;
+            cursor: pointer;
+            transition: all .3s ease;
+            border-left: 3px solid transparent;
+            padding-left: 1rem;
+            text-decoration: none;
+            color: rgba(255, 255, 255, .7);
+            font-size: 0.95rem;
+        }
+
+        .sidebar-nav-item:hover,
+        .sidebar-nav-item.active {
+            color: #00fffc;
+            border-left-color: #00fffc;
+            transform: translateX(5px);
+            text-shadow: 0 0 10px rgba(0, 255, 252, .5);
+        }
+
+        .main-content {
+            min-height: 100vh;
+        }
+
+        .page-hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            animation: heroGlow 4s ease-in-out infinite;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 252, .05) 0%, transparent 70%);
+            animation: heroRotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes heroGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 255, 252, .3);
+                border-color: rgba(0, 255, 252, .3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 252, .5);
+                border-color: rgba(0, 255, 252, .6);
+            }
+        }
+
+        @keyframes heroRotate {
+            0% {
+                transform: rotate(0);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .page-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41, #00fffc);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .page-subtitle {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, .85);
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s ease;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 252, .5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(0, 255, 252, .8);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #00fffc;
+            border: 2px solid #00fffc;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 252, .1);
+            box-shadow: 0 0 25px #00fffc;
+        }
+
+        .section {
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            transition: all .4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section:hover {
+            border-color: #00fffc;
+            box-shadow: 0 0 30px rgba(0, 255, 252, .5);
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #00fffc;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(0, 255, 252, .5);
+        }
+
+        .blog-content h3 {
+            font-size: 1.6rem;
+            color: #00ff41;
+            margin: 1.5rem 0 0.8rem;
+            text-shadow: 0 0 10px rgba(0, 255, 65, .4);
+        }
+
+        .blog-content h4 {
+            font-size: 1.2rem;
+            color: #00fffc;
+            margin: 1rem 0 0.6rem;
+        }
+
+        .blog-content p {
+            color: rgba(255, 255, 255, .9);
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .blog-content strong {
+            color: #00ff41;
+        }
+
+        .blog-content ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .blog-content ul li {
+            padding: 0.6rem 0 0.6rem 2rem;
+            position: relative;
+            color: rgba(255, 255, 255, .9);
+            line-height: 1.7;
+        }
+
+        .blog-content ul li::before {
+            content: '▸';
+            color: #00ff41;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            color: rgba(255, 255, 255, .95);
+        }
+
+        table thead th {
+            background: rgba(0, 255, 252, .06);
+            color: #00ff41;
+            padding: .8rem;
+            text-align: left;
+            border-bottom: 2px solid rgba(0, 255, 252, .3);
+            font-weight: 700;
+        }
+
+        table tbody td {
+            padding: .8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .03);
+            color: rgba(255, 255, 255, .9);
+        }
+
+        table tbody tr:hover {
+            background: rgba(0, 255, 252, .05);
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .type-card {
+            background: rgba(0, 20, 30, .5);
+            border: 2px solid rgba(0, 255, 252, .2);
+            padding: 1.8rem;
+            border-radius: 12px;
+            transition: all .3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 255, 252, .1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+
+        .type-card:hover {
+            border-color: #0084ff;
+            background: rgba(0, 30, 50, .8);
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 132, 255, .5);
+        }
+
+        .type-card:hover::before {
+            opacity: 1;
+        }
+
+        .type-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+            color: #00fffc;
+            display: inline-block;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .type-title {
+            font-size: 1.3rem;
+            color: #00fffc;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .type-description {
+            color: rgba(255, 255, 255, .85);
+            line-height: 1.6;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .pricing-card {
+            background: rgba(0, 20, 30, .7);
+            border: 3px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all .4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: #00fffc;
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(0, 255, 252, .3);
+        }
+
+        .pricing-card:hover {
+            border-color: #00ff41;
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 255, 65, .3);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(45deg, #00ff41, #00fffc);
+            color: #000;
+            padding: .5rem 1rem;
+            border-radius: 0 12px 0 12px;
+            font-size: .85rem;
+            font-weight: 700;
+        }
+
+        .pricing-tier {
+            font-size: 1.15rem;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: .5rem;
+        }
+
+        .pricing-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00fffc;
+            margin: 0.8rem 0;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .pricing-features li {
+            padding: .6rem 0 .6rem 1.8rem;
+            position: relative;
+            color: rgba(255, 255, 255, .85);
+            border-bottom: 1px solid rgba(255, 255, 255, .03);
+            line-height: 1.6;
+        }
+
+        .pricing-features li::before {
+            content: '▸';
+            color: #00ff41;
+            font-size: 1rem;
+            position: absolute;
+            left: 0;
+        }
+
+        .form-section {
+            background: rgba(0, 5, 10, .7);
+            border: 2px solid #00fffc;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            animation: terminalGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes terminalGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 6px rgba(0, 255, 252, .3);
+            }
+
+            50% {
+                box-shadow: 0 0 18px rgba(0, 255, 252, .5);
+            }
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            color: #00ff41;
+            margin-bottom: .5rem;
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 0.9rem;
+            background: rgba(0, 255, 252, .06);
+            border: 1px solid #00fffc;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Rajdhani', monospace;
+            transition: all .3s ease;
+        }
+
+        .form-textarea {
+            grid-column: 1 / -1;
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: #00ff41;
+            background: rgba(0, 255, 65, .06);
+            box-shadow: 0 0 12px rgba(0, 255, 65, .2);
+            outline: none;
+        }
+
+        .form-submit {
+            grid-column: 1 / -1;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: linear-gradient(45deg, #00ff41, #00fffc);
+            color: #000;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all .3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(0, 255, 252, .5);
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .sidebar {
+                position: static;
+                max-height: none;
+                margin-bottom: 2rem;
+            }
+
+            .sidebar-nav-item {
+                display: inline-block;
+                margin-right: 1rem;
+                border-left: none;
+                border-bottom: 2px solid transparent;
+                padding: 0.5rem;
+            }
+
+            .sidebar-nav-item:hover,
+            .sidebar-nav-item.active {
+                border-bottom-color: #00fffc;
+                transform: translateY(-2px);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .page-hero,
+            .section,
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .types-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+    <div class="scan-line"></div>
+    <div class="custom-cursor">
+        <div class="cursor-pulse"></div>
+    </div>
+
+    <div class="content-wrapper">
+        <header class="header">
+            <h1 class="logo">
+                <img src="{% static 'images/websiteexpresslogo.gif' %}" alt="WebsiteExpress Logo">
+                WebsiteExpress - Content Writing & Strategy
+            </h1>
+            <a href="{% url 'home' %}" class="back-btn">← Back</a>
+        </header>
+
+        <nav class="sidebar">
+            <h4>Navigation</h4>
+            <div id="sidebarNav">Loading...</div>
+        </nav>
+
+        <main class="main-content">
+            <section class="page-hero" id="hero-section">
+                <h1 class="page-title">Content That Converts: Strategy + Storytelling = Revenue</h1>
+                <p class="page-subtitle">Stop publishing content that nobody reads. Start engineering digital assets
+                    that rank on Google AND turn readers into paying customers. 30-50% more organic traffic in 90 days.
+                </p>
+                <div class="cta-buttons">
+                    <a class="btn btn-primary" href="#contact">Request Free Content Audit</a>
+                    <a class="btn btn-secondary" href="#part1">Read Our Framework</a>
+                </div>
+            </section>
+
+            <div id="contentSections"></div>
+            <div id="servicesSection"></div>
+            <div id="pricingSection"></div>
+            <div id="contactSection"></div>
+        </main>
+    </div>
+
+    <script>
+        const pageData = {
+            navigation: [
+                { label: "Introduction", href: "#hero-section" },
+                { label: "Strategy Problem", href: "#part1" },
+                { label: "Content Flow", href: "#part2" },
+                { label: "Content Assets", href: "#part3" },
+                { label: "Executive Summary", href: "#part4" },
+                { label: "Services", href: "#services" },
+                { label: "Pricing", href: "#pricing" },
+                { label: "Get Started", href: "#contact" }
+            ],
+            sections: [
+                {
+                    id: "part1",
+                    title: "Part 1: The Strategy Problem — Why Most Content Fails",
+                    content: `<p>Creating content without a clear plan is the fastest way to waste your marketing budget. We fix the three most common failures that prevent content from generating measurable ROI.</p><table><thead><tr><th>The Common Failure</th><th>The Strategic Flaw We Fix</th><th>The Revenue Benefit</th></tr></thead><tbody><tr><td><strong>Write What We Know</strong></td><td>Content is too company-focused, not customer-problem-focused.</td><td><strong>Customer-Centric:</strong> We address pain points first, making your solution obvious.</td></tr><tr><td><strong>Random Publishing</strong></td><td>No schedule, no SEO focus, no distribution plan = minimal traffic.</td><td><strong>SEO-Optimized:</strong> We target high-intent keywords your customers search for.</td></tr><tr><td><strong>No Next Step</strong></td><td>Content is interesting but lacks clear Call-to-Action, failing to drive sales.</td><td><strong>Conversion-Driven:</strong> Every piece guides readers toward becoming customers.</td></tr></tbody></table><h3>The Five Pillars of Our Content Dominance Framework</h3><ul><li><strong>Research-Backed Strategy:</strong> Deep market analysis, competitor benchmarking, and keyword research form the foundation.</li><li><strong>Customer Pain Point Mapping:</strong> Understand exactly what your audience is struggling with and deliver solutions.</li><li><strong>SEO-First Writing:</strong> Optimize for Google without sacrificing human readability and engagement.</li><li><strong>Conversion Architecture:</strong> Strategic CTAs, lead magnets, and internal linking throughout content.</li><li><strong>Performance Analytics:</strong> Track metrics that matter - traffic, conversion rate, and actual revenue generated.</li></ul>`
+                },
+                {
+                    id: "part2",
+                    title: "Part 2: Our Three-Phase Content Flow System",
+                    content: `<h3>Phase 1: Discovery & Strategy (The Blueprint)</h3><ul><li><strong>Market Deconstruction:</strong> Analyze your industry, competitors, and customer behavior patterns.</li><li><strong>Keyword Intelligence:</strong> Identify 50-100 high-intent keywords your customers search for monthly.</li><li><strong>12-Month Editorial Calendar:</strong> Strategic content roadmap aligned with your business goals and seasonal trends.</li><li><strong>Persona Development:</strong> Create detailed profiles of your ideal customers with pain points and motivations.</li></ul><h3>Phase 2: Creation & Optimization (The Voice)</h3><ul><li><strong>SEO-Optimized Writing:</strong> Every blog post, web page, and email is engineered to rank and convert.</li><li><strong>Brand Voice Consistency:</strong> Your unique tone and perspective shine through every piece.</li><li><strong>Storytelling + Data:</strong> Compelling narratives backed by research, case studies, and real results.</li><li><strong>Multi-Format Content:</strong> Blog posts, landing pages, email sequences, case studies, whitepapers.</li></ul><h3>Phase 3: Distribution & Performance (The Results)</h3><ul><li><strong>Strategic Publishing:</strong> Content goes live on optimal days/times for maximum visibility.</li><li><strong>SEO Technical Setup:</strong> Proper metadata, internal linking, schema markup for search visibility.</li><li><strong>Performance Monitoring:</strong> Weekly tracking of traffic, rankings, conversions, and revenue impact.</li><li><strong>Continuous Optimization:</strong> Refresh underperforming content, double down on winners.</li></ul>`
+                },
+                {
+                    id: "part3",
+                    title: "Part 3: Content Assets That Drive Revenue",
+                    content: `<table><thead><tr><th>Content Type</th><th>Primary Goal</th><th>Business Impact</th></tr></thead><tbody><tr><td><strong>Strategic Blog Articles</strong></td><td>Attract qualified leads searching for solutions to their problems</td><td>Consistent organic traffic, improved domain authority, thought leadership positioning</td></tr><tr><td><strong>Web Copy (Homepage, About, Services)</strong></td><td>Instantly build trust and communicate unique value proposition</td><td>Higher conversion rates, reduced bounce rate, credibility boost</td></tr><tr><td><strong>Case Studies & Whitepapers</strong></td><td>Provide proof that your solutions actually work with real results</td><td>Faster sales cycles, higher close rates, skepticism elimination</td></tr><tr><td><strong>Email Marketing Sequences</strong></td><td>Nurture leads and drive immediate action (demos, purchases, sign-ups)</td><td>Improved email open rates, click-through rates, customer lifetime value</td></tr><tr><td><strong>Product Descriptions</strong></td><td>Help customers understand value and make purchasing decisions</td><td>Increased average order value, reduced returns, better customer satisfaction</td></tr><tr><td><strong>FAQ & How-To Guides</strong></td><td>Answer customer questions, reduce support tickets, build SEO authority</td><td>Lower customer support costs, improved user experience, featured snippets on Google</td></tr></tbody></table>`
+                },
+                {
+                    id: "part4",
+                    title: "Part 4: Executive Summary — Your ROI Roadmap",
+                    content: `<h3>The Real Question: Is Your Content Generating Revenue or Just Noise?</h3><p>Most companies publish content hoping something sticks. The best companies engineer content strategy knowing exactly what results they'll achieve.</p><table><thead><tr><th>Current Situation</th><th>12-Month Transformation</th></tr></thead><tbody><tr><td>Publishing random content with no strategy</td><td>12-month editorial calendar aligned with business goals and customer journey</td></tr><tr><td>Hoping content ranks on Google</td><td>Systematic SEO approach targeting 50+ high-intent keywords</td></tr><tr><td>No measurement of content ROI</td><td>Weekly performance dashboards tracking traffic, leads, and revenue</td></tr><tr><td>Writing that sounds like the company</td><td>Writing that speaks directly to customer pain points and desires</td></tr><tr><td>Sporadic publishing schedule</td><td>Consistent, optimized content cadence built on strategy</td></tr></tbody></table><p style="margin-top: 2rem; padding: 1.5rem; background: rgba(0, 255, 252, 0.08); border-left: 3px solid #00ff41; border-radius: 8px;"><strong style="color: #00ff41;">The Bottom Line:</strong> Strategic content is not an expense—it's a capital investment that generates returns for 5-10+ years. Your competitors who invest in content strategy today will dominate your market in 18 months.</p>`
+                }
+            ],
+            services: [
+                { icon: "📝", title: "SEO Blog Writing", description: "Monthly blog articles optimized for Google rankings and customer conversions. Each post targets high-intent keywords your audience searches for.", service: "SEO Blog Writing" },
+                { icon: "🎯", title: "Web Copy & Landing Pages", description: "Persuasive web page copy that builds trust, communicates value, and drives conversions. Homepage, about, services, and landing pages.", service: "Web Copy" },
+                { icon: "📊", title: "Case Studies & Whitepapers", description: "In-depth case studies and whitepapers that prove your solutions work with real data, results, and customer testimonials.", service: "Case Studies" },
+                { icon: "💌", title: "Email Marketing Sequences", description: "Complete email sequences that nurture leads, build relationships, and drive conversions through strategic storytelling.", service: "Email Sequences" },
+                { icon: "🔍", title: "Content Strategy & Planning", description: "12-month strategic content roadmap including keyword research, competitive analysis, and editorial calendar.", service: "Content Strategy" },
+                { icon: "📈", title: "Performance & Analytics", description: "Monthly performance reports tracking rankings, traffic, conversions, and actual revenue generated by your content.", service: "Content Analytics" }
+            ],
+            pricing: [
+                { tier: "Starter Content", amount: "₹50,000 / month", features: ["4 SEO blog articles/month", "Keyword research & strategy", "Monthly performance report", "Basic email template", "Content calendar planning"], service: "Starter" },
+                { tier: "Growth Content", amount: "₹1,25,000 / month", featured: true, features: ["8 SEO blog articles/month", "Monthly strategic planning", "2 landing page rewrites", "Email sequence creation", "Weekly performance tracking", "Conversion optimization", "Competitor analysis"], service: "Growth" },
+                { tier: "Enterprise Content", amount: "Custom Pricing", features: ["15+ articles/month", "Complete content ecosystem", "Case studies & whitepapers", "Dedicated content strategist", "Daily monitoring & optimization", "Custom reporting", "Strategy sessions included"], service: "Enterprise" }
+            ]
+        };
+
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value ?? '';
+        }
+
+        function setHTML(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = value ?? '';
+        }
+
+        function buildSidebarNav() {
+            const html = pageData.navigation.map(item =>
+                `<a href="${item.href}" class="sidebar-nav-item">${item.label}</a>`
+            ).join('');
+            setHTML('sidebarNav', html);
+
+            document.querySelectorAll('.sidebar-nav-item').forEach(a => {
+                a.addEventListener('click', e => {
+                    e.preventDefault();
+                    const href = a.getAttribute('href');
+                    const target = document.querySelector(href);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        }
+
+        function renderSections() {
+            let html = '';
+            pageData.sections.forEach(section => {
+                html += `<section class="section" id="${section.id}">
+                    <h2 class="section-title">${section.title}</h2>
+                    <div class="blog-content">${section.content}</div>
+                </section>`;
+            });
+            setHTML('contentSections', html);
+        }
+
+        function renderServices() {
+            const html = `<section class="section" id="services">
+                <h2 class="section-title">Our Content Services</h2>
+                <p class="page-subtitle">Click any service to request a custom proposal</p>
+                <div class="types-grid">
+                    ${pageData.services.map(s => `
+                        <div class="type-card" onclick="prefillForm('${s.service}')">
+                            <div class="type-icon">${s.icon}</div>
+                            <div class="type-title">${s.title}</div>
+                            <div class="type-description">${s.description}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </section>`;
+            setHTML('servicesSection', html);
+        }
+
+        function renderPricing() {
+            const html = `<section class="section" id="pricing">
+                <h2 class="section-title">Pricing & Engagement Models</h2>
+                <p class="page-subtitle">Select a plan or request a custom proposal tailored to your needs</p>
+                <div class="pricing-grid">
+                    ${pageData.pricing.map(plan => `
+                        <div class="pricing-card ${plan.featured ? 'featured' : ''}" onclick="prefillForm('${plan.service}')">
+                            ${plan.featured ? '<div class="pricing-badge">Most Popular</div>' : ''}
+                            <div class="pricing-tier">${plan.tier}</div>
+                            <div class="pricing-amount">${plan.amount}</div>
+                            <ul class="pricing-features">
+                                ${plan.features.map(f => `<li>${f}</li>`).join('')}
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" style="margin-top:1rem;display:block;text-align:center" onclick="event.stopPropagation();prefillForm('${plan.service}')">Select Plan</a>
+                        </div>
+                    `).join('')}
+                </div>
+            </section>`;
+            setHTML('pricingSection', html);
+        }
+
+        function renderContact() {
+            const html = `<section class="form-section" id="contact">
+                <h2 style="font-size:2rem;color:#00fffc;text-align:center;margin-bottom:1rem">Get Your Free Content Audit</h2>
+                <p style="color:rgba(255,255,255,.8);text-align:center;margin-bottom:1.5rem">
+                    We'll analyze your current content performance and show exactly how much traffic and revenue you're leaving on the table.
+                </p>
+                <form class="form-container" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-input" id="fullName" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" class="form-input" id="emailAddress" placeholder="your@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone *</label>
+                        <input type="tel" class="form-input" id="phoneNumber" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Company Name</label>
+                        <input type="text" class="form-input" id="companyName" placeholder="Your company">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label">Tell Us About Your Content Goals *</label>
+                        <textarea class="form-textarea" id="projectDetails" placeholder="What content challenges are you facing? What are your traffic/revenue goals?" required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Request Free Audit</button>
+                </form>
+            </section>`;
+            setHTML('contactSection', html);
+        }
+
+        function prefillForm(serviceName) {
+            const ta = document.getElementById('projectDetails');
+            if (ta) {
+                ta.value = `I'm interested in "${serviceName}". Please provide details about investment, timeline, and expected results.`;
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullName').value || '';
+            const phone = document.getElementById('phoneNumber').value || '';
+            const email = document.getElementById('emailAddress').value || '';
+            const company = document.getElementById('companyName').value || '';
+            const details = document.getElementById('projectDetails').value || '';
+
+            if (!name || !phone || !email || !details) {
+                alert('Please fill all required fields.');
+                return;
+            }
+
+            const msg = `Hi, I'm ${name} from ${company || 'my company'}.\n\n${details}\n\nContact: ${phone}\nEmail: ${email}\n\nPlease send me a custom content strategy proposal.`;
+            const wa = `https://wa.me/917000748316?text=${encodeURIComponent(msg)}`;
+            window.open(wa, '_blank');
+        }
+
+        function initCustomCursor() {
+            const cursor = document.querySelector('.custom-cursor');
+            if (!cursor) return;
+
+            document.addEventListener('mousemove', e => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            document.addEventListener('mousedown', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            });
+
+            document.addEventListener('mouseup', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        }
+
+        function initSidebarTracker() {
+            const sections = document.querySelectorAll('.main-content section[id]');
+            const navLinks = document.querySelectorAll('.sidebar-nav-item');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+            sections.forEach(section => observer.observe(section));
+        }
+
+        function initThreeJS() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !window.THREE) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particleCount = 1200;
+            const posArray = new Float32Array(particleCount * 3);
+            const colorArray = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 12;
+                colorArray[i] = Math.random() * 0.5 + 0.5;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.04,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.7,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particleMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particleMesh);
+
+            const gridHelper = new THREE.GridHelper(25, 25, 0x00a1a1, 0x005050);
+            gridHelper.rotation.x = Math.PI / 2;
+            scene.add(gridHelper);
+
+            camera.position.z = 6;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                particleMesh.rotation.x += 0.0003;
+                particleMesh.rotation.y += 0.0005;
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        function initialize() {
+            buildSidebarNav();
+            renderSections();
+            renderServices();
+            renderPricing();
+            renderContact();
+            initCustomCursor();
+            initThreeJS();
+            initSidebarTracker();
+        }
+
+        document.addEventListener('DOMContentLoaded', initialize);
+    </script>
+</body>
+
+</html>

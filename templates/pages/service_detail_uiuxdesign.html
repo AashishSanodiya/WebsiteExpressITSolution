@@ -1,0 +1,1149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI/UX Design Services – Make Your App Easy & Beautiful | WebsiteExpress</title>
+    <meta name="description" content="Professional UI/UX design that makes your website easy to use and converts visitors into customers. User-centered design, prototyping, and conversion optimization." />
+    <meta name="keywords" content="UI UX design, user interface design, user experience design, app design, website design, conversion optimization, CRO, user testing, prototyping" />
+    <meta name="author" content="WebsiteExpress" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="UI/UX Design Services - Customer-Focused Design" />
+    <meta property="og:description" content="We don't just design screens. We create effortless experiences that make money." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/uiux-design-og.jpg" />
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="UI/UX Design - Beautiful & Easy to Use" />
+    <meta name="twitter:description" content="Bad design costs money. Great design makes money. Professional UI/UX services." />
+
+    <!-- favicon images -->
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/websiteexpresslogo.gif' %}" />
+    <link rel="icon" type="image/gif" sizes="32x32" href="{% static 'images/websiteexpresslogo.gif' %}" />
+    <link rel="icon" type="image/gif" sizes="16x16" href="{% static 'images/websiteexpresslogo.gif' %}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/websiteexpresslogo.gif' %}" />
+    <link rel="manifest" href="{% static 'images/websiteexpresslogo.gif' %}" />
+    <meta name="theme-color" content="#00fffc" />
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Structured Data Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "UI/UX Design Services",
+      "provider": {
+        "@type": "Organization",
+        "name": "WebsiteExpress"
+      },
+      "description": "Professional user interface and user experience design services including prototyping, user testing, and conversion optimization",
+      "serviceType": "UI/UX Design",
+      "areaServed": "Global",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Courier New', monospace;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: #000;
+            color: #00fffc;
+            line-height: 1.7;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border: 2px solid #00fffc;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform .15s ease-out;
+        }
+
+        .cursor-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 252, .3);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 252, .8); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 255, 252, 0); }
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 252, .1);
+            animation: scan 5s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(200px, 250px) 1fr;
+            gap: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 252, .3);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .2rem;
+            background: linear-gradient(to right, #00fffc, #0084ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 252, 0.5));
+        }
+
+        .back-btn {
+            background: rgba(0, 255, 252, .1);
+            border: 1px solid rgba(0, 255, 252, .3);
+            color: #00fffc;
+            padding: .8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all .3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 255, 252, .2);
+            border-color: #00fffc;
+            box-shadow: 0 0 15px rgba(0, 255, 252, .4);
+            transform: translateX(-5px);
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            max-height: calc(100vh - 40px);
+            padding: 2rem 1rem;
+            background: rgba(0, 20, 30, .6);
+            border: 1px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            overflow-y: auto;
+        }
+
+        .sidebar h4 {
+            color: #00ff41;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(0, 255, 65, .3);
+            padding-bottom: 0.5rem;
+        }
+
+        .sidebar-nav-item {
+            display: block;
+            padding: .7rem 0;
+            cursor: pointer;
+            transition: all .3s ease;
+            border-left: 3px solid transparent;
+            padding-left: 1rem;
+            text-decoration: none;
+            color: rgba(255, 255, 255, .7);
+            font-size: 0.95rem;
+        }
+
+        .sidebar-nav-item:hover,
+        .sidebar-nav-item.active {
+            color: #00fffc;
+            border-left-color: #00fffc;
+            transform: translateX(5px);
+            text-shadow: 0 0 10px rgba(0, 255, 252, .5);
+        }
+
+        .main-content {
+            min-height: 100vh;
+        }
+
+        .page-hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            animation: heroGlow 4s ease-in-out infinite;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 252, .05) 0%, transparent 70%);
+            animation: heroRotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes heroGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(0, 255, 252, .3);
+                border-color: rgba(0, 255, 252, .3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 252, .5);
+                border-color: rgba(0, 255, 252, .6);
+            }
+        }
+
+        @keyframes heroRotate {
+            0% { transform: rotate(0); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .page-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41, #00fffc);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, .8);
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s ease;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 252, .5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(0, 255, 252, .8);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #00fffc;
+            border: 2px solid #00fffc;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 252, .1);
+            color: white;
+            box-shadow: 0 0 25px #00fffc;
+        }
+
+        .section {
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            transition: all .4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section:hover {
+            border-color: #00fffc;
+            box-shadow: 0 0 30px rgba(0, 255, 252, .5);
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #00fffc;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 15px rgba(0, 255, 252, .5);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, .85);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .blog-content h3 {
+            font-size: 1.8rem;
+            color: #00ff41;
+            margin: 2rem 0 1rem;
+            text-shadow: 0 0 10px rgba(0, 255, 65, .4);
+        }
+
+        .blog-content h4 {
+            font-size: 1.4rem;
+            color: #00fffc;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .blog-content p {
+            color: rgba(255, 255, 255, .9);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-content strong {
+            color: #00ff41;
+        }
+
+        .blog-content ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .blog-content ul li {
+            padding: 0.7rem 0 0.7rem 2rem;
+            position: relative;
+            color: rgba(255, 255, 255, .9);
+            line-height: 1.8;
+        }
+
+        .blog-content ul li::before {
+            content: '▸';
+            color: #00ff41;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+        }
+
+        .blog-table-wrapper {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        .blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 0 20px rgba(0, 255, 252, .1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .blog-table th,
+        .blog-table td {
+            border: 1px solid rgba(0, 255, 252, .2);
+            padding: 1.2rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .blog-table th {
+            background: rgba(0, 255, 252, .15);
+            color: #00fffc;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .blog-table tr:nth-child(even) {
+            background: rgba(0, 20, 30, .3);
+        }
+
+        .blog-table tr:hover {
+            background: rgba(0, 255, 252, .08);
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .type-card {
+            background: rgba(0, 20, 30, .5);
+            border: 2px solid rgba(0, 255, 252, .2);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all .4s ease;
+            cursor: pointer;
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .type-card:nth-child(even) {
+            animation-delay: -3s;
+        }
+
+        .type-card:hover {
+            border-color: #0084ff;
+            background: rgba(0, 30, 40, .8);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 132, 255, .4);
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .type-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #0084ff;
+            text-shadow: 0 0 10px rgba(0, 132, 255, .8);
+        }
+
+        .type-title {
+            font-size: 1.5rem;
+            color: #00fffc;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .type-description {
+            color: rgba(255, 255, 255, .8);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .form-section {
+            background: rgba(0, 5, 10, .7);
+            border: 2px solid #00fffc;
+            border-radius: 12px;
+            padding: 3rem;
+            margin-top: 3rem;
+            animation: terminalGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes terminalGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 252, .3); }
+            50% { box-shadow: 0 0 25px rgba(0, 255, 252, .5); }
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            color: #00ff41;
+            margin-bottom: .5rem;
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 1rem;
+            background: rgba(0, 255, 252, .08);
+            border: 1px solid #00fffc;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Rajdhani', monospace;
+            transition: all .3s ease;
+        }
+
+        .form-textarea {
+            grid-column: 1 / -1;
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: #00ff41;
+            background: rgba(0, 255, 65, .08);
+            box-shadow: 0 0 15px rgba(0, 255, 65, .4);
+            outline: none;
+        }
+
+        .form-submit {
+            grid-column: 1 / -1;
+            margin-top: 1rem;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, #00ff41, #00fffc);
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all .3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 255, 252, .8);
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .sidebar {
+                position: static;
+                max-height: none;
+                margin-bottom: 2rem;
+            }
+
+            .sidebar-nav-item {
+                display: inline-block;
+                margin-right: 1rem;
+                border-left: none;
+                border-bottom: 2px solid transparent;
+                padding: 0.5rem;
+            }
+
+            .sidebar-nav-item:hover,
+            .sidebar-nav-item.active {
+                border-bottom-color: #00fffc;
+                transform: translateY(-2px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero,
+            .section,
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+    <div class="scan-line"></div>
+    <div class="custom-cursor">
+        <div class="cursor-pulse"></div>
+    </div>
+
+    <div class="content-wrapper">
+        <header class="header">
+            <h1 class="logo" id="logoContainer">
+                <img src="{% static 'images/websiteexpresslogo.gif' %}" 
+                     alt="WebsiteExpress - Premier UI/UX Design Agency" 
+                     class="logo-img"
+                     onerror="this.style.display='none'">
+                <span>WebsiteExpress IT Solution — UI/UX Design</span>
+            </h1>
+            <a href="{% url 'home' %}" class="back-btn" aria-label="Back to homepage">← Back</a>
+        </header>
+
+        <nav class="sidebar">
+            <h4>Navigation</h4>
+            <div id="sidebarNav"></div>
+        </nav>
+
+        <main class="main-content">
+            <section class="page-hero" id="hero-section">
+                <h1 class="page-title">✨ Design That Makes Customers Happy</h1>
+                <p class="page-subtitle">We don't just make things look pretty. 
+We create websites and apps that are so easy to use, your customers will love you for it.
+
+Bad design loses customers. Great design makes money.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Get Free Design Review</a>
+                    <a href="#part1" class="btn btn-secondary">See How We Work</a>
+                </div>
+            </section>
+
+            <div id="contentSections"></div>
+            <div id="servicesSection"></div>
+            <div id="contactSection"></div>
+        </main>
+    </div>
+
+    <script>
+        const DATA = {
+            intro: "Dear Business Owner,\n\nIn today's world, your customers judge your business by how easy your website or app is to use. If they get confused or frustrated, they leave - probably to your competitor.\n\nGood design is invisible. When something works perfectly, people don't think about the design - they just enjoy using it. That's what we create: websites and apps that feel natural and effortless.\n\nThink of it like this: A beautiful restaurant with terrible service will lose customers. But a beautiful restaurant with amazing service? That's where people come back again and again. We make sure your digital presence has both.",
+            
+            parts: [
+                {
+                    id: "part1",
+                    title: "Part 1: Understanding UI and UX (Simple Explanation)",
+                    subtitle: "UI and UX are two different things that work together. Let's use a car example to explain.",
+                    table: {
+                        headers: ["Aspect", "UI (User Interface)", "UX (User Experience)"],
+                        rows: [
+                            ["What It Means", "How it LOOKS - The colors, buttons, images, fonts, and overall visual appearance.", "How it FEELS - How easy, logical, and satisfying it is to actually use and complete tasks."],
+                            ["Car Example", "The car's beautiful exterior paint, comfortable leather seats, and modern dashboard design.", "How smooth the car drives, how responsive the brakes are, how easy the controls are to reach."],
+                            ["Our Goal", "Make it beautiful, professional, and trustworthy so people want to use it.", "Make it so easy to use that people can complete their tasks without thinking or getting confused."],
+                            ["Example", "A stunning homepage with beautiful photos and attractive colors.", "Finding what you need in 2 clicks instead of 10. Checkout process that takes 30 seconds, not 5 minutes."]
+                        ]
+                    },
+                    closing: "Key Point: Beautiful design (UI) with terrible usability (UX) is useless. Ugly design with great usability is better, but not ideal. We give you both - beautiful AND easy to use."
+                },
+                {
+                    id: "part2",
+                    title: "Part 2: Why Good Design Makes You More Money",
+                    subtitle: "Investing in professional design isn't just about looking good. It directly increases your sales and reduces your costs.",
+                    benefits: [
+                        {
+                            title: "1. Increase Sales (More Conversions)",
+                            problem: "Your website gets visitors, but they don't buy. Why? Confusing forms, hidden prices, hard-to-find buttons, or unclear next steps.",
+                            solution: "We optimize every step of your sales process. We make the 'Buy Now' button obvious. We simplify forms to ask only essential questions. We remove confusion at every step.",
+                            result: "More visitors become customers. A typical improvement is 20-40% more sales from the same traffic. That's more money without spending more on ads."
+                        },
+                        {
+                            title: "2. Keep Customers Coming Back (Loyalty)",
+                            problem: "When your app or website is frustrating to use, customers try it once and never return. They switch to competitors who offer a smoother experience.",
+                            solution: "We design for ease and trust. Complex tasks feel simple. Everything works as expected. Using your product becomes a pleasant experience, not a chore.",
+                            result: "Customers stay longer, buy more often, and recommend you to friends. Happy customers are your best marketing."
+                        },
+                        {
+                            title: "3. Save Money on Support & Development",
+                            problem: "Poorly designed interfaces generate thousands of support tickets with basic questions. Unclear features require expensive fixes later.",
+                            solution: "We test designs with real users BEFORE coding starts. Clear interfaces mean users don't need help. Proper planning prevents expensive rewrites.",
+                            result: "Support ticket volume drops by 50-70%. Development costs are lower because we get it right the first time. Your team can focus on growth, not fixing problems."
+                        }
+                    ]
+                },
+                {
+                    id: "part3",
+                    title: "Part 3: Our Simple, Proven Design Process",
+                    subtitle: "We don't guess. We don't rely on trends. We follow a tested process that delivers results every time.",
+                    table: {
+                        headers: ["Step", "What We Do", "Why It Helps You"],
+                        rows: [
+                            ["1. Listen & Research", "We talk to your actual customers (not just you). We analyze what competitors are doing. We map out how people currently try to use your system.", "We discover the real problems your customers face - not what you think the problems are. This prevents building the wrong solution."],
+                            ["2. Sketch & Prototype", "We create simple wireframes (basic blueprints) first. Then we build realistic, clickable prototypes that look and feel like the real thing.", "You can see and test the entire design BEFORE spending money on development. Changes are cheap at this stage."],
+                            ["3. Test with Real Users", "We put the prototype in front of 5-10 real users and watch them try to complete tasks. We see where they get confused or stuck.", "This step guarantees the final product will be easy to use. We fix problems before they become expensive."],
+                            ["4. Beautiful Visual Design", "Finally, we add the polish: your brand colors, professional typography, stunning images, and smooth animations.", "The product looks premium and professional, building instant trust with your customers. First impressions matter."]
+                        ]
+                    }
+                },
+                {
+                    id: "part4",
+                    title: "What You Get: The Complete Package",
+                    subtitle: "When you work with us, here's exactly what you receive.",
+                    closing: "We don't just hand you pretty pictures. We give you a complete design system ready for development, plus ongoing support to ensure implementation is perfect."
+                }
+            ],
+            
+            services: [
+                {
+                    icon: "🎨",
+                    title: "Website UI Design",
+                    description: "Beautiful, modern website design that represents your brand perfectly. Every page designed to guide visitors toward taking action.",
+                    keywords: "Website Design, Landing Pages, Homepage Design"
+                },
+                {
+                    icon: "📱",
+                    title: "Mobile App Design",
+                    description: "iOS and Android app interfaces that feel native and natural. Easy to use on small screens with thumb-friendly buttons and clear navigation.",
+                    keywords: "App Design, Mobile UI, iOS Design, Android Design"
+                },
+                {
+                    icon: "🔄",
+                    title: "Redesign Existing Products",
+                    description: "Fix your current website or app that's not performing well. We identify problems and create a modern, user-friendly version.",
+                    keywords: "Website Redesign, App Redesign, UI Refresh"
+                },
+                {
+                    icon: "🧪",
+                    title: "User Testing & Research",
+                    description: "Watch real users try to use your product. We record sessions, identify problems, and provide detailed recommendations for improvement.",
+                    keywords: "User Testing, Usability Testing, User Research"
+                },
+                {
+                    icon: "📊",
+                    title: "Conversion Optimization (CRO)",
+                    description: "Optimize your sales funnel to convert more visitors into customers. We test different versions to find what works best.",
+                    keywords: "CRO, Conversion Rate Optimization, A/B Testing"
+                },
+                {
+                    icon: "🖼️",
+                    title: "Prototyping & Wireframing",
+                    description: "Interactive prototypes you can click through before development starts. See exactly how everything will work.",
+                    keywords: "Prototypes, Wireframes, Interactive Mockups"
+                },
+                {
+                    icon: "📐",
+                    title: "Design System Creation",
+                    description: "A complete library of reusable components (buttons, forms, colors, fonts) that keeps your brand consistent everywhere.",
+                    keywords: "Design System, Style Guide, Component Library"
+                },
+                {
+                    icon: "⚡",
+                    title: "UX Audit & Consulting",
+                    description: "Expert review of your existing product. We identify usability problems and provide a prioritized list of improvements.",
+                    keywords: "UX Audit, Heuristic Evaluation, Expert Review"
+                }
+            ]
+        };
+
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value ?? '';
+        }
+
+        function setHTML(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = value ?? '';
+        }
+
+        function buildSidebarNav() {
+            const items = [
+                { label: "Introduction", href: "#hero-section" },
+                ...DATA.parts.map(p => ({ label: p.title.replace(/Part \d+: /, ''), href: `#${p.id}` })),
+                { label: "Our Services", href: "#services" },
+                { label: "Get Started", href: "#contact" }
+            ];
+            const html = items.map(item => 
+                `<a href="${item.href}" class="sidebar-nav-item">${item.label}</a>`
+            ).join('');
+            setHTML('sidebarNav', html);
+            
+            document.querySelectorAll('.sidebar-nav-item').forEach(a => {
+                a.addEventListener('click', e => {
+                    e.preventDefault();
+                    const href = a.getAttribute('href');
+                    const target = document.querySelector(href);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        }
+
+        function renderParts() {
+            let html = `<section class="section">
+                <h2 class="section-title">Why Design Matters</h2>
+                <p class="section-subtitle" style="white-space: pre-line;">${DATA.intro}</p>
+            </section>`;
+
+            DATA.parts.forEach(part => {
+                html += `<section class="section" id="${part.id}">
+                    <h2 class="section-title">${part.title}</h2>
+                    <p class="section-subtitle">${part.subtitle}</p>`;
+
+                if (part.table) {
+                    html += `<div class="blog-table-wrapper">
+                        <table class="blog-table">
+                            <thead>
+                                <tr>${part.table.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+                            </thead>
+                            <tbody>
+                                ${part.table.rows.map(row => 
+                                    `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`
+                                ).join('')}
+                            </tbody>
+                        </table>
+                    </div>`;
+                }
+
+                if (part.closing) {
+                    html += `<p class="section-subtitle" style="margin-top: 2rem; font-weight: 600; color: #00ff41;">${part.closing}</p>`;
+                }
+
+                if (part.benefits) {
+                    part.benefits.forEach(benefit => {
+                        html += `<div class="blog-content">
+                            <h3>${benefit.title}</h3>
+                            <p><strong>The Problem:</strong> ${benefit.problem}</p>
+                            <p><strong>Our Solution:</strong> ${benefit.solution}</p>
+                            <p><strong>The Result:</strong> ${benefit.result}</p>
+                        </div>`;
+                    });
+                }
+
+                if (part.id === 'part4') {
+                    html += `<div class="types-grid" style="margin-top: 2rem;">
+                        <div class="type-card">
+                            <div class="type-icon">📋</div>
+                            <div class="type-title">Complete Wireframes</div>
+                            <p class="type-description">Detailed blueprints showing every page layout, button placement, and user flow.</p>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-icon">🎨</div>
+                            <div class="type-title">High-Fidelity Designs</div>
+                            <p class="type-description">Pixel-perfect final designs with all colors, images, fonts, and animations specified.</p>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-icon">🔗</div>
+                            <div class="type-title">Interactive Prototype</div>
+                            <p class="type-description">Clickable prototype you can share with stakeholders to test before development.</p>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-icon">📖</div>
+                            <div class="type-title">Design System</div>
+                            <p class="type-description">Reusable component library ensuring consistency across your entire product.</p>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-icon">📊</div>
+                            <div class="type-title">User Testing Reports</div>
+                            <p class="type-description">Detailed findings from real user tests with video recordings and recommendations.</p>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-icon">👨‍💻</div>
+                            <div class="type-title">Developer Handoff</div>
+                            <p class="type-description">All assets, specifications, and code snippets ready for your development team.</p>
+                        </div>
+                    </div>`;
+                }
+
+                html += `</section>`;
+            });
+
+            setHTML('contentSections', html);
+        }
+
+        function renderServices() {
+            const html = `
+                <section class="section" id="services">
+                    <h2 class="section-title">Our UI/UX Design Services</h2>
+                    <p class="section-subtitle">From initial research to final implementation, we handle every aspect of creating user-friendly digital products.</p>
+                    <div class="types-grid">
+                        ${DATA.services.map(service => `
+                            <div class="type-card" onclick="prefillForm('${service.title}')">
+                                <div class="type-icon">${service.icon}</div>
+                                <div class="type-title">${service.title}</div>
+                                <p class="type-description">${service.description}</p>
+                                <p style="font-size: 0.9rem; color: #00ff41; margin-top: 1rem;">
+                                    <strong>Keywords:</strong> ${service.keywords}
+                                </p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+            setHTML('servicesSection', html);
+        }
+
+        function renderContact() {
+            const html = `
+                <section class="form-section" id="contact">
+                    <h2 style="font-size:2.2rem;color:#00fffc;text-align:center;margin-bottom:1rem">
+                        Get Your Free Design Review
+                    </h2>
+                    <p style="color:rgba(255,255,255,.8);text-align:center;margin-bottom:2rem">
+                        Send us your current website or app. We'll review it and show you exactly what's working, 
+                        what's not, and how we can improve it. No cost, no obligations.
+                    </p>
+                    <form class="form-container" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" id="fullName" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Company Name</label>
+                            <input type="text" class="form-input" id="companyName" placeholder="Your company (optional)">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-input" id="phoneNumber" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-input" id="emailAddress" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group" style="grid-column:1 / -1">
+                            <label class="form-label">Project Details *</label>
+                            <textarea class="form-textarea" id="projectDetails" placeholder="Tell us about your project. For example: I need a mobile app designed for a food delivery service. Budget is around 2 lakhs. Need it completed in 2 months." required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">Talk to Our Designer</button>
+                    </form>
+                </section>
+            `;
+            setHTML('contactSection', html);
+        }
+
+        function prefillForm(serviceName) {
+            const ta = document.getElementById('projectDetails');
+            if (ta) {
+                ta.value = `I'm interested in "${serviceName}".\n\nPlease let me know:\n• What's included in this service\n• How much it costs\n• How long it takes\n• Examples of your previous work\n\nLooking forward to discussing!`;
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullName').value || '';
+            const company = document.getElementById('companyName').value || '';
+            const phone = document.getElementById('phoneNumber').value || '';
+            const email = document.getElementById('emailAddress').value || '';
+            const details = document.getElementById('projectDetails').value || '';
+            
+            if (!name || !phone || !email || !details) {
+                alert('Please fill all required fields.');
+                return;
+            }
+            
+            const companyText = company ? ` from ${company}` : '';
+            const msg = `Hi, I'm ${name}${companyText}.\n\n${details}\n\nMy Contact Details:\nPhone: ${phone}\nEmail: ${email}\n\nI'd like to discuss UI/UX design services.`;
+            const wa = `https://wa.me/917000748316?text=${encodeURIComponent(msg)}`;
+            window.open(wa, '_blank');
+            alert('✅ Opening WhatsApp... Our design expert will help you right away!');
+        }
+
+        function initCustomCursor() {
+            const cursor = document.querySelector('.custom-cursor');
+            if (!cursor) return;
+            
+            document.addEventListener('mousemove', e => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+            
+            document.addEventListener('mousedown', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            });
+            
+            document.addEventListener('mouseup', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        }
+
+        function initSidebarScrollTracker() {
+            const sections = document.querySelectorAll('.main-content section[id]');
+            const navLinks = document.querySelectorAll('.sidebar-nav-item');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-20% 0px -70% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        function initThreeJSBackground() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !window.THREE) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+
+            // Create design-themed particles (like UI elements)
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particleCount = 1200;
+            const posArray = new Float32Array(particleCount * 3);
+            const colorArray = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 15;
+                colorArray[i] = Math.random() * 0.5 + 0.5;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.03,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.7,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particleMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particleMesh);
+
+            // Create UI frame-like structures
+            const frameGeometry = new THREE.BoxGeometry(2, 1.5, 0.1);
+            const frameMaterial = new THREE.MeshBasicMaterial({
+                color: 0x00fffc,
+                transparent: true,
+                opacity: 0.2,
+                wireframe: true
+            });
+
+            for (let i = 0; i < 8; i++) {
+                const frame = new THREE.Mesh(frameGeometry, frameMaterial);
+                frame.position.set(
+                    (Math.random() - 0.5) * 10,
+                    (Math.random() - 0.5) * 10,
+                    (Math.random() - 0.5) * 10
+                );
+                frame.rotation.set(
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI
+                );
+                frame.userData = {
+                    rotationSpeed: {
+                        x: Math.random() * 0.01 - 0.005,
+                        y: Math.random() * 0.01 - 0.005,
+                        z: Math.random() * 0.01 - 0.005
+                    }
+                };
+                scene.add(frame);
+            }
+
+            camera.position.z = 8;
+
+            const frames = scene.children.filter(child => child instanceof THREE.Mesh);
+
+            function animate() {
+                requestAnimationFrame(animate);
+
+                particleMesh.rotation.x += 0.0003;
+                particleMesh.rotation.y += 0.0005;
+
+                frames.forEach(frame => {
+                    frame.rotation.x += frame.userData.rotationSpeed.x;
+                    frame.rotation.y += frame.userData.rotationSpeed.y;
+                    frame.rotation.z += frame.userData.rotationSpeed.z;
+                });
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        function initialize() {
+            try { buildSidebarNav(); } catch (e) { console.error('Sidebar error', e); }
+            try { renderParts(); } catch (e) { console.error('Parts error', e); }
+            try { renderServices(); } catch (e) { console.error('Services error', e); }
+            try { renderContact(); } catch (e) { console.error('Contact error', e); }
+            try { initCustomCursor(); } catch (e) { console.error('Cursor error', e); }
+            try { initThreeJSBackground(); } catch (e) { console.error('ThreeJS error', e); }
+            try { initSidebarScrollTracker(); } catch (e) { console.error('Scroll tracker error', e); }
+        }
+
+        document.addEventListener('DOMContentLoaded', initialize);
+    </script>
+</body>
+</html>

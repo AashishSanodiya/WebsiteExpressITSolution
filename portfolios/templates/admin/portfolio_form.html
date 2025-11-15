@@ -1,0 +1,549 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #f5f5f5;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .header h1 {
+        color: #333;
+        font-size: 2rem;
+    }
+
+    .back-btn {
+        background: white;
+        border: 2px solid #333;
+        color: #333;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+    }
+
+    .back-btn:hover {
+        background: #333;
+        color: white;
+        transform: translateX(-5px);
+    }
+
+    .form-section {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+        color: #333;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group input[type="url"],
+    .form-group input[type="email"],
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 15px;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        color: #333;
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #333;
+        background: white;
+        box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .image-preview {
+        margin-top: 15px;
+        max-width: 300px;
+    }
+
+    .image-preview img {
+        max-width: 100%;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        display: block;
+    }
+
+    .help-text {
+        color: #888;
+        font-size: 0.85rem;
+        margin-top: 5px;
+    }
+
+    .formset-container {
+        background: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .formset-item {
+        background: white;
+        padding: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        margin-bottom: 12px;
+    }
+
+    .formset-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .formset-item input {
+        margin-bottom: 10px;
+    }
+
+    .add-more-btn {
+        display: inline-block;
+        background: #f0f0f0;
+        border: 2px dashed #999;
+        color: #333;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .add-more-btn:hover {
+        background: #e8e8e8;
+        border-color: #333;
+    }
+
+    .checkbox-group {
+        display: flex;
+        gap: 30px;
+        margin-top: 10px;
+    }
+
+    .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        border: 1px solid #ddd;
+    }
+
+    .checkbox-item label {
+        margin: 0;
+        color: #555;
+        font-weight: 400;
+        cursor: pointer;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .btn {
+        padding: 12px 35px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-save {
+        background: #333;
+        color: white;
+        flex: 0 1 auto;
+    }
+
+    .btn-save:hover {
+        background: #000;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .btn-cancel {
+        background: #f0f0f0;
+        border: 1px solid #ddd;
+        color: #333;
+        flex: 0 1 auto;
+    }
+
+    .btn-cancel:hover {
+        background: #e0e0e0;
+    }
+
+    .errorlist {
+        list-style: none;
+        background: #fff3cd;
+        border-left: 3px solid #ffc107;
+        color: #856404;
+        padding: 10px 15px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+    }
+
+    .errorlist li {
+        margin: 5px 0;
+    }
+
+    .required::after {
+        content: " *";
+        color: #dc3545;
+    }
+
+    .field-description {
+        color: #666;
+        font-size: 0.85rem;
+        margin-top: 8px;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .header {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+        }
+
+        .form-section {
+            padding: 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+        .checkbox-group {
+            flex-direction: column;
+            gap: 15px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="header">
+        <h1>{{ title }}</h1>
+        <a href="{% url 'portfolio_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    {% if form.non_field_errors %}
+        <div class="errorlist">
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- BASIC INFORMATION SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">📋 Basic Information</h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.title.id_for_label }}" class="required">Project Title</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                        <div class="errorlist">{{ form.title.errors }}</div>
+                    {% endif %}
+                    <div class="field-description">e.g., Manufacturing Company Website, E-Commerce Store</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.year.id_for_label }}" class="required">Year</label>
+                    {{ form.year }}
+                    {% if form.year.errors %}
+                        <div class="errorlist">{{ form.year.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.category.id_for_label }}" class="required">Category</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}
+                        <div class="errorlist">{{ form.category.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.project_type.id_for_label }}" class="required">Project Type</label>
+                    {{ form.project_type }}
+                    {% if form.project_type.errors %}
+                        <div class="errorlist">{{ form.project_type.errors }}</div>
+                    {% endif %}
+                    <div class="field-description">e.g., Website Development, Full E-Commerce Platform</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEATURED IMAGE SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">🖼️ Featured Image</h2>
+
+            <div class="form-group">
+                <label for="{{ form.featured_image.id_for_label }}" class="required">Main Project Image</label>
+                {{ form.featured_image }}
+                {% if form.featured_image.errors %}
+                    <div class="errorlist">{{ form.featured_image.errors }}</div>
+                {% endif %}
+                <div class="field-description">Recommended size: 600x400 pixels. This image appears on the portfolio card.</div>
+                {% if form.featured_image.value %}
+                    <div class="image-preview">
+                        <img src="{{ form.featured_image.value.url }}" alt="Preview">
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.video_url.id_for_label }}">Video URL (Optional)</label>
+                {{ form.video_url }}
+                {% if form.video_url.errors %}
+                    <div class="errorlist">{{ form.video_url.errors }}</div>
+                {% endif %}
+                <div class="field-description">YouTube or Vimeo video link for project demonstration</div>
+            </div>
+        </div>
+
+        <!-- DESCRIPTION SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">📝 Description</h2>
+
+            <div class="form-group">
+                <label for="{{ form.short_description.id_for_label }}" class="required">Short Description</label>
+                {{ form.short_description }}
+                {% if form.short_description.errors %}
+                    <div class="errorlist">{{ form.short_description.errors }}</div>
+                {% endif %}
+                <div class="field-description">Brief description shown on portfolio card (max 300 characters). Keep it concise and engaging.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.full_description.id_for_label }}" class="required">Full Description</label>
+                {{ form.full_description }}
+                {% if form.full_description.errors %}
+                    <div class="errorlist">{{ form.full_description.errors }}</div>
+                {% endif %}
+                <div class="field-description">Detailed description shown on project detail page. Describe the challenge, solution, and benefits.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.content.id_for_label }}">Additional Content (Optional)</label>
+                {{ form.content }}
+                {% if form.content.errors %}
+                    <div class="errorlist">{{ form.content.errors }}</div>
+                {% endif %}
+                <div class="field-description">Full project content. HTML allowed for formatting.</div>
+            </div>
+        </div>
+
+        <!-- PROJECT LINK SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">🔗 Project Link</h2>
+
+            <div class="form-group">
+                <label for="{{ form.project_link.id_for_label }}">Live Project URL (Optional)</label>
+                {{ form.project_link }}
+                {% if form.project_link.errors %}
+                    <div class="errorlist">{{ form.project_link.errors }}</div>
+                {% endif %}
+                <div class="field-description">Direct link to the live project or demo. e.g., https://yourproject.com</div>
+            </div>
+        </div>
+
+        <!-- TECHNOLOGIES SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">⚙️ Technologies & Tools Used</h2>
+            <div class="field-description" style="margin-bottom: 20px;">Add all technologies, frameworks, and tools used in this project. Examples: React, PHP, WordPress, MySQL, etc.</div>
+            
+            <div class="formset-container">
+                {{ tech_formset.management_form }}
+                {% for form_item in tech_formset %}
+                    <div class="formset-item">
+                        {{ form_item.name }}
+                        {% if form_item.DELETE %}
+                            <label style="margin-top: 10px; display: flex; gap: 8px; align-items: center; color: #666;">
+                                {{ form_item.DELETE }}
+                                <span>Remove this technology</span>
+                            </label>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- RESULTS/METRICS SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">📊 Results & Metrics</h2>
+            <div class="field-description" style="margin-bottom: 20px;">Add measurable results achieved. Examples: Metric = "150%", Label = "Traffic Increase"</div>
+            
+            <div class="formset-container">
+                {{ result_formset.management_form }}
+                {% for form_item in result_formset %}
+                    <div class="formset-item">
+                        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 15px;">
+                            {{ form_item.metric }}
+                            {{ form_item.label }}
+                        </div>
+                        {% if form_item.DELETE %}
+                            <label style="margin-top: 10px; display: flex; gap: 8px; align-items: center; color: #666;">
+                                {{ form_item.DELETE }}
+                                <span>Remove this result</span>
+                            </label>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- GALLERY IMAGES SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">🎨 Gallery Images</h2>
+            <div class="field-description" style="margin-bottom: 20px;">Add multiple images of the project. These will be displayed in the project detail page slideshow.</div>
+            
+            <div class="formset-container">
+                {{ image_formset.management_form }}
+                {% for form_item in image_formset %}
+                    <div class="formset-item">
+                        <div style="display: grid; grid-template-columns: 2fr 1fr 0.5fr; gap: 15px; align-items: start;">
+                            <div>
+                                {{ form_item.image }}
+                            </div>
+                            <div>
+                                {{ form_item.caption }}
+                            </div>
+                            <div>
+                                {{ form_item.order }}
+                            </div>
+                        </div>
+                        {% if form_item.DELETE %}
+                            <label style="margin-top: 10px; display: flex; gap: 8px; align-items: center; color: #666;">
+                                {{ form_item.DELETE }}
+                                <span>Remove this image</span>
+                            </label>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- STATUS SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">✓ Publishing Status</h2>
+
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    {{ form.is_featured }}
+                    <label for="{{ form.is_featured.id_for_label }}">Mark as Featured Project</label>
+                </div>
+                <div class="checkbox-item">
+                    {{ form.is_active }}
+                    <label for="{{ form.is_active.id_for_label }}">Active (Show on Website)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="form-actions">
+            <button type="submit" class="btn btn-save">💾 Save Project</button>
+            <a href="{% url 'portfolio_dashboard' %}" class="btn btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
