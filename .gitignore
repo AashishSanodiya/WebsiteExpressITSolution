@@ -3,10 +3,12 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.egg-info/
+
+# Environments
 env/
 venv/
 .venv/
-*.egg-info/
 
 # Django
 db.sqlite3
