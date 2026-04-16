@@ -1,0 +1,2064 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- PRIMARY TITLE & DESCRIPTION - USA & INDIA TARGETED -->
+    <title>Professional IT Services India & USA | Web Development, SEO, Digital Marketing | WebsiteExpress</title>
+    <meta name="description"
+        content="Expert IT services for USA and India businesses. Website development, mobile apps, SEO optimization, digital marketing. Proven results: 50+ projects, 100+ clients. Free consultation available." />
+
+    <!-- KEYWORDS - GOOGLE 2024 GUIDELINES - FOCUS ON USER INTENT -->
+    <meta name="keywords"
+        content="web development services, SEO company, digital marketing agency, mobile app development, e-commerce solutions, website design, business development, cloud hosting, custom software development, UI UX design" />
+
+    <meta name="author" content="WebsiteExpress IT Solution" />
+    <meta name="publisher" content="WebsiteExpress IT Solution" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+    <!-- GEO-TARGETING FOR USA & INDIA -->
+    <meta name="geo.region" content="IN-MP,US" />
+    <meta name="geo.placename" content="Chhindwara, Madhya Pradesh, India; USA" />
+    <meta name="geo.position" content="22.0567;78.9369" />
+    <meta name="ICBM" content="22.0567, 78.9369" />
+
+    <!-- LANGUAGE ALTERNATE TAGS -->
+    <link rel="alternate" hreflang="en" href="https://websiteexpress.in/services" />
+    <link rel="alternate" hreflang="en-US" href="https://websiteexpress.in/services" />
+    <link rel="alternate" hreflang="en-IN" href="https://websiteexpress.in/services" />
+    <link rel="alternate" hreflang="hi" href="https://websiteexpress.in/services" />
+    <link rel="alternate" hreflang="x-default" href="https://websiteexpress.in/services" />
+
+    <!-- CANONICAL URL -->
+    <link rel="canonical" href="https://websiteexpress.in/services" />
+
+    <!-- OPEN GRAPH - SOCIAL SHARING OPTIMIZATION -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://websiteexpress.in/services" />
+    <meta property="og:title" content="Professional IT Services | Web Development & SEO Solutions" />
+    <meta property="og:description"
+        content="Transform your business with expert web development, SEO, and digital marketing services. 50+ successful projects across USA and India." />
+    <meta property="og:image" content="https://websiteexpress.in/images/services-og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="WebsiteExpress IT Solution" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+
+    <!-- TWITTER CARD - TWITTER OPTIMIZATION -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://websiteexpress.in/services" />
+    <meta name="twitter:title" content="Professional IT Services | Web Development & SEO" />
+    <meta name="twitter:description"
+        content="Expert IT solutions for businesses in USA and India. Web development, SEO, digital marketing services." />
+    <meta name="twitter:image" content="https://websiteexpress.in/images/services-twitter-image.jpg" />
+    <meta name="twitter:creator" content="@websiteexpress" />
+    <meta name="twitter:site" content="@websiteexpress" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/gif" sizes="32x32" href="{% static 'images/websiteexpresslogo.gif' %}">
+    <link rel="icon" type="image/gif" sizes="16x16" href="{% static 'images/websiteexpresslogo.gif' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/websiteexpresslogo.gif' %}">
+    <link rel="shortcut icon" href="{% static 'images/websiteexpresslogo.gif' %}">
+
+    <!-- PRELOAD CRITICAL RESOURCES -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        as="style" />
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" as="script" />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+
+    <!-- STRUCTURED DATA - GOOGLE 2024 REQUIREMENTS -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": "https://websiteexpress.in",
+        "name": "WebsiteExpress IT Solution",
+        "alternateName": "WebsiteExpress",
+        "url": "https://websiteexpress.in/services",
+        "logo": "https://websiteexpress.in/websiteexpresslogo.gif",
+        "image": "https://websiteexpress.in/images/company-image.jpg",
+        "description": "Professional IT services including web development, SEO, digital marketing, and app development for businesses in USA and India",
+        "telephone": "+91-7000748316",
+        "email": "info@websiteexpress.in",
+        "address": [
+            {
+                "@type": "PostalAddress",
+                "streetAddress": "Chhindwara",
+                "addressLocality": "Chhindwara",
+                "addressRegion": "Madhya Pradesh",
+                "postalCode": "480001",
+                "addressCountry": "IN"
+            }
+        ],
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "22.0567",
+            "longitude": "78.9369"
+        },
+        "areaServed": [
+            {
+                "@type": "Country",
+                "name": "India"
+            },
+            {
+                "@type": "Country",
+                "name": "United States"
+            }
+        ],
+        "priceRange": "₹₹",
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "100",
+            "bestRating": "5",
+            "worstRating": "1"
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "IT Services Catalog",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Website Development",
+                        "description": "Custom responsive websites with SEO optimization"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Mobile App Development",
+                        "description": "iOS and Android native and cross-platform applications"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "SEO & Digital Marketing",
+                        "description": "Search engine optimization and digital marketing campaigns"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "E-Commerce Solutions",
+                        "description": "Complete e-commerce platform development and optimization"
+                    }
+                }
+            ]
+        },
+        "sameAs": [
+            "https://facebook.com/websiteexpress",
+            "https://twitter.com/websiteexpress",
+            "https://linkedin.com/company/websiteexpress",
+            "https://instagram.com/websiteexpress"
+        ],
+        "knowsAbout": [
+            "Web Development",
+            "Mobile App Development",
+            "Search Engine Optimization",
+            "Digital Marketing",
+            "E-Commerce",
+            "Cloud Solutions",
+            "Custom Software",
+            "UI/UX Design"
+        ]
+    }
+    </script>
+
+    <!-- BREADCRUMB SCHEMA -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://websiteexpress.in/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Services",
+                "item": "https://websiteexpress.in/services"
+            }
+        ]
+    }
+    </script>
+
+    <!-- FAQPage SCHEMA -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What IT services do you offer?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "We offer comprehensive IT services including web development, mobile app development, SEO, digital marketing, e-commerce solutions, cloud hosting, custom software development, and UI/UX design."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Do you serve clients in USA and India?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, we serve businesses across USA and India with proven track record of 50+ successful projects and 100+ satisfied clients."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How long does website development take?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Simple websites take 2-3 weeks while complex e-commerce platforms take 4-8 weeks depending on requirements and features."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Courier New', monospace;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: #000;
+            color: #00fffc;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border: 2px solid #00fffc;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform .15s ease-out;
+        }
+
+        .cursor-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 252, .3);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 252, .8);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 255, 252, 0);
+            }
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 252, .1);
+            animation: scan 5s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 252, .3);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .2rem;
+            background: linear-gradient(to right, #00fffc, #0084ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+            margin-right: 10px;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 252, 0.5));
+        }
+
+        .back-btn {
+            background: rgba(0, 255, 252, .1);
+            border: 1px solid rgba(0, 255, 252, .3);
+            color: #00fffc;
+            padding: .8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all .3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 255, 252, .2);
+            border-color: #00fffc;
+            box-shadow: 0 0 15px rgba(0, 255, 252, .4);
+            transform: translateX(-5px);
+        }
+
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .3);
+            border-radius: 8px;
+        }
+
+        .badge {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 255, 252, .05);
+            border-radius: 8px;
+            transition: all .3s ease;
+        }
+
+        .badge:hover {
+            background: rgba(0, 255, 252, .1);
+            transform: translateY(-5px);
+        }
+
+        .badge-icon {
+            font-size: 2rem;
+            margin-bottom: .5rem;
+        }
+
+        .badge-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00fffc;
+            display: block;
+        }
+
+        .badge-label {
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .7);
+            text-transform: uppercase;
+        }
+
+        .page-hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            animation: heroGlow 4s ease-in-out infinite;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 252, .05) 0%, transparent 70%);
+            animation: heroRotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes heroGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 255, 252, .3);
+                border-color: rgba(0, 255, 252, .3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 252, .5);
+                border-color: rgba(0, 255, 252, .6);
+            }
+        }
+
+        @keyframes heroRotate {
+            0% {
+                transform: rotate(0);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .page-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41, #00fffc);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, .8);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .intro-section {
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, .85);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .intro-section h2 {
+            font-size: 1.8rem;
+            color: #00fffc;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(0, 255, 252, .3);
+        }
+
+        .intro-section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #00fffc;
+            margin: 3rem 0 2rem;
+            text-shadow: 0 0 15px rgba(0, 255, 252, .5);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background: rgba(0, 20, 30, 0.85);
+            border: 2px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all .4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: cardFloat 6s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .service-card:nth-child(even) {
+            animation-delay: -3s;
+        }
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .service-card:hover {
+            border-color: #00fffc;
+            box-shadow: 0 0 30px rgba(0, 255, 252, .5);
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 252, .1), transparent);
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity .3s ease;
+            z-index: -1;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+            animation: borderGlow 2s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% {
+                background: linear-gradient(45deg, transparent, rgba(0, 255, 252, .1), transparent);
+            }
+
+            25% {
+                background: linear-gradient(135deg, transparent, rgba(0, 255, 252, .2), transparent);
+            }
+
+            50% {
+                background: linear-gradient(225deg, transparent, rgba(0, 255, 252, .1), transparent);
+            }
+
+            75% {
+                background: linear-gradient(315deg, transparent, rgba(0, 255, 252, .2), transparent);
+            }
+
+            100% {
+                background: linear-gradient(45deg, transparent, rgba(0, 255, 252, .1), transparent);
+            }
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #00fffc;
+            text-shadow: 0 0 15px rgba(0, 255, 252, .6);
+        }
+
+        .service-title {
+            font-size: 1.8rem;
+            color: #00fffc;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 255, 252, .3);
+        }
+
+        .service-description {
+            color: rgba(255, 255, 255, .85);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            min-height: 80px;
+        }
+
+        .service-highlights {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 255, 252, .05);
+            border-radius: 8px;
+        }
+
+        .service-highlights li {
+            padding: .4rem 0 .4rem 1.5rem;
+            color: rgba(255, 255, 255, .8);
+            position: relative;
+            font-size: .95rem;
+        }
+
+        .service-highlights li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00ff41;
+            font-weight: bold;
+        }
+
+        .card-image {
+            margin-top: 1rem;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 252, .1);
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.85) contrast(1.3) saturate(1.5);
+            transition: transform .6s ease, filter .3s ease;
+        }
+
+        .service-card:hover .card-image img {
+            transform: scale(1.1) rotate(2deg);
+            filter: brightness(.9) contrast(1.3) saturate(1.4);
+        }
+
+        .service-btn {
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            border: none;
+            color: #000;
+            padding: .8rem 1.5rem;
+            border-radius: 25px;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-top: 1.5rem;
+        }
+
+        .service-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 255, 252, .4);
+        }
+
+        .process-section {
+            margin: 4rem 0;
+            padding: 3rem 2rem;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+        }
+
+        .process-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #00fffc;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 15px rgba(0, 255, 252, .5);
+        }
+
+        .process-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, .8);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 255, 252, .05);
+            border: 1px solid rgba(0, 255, 252, .2);
+            border-radius: 8px;
+            transition: all .3s ease;
+        }
+
+        .process-step:hover {
+            background: rgba(0, 255, 252, .1);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00fffc;
+            margin-bottom: .5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 252, .5);
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            color: #00fffc;
+            margin-bottom: .5rem;
+            font-weight: 600;
+        }
+
+        .step-description {
+            font-size: .9rem;
+            color: rgba(255, 255, 255, .7);
+            line-height: 1.5;
+        }
+
+        .portfolio-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: rgba(0, 20, 30, 0.75);
+            border: 2px solid rgba(0, 255, 252, 0.28);
+            border-radius: 12px;
+        }
+
+        .portfolio-filters {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(0, 255, 252, .08);
+            border: 1px solid rgba(0, 255, 252, .18);
+            color: #00fffc;
+            padding: .7rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: .3px;
+            position: relative;
+            overflow: hidden;
+            transition: all .32s cubic-bezier(.2, .9, .2, 1);
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -110%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 252, 0.18), transparent);
+            transform: skewX(-15deg);
+            transition: left .6s cubic-bezier(.2, .9, .2, 1);
+            pointer-events: none;
+        }
+
+        .filter-btn:hover::before {
+            left: 120%;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: rgba(0, 255, 252, .22);
+            border-color: #00fffc;
+            color: #001018;
+            box-shadow: 0 8px 20px rgba(0, 255, 252, .18);
+            transform: translateY(-4px);
+        }
+
+        .filter-btn.active {
+            font-weight: 700;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-card {
+            background: rgba(0, 20, 30, 0.75);
+            border: 2px solid rgba(0, 255, 252, 0.18);
+            border-radius: 12px;
+            padding: 1rem;
+            transition: all .35s cubic-bezier(.2, .9, .2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: cardFloat 6s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .portfolio-card:nth-child(even) {
+            animation-delay: -3s;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #00fffc;
+            box-shadow: 0 30px 60px rgba(0, 255, 252, .22);
+        }
+
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 252, 0.06), transparent);
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity .3s ease;
+            z-index: 0;
+        }
+
+        .portfolio-card:hover::before {
+            opacity: 1;
+            animation: borderGlow 2s linear infinite;
+        }
+
+        .portfolio-card>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-image-container {
+            height: 220px;
+            overflow: hidden;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 252, 0.06);
+            margin-bottom: .8rem;
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.78) contrast(1.05);
+            transition: transform .6s ease, filter .35s ease;
+        }
+
+        .portfolio-card:hover .portfolio-image {
+            transform: scale(1.12) rotate(1.5deg);
+            filter: brightness(.98) contrast(1.25) saturate(1.25);
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: .9rem;
+            margin-bottom: .5rem;
+        }
+
+        .project-title {
+            color: #00fffc;
+            font-size: 1.05rem;
+            margin-bottom: .5rem;
+            font-weight: 600;
+        }
+
+        .project-description {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: .95rem;
+            line-height: 1.45;
+            margin-bottom: .6rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+            margin-bottom: .6rem;
+        }
+
+        .tech {
+            background: rgba(0, 255, 252, 0.05);
+            padding: .25rem .5rem;
+            border-radius: 6px;
+            font-size: .85rem;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .project-results {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+        }
+
+        .result-item {
+            background: rgba(0, 255, 252, 0.03);
+            padding: .4rem .6rem;
+            border-radius: 6px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 600;
+            font-size: .9rem;
+        }
+
+        .testimonials-section,
+        .pricing-section,
+        .faq-section,
+        .form-section {
+            margin: 4rem 0;
+            padding: 3rem 2rem;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-subtitle {
+            color: rgba(255, 255, 255, .8);
+            font-size: 1.1rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(0, 255, 252, .05);
+            border-left: 3px solid #00fffc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all .3s ease;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(0, 255, 252, .1);
+            transform: translateX(5px);
+        }
+
+        .testimonial-text {
+            color: rgba(255, 255, 255, .9);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            color: #00fffc;
+            font-weight: 600;
+        }
+
+        .testimonial-role {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all .3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: #00fffc;
+            box-shadow: 0 0 30px rgba(0, 255, 252, .4);
+        }
+
+        .pricing-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #00fffc;
+            color: #000;
+            padding: .3rem .8rem;
+            border-radius: 15px;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .pricing-card:hover {
+            border-color: #00fffc;
+            transform: translateY(-5px);
+        }
+
+        .pricing-tier {
+            font-size: 1.3rem;
+            color: #00fffc;
+            margin-bottom: .5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .pricing-amount {
+            font-size: 2.5rem;
+            color: #00fffc;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin: 1.5rem 0;
+        }
+
+        .pricing-features li {
+            padding: .5rem 0 .5rem 1.5rem;
+            color: rgba(255, 255, 255, .8);
+            position: relative;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00ff41;
+            font-weight: bold;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+
+        .faq-item {
+            background: rgba(0, 255, 252, .05);
+            border: 1px solid rgba(0, 255, 252, .2);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            color: #00fffc;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all .3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 255, 252, .1);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all .3s ease;
+            color: rgba(255, 255, 255, .85);
+            line-height: 1.6;
+        }
+
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        .faq-icon {
+            transition: transform .3s ease;
+        }
+
+        .faq-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: #00fffc;
+            margin-bottom: .5rem;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: .8rem;
+            background: rgba(0, 255, 252, .05);
+            border: 1px solid rgba(0, 255, 252, .2);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Rajdhani', monospace;
+            font-size: 1rem;
+            transition: all .3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #00fffc;
+            box-shadow: 0 0 10px rgba(0, 255, 252, .3);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            border: none;
+            color: #000;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s ease;
+            width: 100%;
+            text-transform: uppercase;
+        }
+
+        .form-submit:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 255, 252, .4);
+        }
+
+        .cta-section {
+            text-align: center;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            color: #00fffc;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, .8);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            border: none;
+            color: #000;
+            padding: 1rem 2.5rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 255, 252, .5);
+        }
+
+        @media (max-width: 768px) {
+
+            .services-grid,
+            .portfolio-grid,
+            .process-steps,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 1rem;
+            }
+
+            .page-hero,
+            .service-card,
+            .intro-section {
+                padding: 1.5rem;
+            }
+
+            .card-image-container {
+                height: 200px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+    <div class="scan-line"></div>
+    <div class="custom-cursor">
+        <div class="cursor-pulse"></div>
+    </div>
+
+    <div class="content">
+        <header class="header">
+            <h1 class="logo">
+                <img src="{% static 'images/websiteexpresslogo.gif' %}" alt="WebsiteExpress IT Solution Logo"
+                    class="logo-img" itemprop="logo">
+                <span>WebsiteExpress IT Solution</span>
+            </h1>
+            <a href="{% url 'home' %}" class="back-btn">← Back to Home</a>
+        </header>
+
+        <div class="trust-badges">
+            <div class="badge">
+                <div class="badge-icon">🚀</div>
+                <span class="badge-number">50+</span>
+                <span class="badge-label">Projects Delivered</span>
+            </div>
+            <div class="badge">
+                <div class="badge-icon">🤝</div>
+                <span class="badge-number">100+</span>
+                <span class="badge-label">Happy Clients</span>
+            </div>
+            <div class="badge">
+                <div class="badge-icon">⭐</div>
+                <span class="badge-number">98%</span>
+                <span class="badge-label">Satisfaction Rate</span>
+            </div>
+            <div class="badge">
+                <div class="badge-icon">🛡️</div>
+                <span class="badge-number">24/7</span>
+                <span class="badge-label">Support Available</span>
+            </div>
+        </div>
+
+        <section class="page-hero">
+            <h1 class="page-title">Transform Your Business with Expert IT Solutions</h1>
+            <p class="page-subtitle">Comprehensive services from website development to digital marketing - everything
+                you need to grow and dominate your market across India and USA</p>
+        </section>
+
+        <section class="intro-section">
+            <h2>Why Choose WebsiteExpress IT Solution?</h2>
+            <p>At WebsiteExpress IT Solution, we understand that every business is unique. That's why we offer a
+                comprehensive range of IT services tailored to meet your specific needs. With over 5 years of
+                experience, 50+ successfully completed projects, and 100+ satisfied clients, we've established ourselves
+                as a trusted partner for businesses across India and USA.</p>
+            <p>Our team of expert professionals combines technical expertise with creative problem-solving to deliver
+                solutions that not only meet but exceed your expectations. Whether you're looking to establish your
+                digital presence, improve your online visibility, or build a cutting-edge application, we have the
+                skills and experience to make it happen.</p>
+        </section>
+
+        <h2 class="section-title">Our Professional Services</h2>
+        <div class="services-grid" id="servicesGrid"></div>
+
+        <section class="process-section">
+            <h2 class="process-title">Our Proven 5-Step Process</h2>
+            <p class="process-subtitle">We follow a structured, transparent approach to deliver exceptional results</p>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Discovery & Planning</h3>
+                    <p class="step-description">Understanding your business goals, target audience, and requirements in
+                        detail to create a solid foundation</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">Strategy & Design</h3>
+                    <p class="step-description">Developing comprehensive strategy with detailed scope, timeline, and
+                        deliverables</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Development & Testing</h3>
+                    <p class="step-description">Building your solution with regular updates, testing, and quality
+                        assurance</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">04</div>
+                    <h3 class="step-title">Launch & Training</h3>
+                    <p class="step-description">Deploying to live environment and providing training and documentation
+                    </p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">05</div>
+                    <h3 class="step-title">Support & Growth</h3>
+                    <p class="step-description">Ongoing maintenance, optimization, and continuous improvement for
+                        sustained success</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio-section">
+            <h2 class="section-title">Latest Portfolio</h2>
+            <div id="portfolioFilters" class="portfolio-filters"></div>
+            <div id="portfolioGrid" class="portfolio-grid"></div>
+        </section>
+
+        <section class="testimonials-section">
+            <div class="section-header">
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-subtitle">Real feedback from businesses we've helped grow</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Within 3 months of SEO work, we achieved #1 ranking on Google. Lead
+                        quality and quantity both increased significantly. Highly professional team."</p>
+                    <p class="testimonial-author">Rajesh Kumar</p>
+                    <p class="testimonial-role">Director, TechVision Solutions</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Our new e-commerce website doubled our online sales in the first
+                        quarter. The design is beautiful and customers love the smooth checkout process."</p>
+                    <p class="testimonial-author">Priya Sharma</p>
+                    <p class="testimonial-role">Owner, StyleHub Fashion</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Fast delivery, excellent communication, and ongoing support. They truly
+                        understand business needs and deliver solutions that work. Best IT partner we've had."</p>
+                    <p class="testimonial-author">Amit Patel</p>
+                    <p class="testimonial-role">CEO, GrowthFirst Consulting</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section">
+            <div class="section-header">
+                <h2 class="section-title">Transparent Pricing Plans</h2>
+                <p class="section-subtitle">Choose the perfect plan for your needs with no hidden costs</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="pricing-tier">Starter</h3>
+                    <div class="pricing-amount">₹15,000</div>
+                    <ul class="pricing-features">
+                        <li>5-page responsive website</li>
+                        <li>Mobile-friendly design</li>
+                        <li>Basic SEO setup</li>
+                        <li>Contact form integration</li>
+                        <li>3 months support</li>
+                        <li>1 revision round</li>
+                    </ul>
+                    <button class="service-btn"
+                        onclick="alert('Get Starter Package\n\nWhatsApp: +91 7000748316\nEmail: info@websiteexpress.in')">Get
+                        Started</button>
+                </div>
+                <div class="pricing-card featured">
+                    <h3 class="pricing-tier">Professional</h3>
+                    <div class="pricing-amount">₹35,000</div>
+                    <ul class="pricing-features">
+                        <li>12-page custom website</li>
+                        <li>Advanced design & animations</li>
+                        <li>Complete SEO optimization</li>
+                        <li>Blog & content management</li>
+                        <li>6 months support</li>
+                        <li>3 revision rounds</li>
+                        <li>Google Analytics setup</li>
+                    </ul>
+                    <button class="service-btn"
+                        onclick="alert('Get Professional Package\n\nWhatsApp: +91 7000748316\nEmail: info@websiteexpress.in')">Most
+                        Popular</button>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="pricing-tier">Enterprise</h3>
+                    <div class="pricing-amount">₹65,000+</div>
+                    <ul class="pricing-features">
+                        <li>Custom e-commerce platform</li>
+                        <li>Payment gateway integration</li>
+                        <li>Advanced SEO & marketing</li>
+                        <li>Custom features & integrations</li>
+                        <li>12 months priority support</li>
+                        <li>Unlimited revisions</li>
+                        <li>Dedicated account manager</li>
+                    </ul>
+                    <button class="service-btn"
+                        onclick="alert('Get Enterprise Quote\n\nWhatsApp: +91 7000748316\nEmail: info@websiteexpress.in')">Contact
+                        Us</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Quick answers to common questions about our services</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How long does website development take?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Simple websites are ready in 2-3 weeks. Complex e-commerce or custom platforms take 4-8 weeks
+                        depending on specific requirements and features. We provide regular updates at every milestone
+                        to keep you informed throughout the development process.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Do design revisions come included?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, absolutely! Every package includes 2-3 revision rounds. We work until you're completely
+                        satisfied. You can request changes at major milestones and we'll implement them promptly to
+                        ensure the final product meets your vision.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What are the payment terms?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Standard payment terms: 50% advance when the project starts, and 50% upon delivery. For large
+                        projects, milestone-based payment plans are also available. We accept all major payment methods
+                        including bank transfer, UPI, and online payments.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Who handles website maintenance after launch?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        We provide ongoing maintenance and support. Basic packages include 3-6 months free support.
+                        After that, you can opt for monthly maintenance plans that include updates, backups, security
+                        monitoring, and technical support to keep your site running smoothly.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Who provides content and images?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Ideally, clients provide their own content and images as you know your business best. However,
+                        if you need help, we can assist with content writing and stock images (additional charges
+                        apply). We ensure all content is optimized for SEO.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How long before SEO results appear?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        SEO is a long-term strategy. Initial improvements appear in 2-3 months, but significant results
+                        require 4-6 months of consistent work. We provide monthly reports so you can track progress.
+                        Rankings, traffic, and leads steadily improve over time.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="section-header">
+                <h2 class="section-title">Get Your Free Project Quote</h2>
+                <p class="section-subtitle">Fill out this quick form and we'll respond within 24 hours with a custom
+                    proposal</p>
+            </div>
+            <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Your Name *</label>
+                    <input type="text" class="form-input" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number *</label>
+                    <input type="tel" class="form-input" id="phoneNumber" placeholder="+91 98765 43210" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="emailAddress" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Service Needed *</label>
+                    <select class="form-select" id="serviceSelect" required>
+                        <option value="">Select a service</option>
+                        <option value="website">Website Development</option>
+                        <option value="app">Mobile App Development</option>
+                        <option value="seo">SEO & Search Marketing</option>
+                        <option value="marketing">Digital Marketing</option>
+                        <option value="ecommerce">E-Commerce Solution</option>
+                        <option value="business">Business Development</option>
+                        <option value="other">Other / Multiple Services</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Project Details</label>
+                    <textarea class="form-textarea" id="projectDetails"
+                        placeholder="Tell us about your project requirements, goals, and timeline..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">Get Free Quote in 24 Hours</button>
+            </form>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Transform Your Business?</h2>
+            <p>Join 100+ successful businesses across India and USA who trust WebsiteExpress IT Solution for their
+                digital transformation</p>
+            <button class="cta-btn"
+                onclick="window.location.href='https://wa.me/917000748316?text=Hi,%20I%20need%20help%20with%20my%20project'">Start
+                Your Project Today</button>
+        </section>
+    </div>
+
+    <script>
+        const servicesData = [
+            {
+                icon: '🌐',
+                title: 'Website Development',
+                description: 'Fast, secure, and SEO-friendly websites...',
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+                highlights: ['Responsive Design', 'Custom CMS', 'E-Commerce Ready', 'SEO Optimized', 'Fast Loading', '1 Year Support'],
+                detailPage: '/service/web-development/'
+            },
+            {
+                icon: '📱',
+                title: 'Mobile App Development',
+                description: 'Native and cross-platform mobile apps...',
+                image: "https://images.unsplash.com/photo-1562577309-2592ab84b1bc?w=500&h=300&fit=crop",
+                highlights: ['iOS & Android', 'React Native/Flutter', 'API Integration', 'Payment Gateway', 'Push Notifications', 'App Store Deploy'],
+                detailPage: '/service/mobile-app/'
+            },
+            {
+                icon: '🔍',
+                title: 'SEO & Search Marketing',
+                description: 'Drive organic traffic and rank #1 on Google...',
+                image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=500&h=300&fit=crop",
+                highlights: ['Technical SEO Audit', 'Keyword Research', 'On-Page Optimization', 'Link Building', 'Local SEO', 'Monthly Reports'],
+                detailPage: '/service/seo/'
+            },
+            {
+                icon: '📊',
+                title: 'Digital Marketing',
+                description: 'Maximize ROI with comprehensive digital marketing campaigns...',
+                image: "https://images.unsplash.com/photo-1542744094-24638eff58bb?w=500&h=300&fit=crop",
+                highlights: ['Social Media Marketing', 'Google Ads', 'Email Campaigns', 'Content Strategy', 'Brand Development', 'Analytics Tracking'],
+                detailPage: '/service/digital-marketing/'
+            },
+            {
+                icon: '💼',
+                title: 'Business Development',
+                description: 'Strategic consulting to identify growth opportunities...',
+                image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=500&h=300&fit=crop",
+                highlights: ['Market Research', 'Lead Generation', 'Sales Optimization', 'CRM Implementation', 'Process Automation', 'Growth Strategy'],
+                detailPage: '/service/business-development/'
+            },
+            {
+                icon: '🛒',
+                title: 'E-Commerce Solutions',
+                description: 'Complete e-commerce solutions with payment integration...',
+                image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=300&fit=crop",
+                highlights: ['Custom Platform', 'WooCommerce/Shopify', 'Payment Gateway', 'Inventory System', 'Shipping Integration', 'Conversion Optimization'],
+                detailPage: '/service/ecommerce/'
+            },
+            {
+                icon: '☁️',
+                title: 'Cloud & Hosting Solutions',
+                description: 'Reliable, secure, and scalable cloud hosting...',
+                image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&h=300&fit=crop",
+                highlights: ['Cloud Server Setup', 'SSL Certificate', 'Regular Backups', 'Performance Monitoring', 'Domain Registration', '24/7 Support'],
+                detailPage: '/service/cloud-hosting/'
+            },
+            {
+                icon: '🎨',
+                title: 'UI/UX Design',
+                description: 'Beautiful and intuitive designs that enhance user experience...',
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=300&fit=crop",
+                highlights: ['User Research', 'Wireframing', 'Visual Design', 'Interactive Mockups', 'Design Systems', 'Usability Testing'],
+                detailPage: '/service/ui-ux/'
+            },
+            {
+                icon: '🔧',
+                title: 'Custom Software Development',
+                description: 'Tailor-made software solutions built for your business needs...',
+                image: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=500&h=300&fit=crop",
+                highlights: ['Custom Applications', 'Database Design', 'API Development', 'System Modernization', 'Enterprise Solutions', 'Maintenance Support'],
+                detailPage: '/service/custom-software/'
+            },
+            {
+                icon: '📘',
+                title: 'Strategic Consultation & Planning',
+                description: 'Expert strategic consulting to identify growth opportunities and plan your digital transformation journey...',
+                image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=300&fit=crop",
+                highlights: ['Market Research', 'Competitive Analysis', 'Digital Strategy', 'Roadmap Planning', 'Growth Initiatives', 'Change Management'],
+                detailPage: '/service/consultation/'
+            },
+            {
+                icon: '📊',
+                title: 'Data-Driven Optimization',
+                description: 'Leverage business intelligence and analytics for continuous optimization and data-backed decision making...',
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=300&fit=crop",
+                highlights: ['Analytics Setup', 'Data Analysis', 'Performance Metrics', 'A/B Testing', 'Insights & Reports', 'Optimization'],
+                detailPage: '/service/data-optimization/'
+            },
+            {
+                icon: '📝',
+                title: 'Content Writing & Strategy',
+                description: 'Engaging, SEO-optimized content that tells your brand story...',
+                image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=500&h=300&fit=crop",
+                highlights: ['Blog Writing', 'Copywriting', 'Content Strategy', 'SEO Content', 'Email Content', 'Social Media Copy'],
+                detailPage: '/service/contentwriting/'
+            },
+            {
+                icon: '🛡️',
+                title: 'Website Maintenance & Support',
+                description: 'Keep your website running smoothly with 24/7 monitoring, daily backups, and expert technical support...',
+                image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&h=300&fit=crop",
+                highlights: ['24/7 Monitoring', 'Daily Backups', 'Security Updates', 'Performance Optimization', 'Bug Fixes', '99.5% Uptime Guarantee'],
+                detailPage: '/service/maintenance/'
+            }
+        ];
+
+        // Hardcoded data ko replace kar do
+        let portfolioData = [];
+
+        // API se data fetch karo
+        async function fetchPortfolioFromAPI() {
+            try {
+                console.log('📥 Fetching portfolio from API...');
+                const response = await fetch('/api/portfolio/');
+                const jsonData = await response.json();
+
+                console.log('✅ API Response:', jsonData);
+
+                // API data ko format mein convert karo
+                portfolioData = jsonData.portfolios.map(p => ({
+                    category: p.category || 'website',
+                    type: p.project_type || 'Web Development',
+                    year: p.year || new Date().getFullYear(),
+                    title: p.title,
+                    description: p.short_description,
+                    image: p.featured_image || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
+                    tech: p.technologies || [],
+                    results: p.results || [],
+                    projectId: p.id,
+                    slug: p.slug
+                }));
+
+                console.log('✅ Processed portfolio data:', portfolioData);
+
+                // Grid ko re-render karo
+                renderPortfolio();
+            } catch (error) {
+                console.error('❌ Error fetching portfolio:', error);
+                console.log('📌 Fallback: Using local data...');
+                // Agar API fail ho to ye hardcoded data use kar
+                useHardcodedPortfolioData();
+            }
+        }
+
+        // // Hardcoded backup data
+        // function useHardcodedPortfolioData() {
+        //     portfolioData = [
+        //         {
+        //             category: "website",
+        //             type: "Website Development",
+        //             year: "2024",
+        //             title: "Manufacturing Company Website",
+        //             description: "Complete corporate website with product catalog, inquiry system, and SEO optimization for a leading manufacturing company.",
+        //             image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+        //             tech: ["WordPress", "Custom PHP", "SEO", "Responsive Design"],
+        //             results: [{ number: "150%", label: "Traffic Increase" }, { number: "40+", label: "Lead Generation" }],
+        //             projectId: 1
+        //         },
+        //         {
+        //             category: "ecommerce",
+        //             type: "E-Commerce",
+        //             year: "2024",
+        //             title: "Fashion E-Commerce Store",
+        //             description: "Full-featured online store with payment gateway, inventory management, and customer support system.",
+        //             image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+        //             tech: ["WooCommerce", "Payment Gateway", "Inventory System", "Mobile App"],
+        //             results: [{ number: "200%", label: "Sales Growth" }, { number: "500+", label: "Daily Visitors" }],
+        //             projectId: 2
+        //         },
+        //         {
+        //             category: "seo",
+        //             type: "SEO & Marketing",
+        //             year: "2024",
+        //             title: "Local Business SEO Campaign",
+        //             description: "Comprehensive SEO and digital marketing strategy that achieved top rankings and increased online visibility.",
+        //             image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=400&fit=crop",
+        //             tech: ["Local SEO", "Google Ads", "Social Media", "Analytics"],
+        //             results: [{ number: "#1", label: "Google Ranking" }, { number: "300%", label: "Lead Increase" }],
+        //             projectId: 3
+        //         },
+        //         {
+        //             category: "app",
+        //             type: "Mobile App",
+        //             year: "2024",
+        //             title: "Service Booking Mobile App",
+        //             description: "Custom mobile application with real-time tracking, payment integration, and customer feedback system.",
+        //             image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop",
+        //             tech: ["React Native", "API Integration", "Payment Gateway", "Push Notifications"],
+        //             results: [{ number: "1000+", label: "Downloads" }, { number: "4.8★", label: "App Rating" }],
+        //             projectId: 4
+        //         },
+        //         {
+        //             category: "website",
+        //             type: "Website Development",
+        //             year: "2023",
+        //             title: "Real Estate Portal",
+        //             description: "Advanced property listing platform with search filters, virtual tours, and integrated CRM system.",
+        //             image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop",
+        //             tech: ["Custom CMS", "Property Search", "CRM Integration", "Virtual Tours"],
+        //             results: [{ number: "50+", label: "Properties Listed" }, { number: "25", label: "Sales Closed" }],
+        //             projectId: 5
+        //         },
+        //         {
+        //             category: "ecommerce",
+        //             type: "E-Commerce",
+        //             year: "2023",
+        //             title: "Restaurant Online Ordering",
+        //             description: "Complete food ordering system with menu management, order tracking, and delivery integration.",
+        //             image: "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=600&h=400&fit=crop",
+        //             tech: ["Order Management", "Delivery Tracking", "Loyalty Program", "POS Integration"],
+        //             results: [{ number: "400%", label: "Online Orders" }, { number: "95%", label: "Customer Satisfaction" }],
+        //             projectId: 6
+        //         }
+
+        //     ];
+        //     renderPortfolio();
+        // }
+
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = servicesData.map(service => `
+                <div class="service-card" onclick="navigateToService('${service.detailPage}')">
+                    <div class="service-icon">${service.icon}</div>
+                    <h3 class="service-title">${service.title}</h3>
+                    <p class="service-description">${service.description}</p>
+                    <ul class="service-highlights">
+                        ${service.highlights.map(h => `<li>${h}</li>`).join('')}
+                    </ul>
+                    <div class="card-image">
+                        <img src="${service.image}" alt="${service.title}" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23020b12%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2300fffc%22 font-family=%22Rajdhani%22 font-size=%2220%22%3E${service.title}%3C/text%3E%3C/svg%3E';" />
+                    </div>
+                    <button class="service-btn">Learn More & Get Quote</button>
+                </div>
+            `).join('');
+        }
+
+        function navigateToService(detailPage) {
+            window.location.href = detailPage;
+        }
+
+        function renderPortfolio() {
+            const grid = document.getElementById('portfolioGrid');
+            const filters = document.getElementById('portfolioFilters');
+
+            const categories = ['all', ...new Set(portfolioData.map(p => p.category))];
+            filters.innerHTML = categories.map(cat => `
+                <button class="filter-btn ${cat === 'all' ? 'active' : ''}" data-filter="${cat}" onclick="filterPortfolio('${cat}')">
+                    ${cat.toUpperCase()}
+                </button>
+            `).join('');
+
+            grid.innerHTML = portfolioData.map(project => `
+                <div class="portfolio-card" data-category="${project.category}" onclick="navigateToPortfolio(${project.projectId})">
+                    <div class="card-image-container">
+                        <img src="${project.image}" alt="${project.title}" class="portfolio-image" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23020b12%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2300fffc%22 font-family=%22Rajdhani%22 font-size=%2224%22%3E${project.title}%3C/text%3E%3C/svg%3E';" />
+                    </div>
+                    <div class="project-meta">
+                        <span class="project-type">${project.type}</span>
+                        <span class="project-year">${project.year}</span>
+                    </div>
+                    <h3 class="project-title">${project.title}</h3>
+                    <p class="project-description">${project.description}</p>
+                    <div class="tech-stack">
+                        ${project.tech.map(t => `<span class="tech">${t}</span>`).join('')}
+                    </div>
+                    <div class="project-results">
+                        ${project.results.map(r => `
+                            <div class="result-item">
+                                <span class="result-number">${r.number}</span> ${r.label}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function navigateToPortfolio(projectId) {
+            window.location.href = `/portfolio-detail/?project=${projectId}`;
+        }
+
+        function filterPortfolio(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === category);
+            });
+
+            const cards = document.querySelectorAll('.portfolio-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            const isActive = answer.classList.contains('active');
+
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('active'));
+            document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('active'));
+
+            if (!isActive) {
+                answer.classList.add('active');
+                icon.classList.add('active');
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value;
+            const phone = document.getElementById('phoneNumber').value;
+            const email = document.getElementById('emailAddress').value;
+            const service = document.getElementById('serviceSelect').value;
+            const message = document.getElementById('projectDetails').value;
+
+            const whatsappMsg = `Hi, I'm ${name}. I need help with ${service}.${message ? ' Details: ' + message : ''} Please contact me at ${phone}${email ? ', Email: ' + email : ''}`;
+            const whatsappURL = `https://wa.me/917000748316?text=${encodeURIComponent(whatsappMsg)}`;
+
+            window.open(whatsappURL, '_blank');
+            alert('Thank you! Redirecting to WhatsApp...');
+        }
+
+        function initCustomCursor() {
+            const cursor = document.querySelector('.custom-cursor');
+            if (!cursor) return;
+
+            document.addEventListener('mousemove', e => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            document.addEventListener('mousedown', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            });
+
+            document.addEventListener('mouseup', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        }
+
+        function initThreeJSBackground() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !window.THREE) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particleCount = 1000;
+            const posArray = new Float32Array(particleCount * 3);
+            const colorArray = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+                colorArray[i] = Math.random() * 0.5 + 0.5;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.03,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particleMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particleMesh);
+
+            const gridHelper = new THREE.GridHelper(20, 20, 0x00a1a1, 0x005050);
+            gridHelper.rotation.x = Math.PI / 2;
+            scene.add(gridHelper);
+
+            const nodes = [];
+            const nodeGeometry = new THREE.IcosahedronGeometry(0.1, 3);
+            const nodeMaterial = new THREE.MeshBasicMaterial({
+                color: 0x00fffc,
+                transparent: true,
+                opacity: 0.6,
+                wireframe: true
+            });
+
+            for (let i = 0; i < 15; i++) {
+                const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
+                node.position.set(
+                    (Math.random() - 0.5) * 5,
+                    (Math.random() - 0.5) * 5,
+                    (Math.random() - 0.5) * 5
+                );
+                node.userData = {
+                    speedX: Math.random() * 0.02 - 0.01,
+                    speedY: Math.random() * 0.02 - 0.01,
+                    speedZ: Math.random() * 0.02 - 0.01
+                };
+                nodes.push(node);
+                scene.add(node);
+            }
+
+            const connections = [];
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    if (Math.random() > 0.7) {
+                        connections.push([i, j]);
+                    }
+                }
+            }
+
+            const lines = connections.map(([i, j]) => {
+                const geometry = new THREE.BufferGeometry().setFromPoints([
+                    nodes[i].position,
+                    nodes[j].position
+                ]);
+                const material = new THREE.LineBasicMaterial({
+                    color: 0x008cff,
+                    transparent: true,
+                    opacity: 0.3
+                });
+                const line = new THREE.Line(geometry, material);
+                scene.add(line);
+                return line;
+            });
+
+            camera.position.z = 5;
+
+            function animate() {
+                requestAnimationFrame(animate);
+
+                particleMesh.rotation.x += 0.0005;
+                particleMesh.rotation.y += 0.0005;
+
+                nodes.forEach(node => {
+                    node.position.x += node.userData.speedX;
+                    node.position.y += node.userData.speedY;
+                    node.position.z += node.userData.speedZ;
+
+                    if (Math.abs(node.position.x) > 3) node.userData.speedX *= -1;
+                    if (Math.abs(node.position.y) > 3) node.userData.speedY *= -1;
+                    if (Math.abs(node.position.z) > 3) node.userData.speedZ *= -1;
+                });
+
+                lines.forEach((line, idx) => {
+                    const [i, j] = connections[idx];
+                    const posA = nodes[i].position;
+                    const posB = nodes[j].position;
+                    const positions = line.geometry.attributes.position.array;
+
+                    positions[0] = posA.x;
+                    positions[1] = posA.y;
+                    positions[2] = posA.z;
+                    positions[3] = posB.x;
+                    positions[4] = posB.y;
+                    positions[5] = posB.z;
+
+                    line.geometry.attributes.position.needsUpdate = true;
+                });
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            fetchPortfolioFromAPI();     // ← Pehle ye call karo!
+            initCustomCursor();
+            initThreeJSBackground();
+        });
+    </script>
+</body>
+
+</html>

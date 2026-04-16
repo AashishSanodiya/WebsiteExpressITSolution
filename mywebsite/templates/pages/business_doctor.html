@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Free Business Health Check | WebsiteExpress</title>
+    <style>
+        /* ── Reset & Base ────────────────────────────── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* ── Container ───────────────────────────────── */
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* ── Header ──────────────────────────────────── */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: #60a5fa;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* ── Card ────────────────────────────────────── */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+
+        /* ── Form Styles ─────────────────────────────── */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #93c5fd;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .form-group select option {
+            background: #1e3a5f;
+            color: #fff;
+        }
+
+        /* ── Button ──────────────────────────────────── */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-green {
+            background: #10b981;
+            color: #fff;
+        }
+
+        .btn-gray {
+            background: #374151;
+            color: #fff;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: #fff;
+        }
+
+        /* ── Screen visibility control ───────────────── */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* ── Analyzing Animation ─────────────────────── */
+        .progress-bar-wrap {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            height: 12px;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-list li {
+            padding: 10px 0;
+            color: #64748b;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .step-list li.done {
+            color: #10b981;
+        }
+
+        .step-list li.active {
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+        /* ── Score Display ───────────────────────────── */
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(#2563eb 0deg, #2563eb var(--pct), rgba(255, 255, 255, 0.1) var(--pct));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .score-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .score-item .val {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .score-item .lbl {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        /* ── Report Text ─────────────────────────────── */
+        .report-text {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            white-space: pre-wrap;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            max-height: 400px;
+            overflow-y: auto;
+            color: #e2e8f0;
+        }
+
+        /* ── Error message ───────────────────────────── */
+        .error-msg {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #fca5a5;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Print Styles - Sirf PDF/Print mein apply honge */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .card {
+                border: 1px solid #ccc;
+                box-shadow: none;
+                background: white !important;
+                color: black !important;
+            }
+
+            .report-text {
+                max-height: none;
+                color: black !important;
+                background: white !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class='container'>
+
+        <!-- ══ HEADER ══════════════════════════════════════════ -->
+        <div class='header'>
+            <div class='badge'>FREE SERVICE</div>
+            <h1>🏥 AI Business Doctor</h1>
+            <p>Apne business ki complete health check — bilkul free!</p>
+        </div>
+
+        <!-- ══ SCREEN 1: FORM ═══════════════════════════════════ -->
+        <div id='screen-form' class='screen active'>
+            <div class='card'>
+                <h2 style='margin-bottom:20px; color:#93c5fd;'>📋 Business Details Bharo</h2>
+
+                <div class='form-group'>
+                    <label>1. Business Ka Naam *</label>
+                    <input type='text' id='business_name' placeholder='e.g. Sharma Sweets, Tech Solutions...' />
+                </div>
+
+                <div class='form-group'>
+                    <label>2. Business Ka Type *</label>
+                    <select id='business_type'>
+                        <option value=''>-- Select --</option>
+                        <option>Restaurant / Dhaba</option>
+                        <option>Retail / Dukan</option>
+                        <option>IT / Software Company</option>
+                        <option>Medical / Clinic / Pharmacy</option>
+                        <option>Education / Coaching</option>
+                        <option>Real Estate</option>
+                        <option>Salon / Beauty Parlour</option>
+                        <option>Gym / Fitness Center</option>
+                        <option>Manufacturing</option>
+                        <option>Transport / Logistics</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class='form-group'>
+                    <label>3. Aapki City *</label>
+                    <input type='text' id='city' placeholder='e.g. Indore, Bhopal, Jabalpur...' />
+                </div>
+
+                <div class='form-group'>
+                    <label>4. Website URL (Optional)</label>
+                    <input type='text' id='website_url' placeholder='e.g. www.yourbusiness.com' />
+                </div>
+
+                <div class='form-group'>
+                    <label>5. Monthly Revenue Range</label>
+                    <select id='revenue_range'>
+                        <option value=''>-- Select --</option>
+                        <option>Under ₹1 Lakh</option>
+                        <option>₹1-5 Lakh</option>
+                        <option>₹5-10 Lakh</option>
+                        <option>₹10-50 Lakh</option>
+                        <option>Above ₹50 Lakh</option>
+                    </select>
+                </div>
+
+                <div class='form-group'>
+                    <label>6. Report Ki Bhasha</label>
+                    <select id='language'>
+                        <option value='en'>English</option>
+                        <option value='hi'>Hindi</option>
+                        <option value='mix'>Hinglish (Mix)</option>
+                    </select>
+                </div>
+
+                <div id='form-error' class='error-msg'></div>
+
+                <button class='btn btn-primary' onclick='startAnalysis()'>
+                    🚀 FREE Health Check Shuru Karo
+                </button>
+            </div>
+        </div>
+
+        <!-- ══ SCREEN 2: ANALYZING ═════════════════════════════ -->
+        <div id='screen-analyzing' class='screen'>
+            <div class='card' style='text-align:center;'>
+                <h2 style='color:#60a5fa; margin-bottom:10px;'>🔍 Analysis Ho Rahi Hai...</h2>
+                <p id='current-step-text' style='color:#94a3b8; margin-bottom:15px;'>
+                    Shuru kar rahe hain...
+                </p>
+                <div class='progress-bar-wrap'>
+                    <div class='progress-bar' id='progress-bar'></div>
+                </div>
+                <ul class='step-list' id='step-list'>
+                    <li id='st-1'>🌐 Website aur internet presence check kar rahe hain</li>
+                    <li id='st-2'>⚡ Website ki speed measure kar rahe hain</li>
+                    <li id='st-3'>🔍 SEO health analyze kar rahe hain</li>
+                    <li id='st-4'>📱 Social media presence check kar rahe hain</li>
+                    <li id='st-5'>⭐ Google Business Profile dhundh rahe hain</li>
+                    <li id='st-6'>🏆 Competitors se compare kar rahe hain</li>
+                    <li id='st-7'>🤖 AI analysis kar raha hai...</li>
+                    <li id='st-8'>📊 Score calculate kar rahe hain</li>
+                    <li id='st-9'>📝 Report likh rahe hain...</li>
+                    <li id='st-10'>✅ Report ready hone wali hai!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ══ SCREEN 3: REPORT ════════════════════════════════ -->
+        <div id='screen-report' class='screen'>
+
+            <!-- Score Section -->
+            <div class='card' style='text-align:center;'>
+                <h2 style='color:#93c5fd; margin-bottom:15px;'>📊 Overall Business Score</h2>
+                <div class='score-circle' id='score-circle'>
+                    <span id='score-val'>--</span>
+                </div>
+                <div style='font-size:2rem; margin-bottom:5px;' id='grade-val'>--</div>
+                <p style='color:#94a3b8;' id='score-text'>Score calculate ho raha hai...</p>
+
+                <div class='score-grid'>
+                    <div class='score-item'>
+                        <div class='val' id='sc-google'>-</div>
+                        <div class='lbl'>Google Business</div>
+                    </div>
+                    <div class='score-item'>
+                        <div class='val' id='sc-web'>-</div>
+                        <div class='lbl'>Web Presence</div>
+                    </div>
+                    <div class='score-item'>
+                        <div class='val' id='sc-speed'>-</div>
+                        <div class='lbl'>Website Speed</div>
+                    </div>
+                    <div class='score-item'>
+                        <div class='val' id='sc-seo'>-</div>
+                        <div class='lbl'>SEO Health</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lead Capture — pehle contact info maango -->
+            <div class='card' id='lead-card'>
+                <h3 style='color:#93c5fd; margin-bottom:15px;'>
+                    📋 Report Dekhne Ke Liye Apni Details Do
+                </h3>
+                <p style='color:#94a3b8; margin-bottom:20px; font-size:0.9rem;'>
+                    Aapki report tayar hai! Bas naam aur phone number do — poori detailed report dikhayenge.
+                </p>
+                <div class='form-group'>
+                    <label>Aapka Naam *</label>
+                    <input type='text' id='lead-name' placeholder='Apna naam likho' />
+                </div>
+                <div class='form-group'>
+                    <label>WhatsApp Number *</label>
+                    <input type='tel' id='lead-phone' placeholder='10 digit mobile number' />
+                </div>
+                <div class='form-group'>
+                    <label>Email (Optional)</label>
+                    <input type='email' id='lead-email' placeholder='email@example.com' />
+                </div>
+                <div id='lead-error' class='error-msg'></div>
+                <button class='btn btn-primary' onclick='submitLead()'>
+                    📄 Meri Poori Report Dikhao →
+                </button>
+            </div>
+
+            <!-- Full Report — lead submit ke baad dikhega -->
+            <div class='card' id='report-card' style='display:none;'>
+                <h3 style='color:#93c5fd; margin-bottom:15px;'>📋 Aapki Business Health Report</h3>
+                <div class='report-text' id='report-text'>
+                    Report load ho rahi hai...
+                </div>
+                <div style='margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;'>
+                    <button class='btn btn-green' onclick='window.print()'>
+                        📄 PDF Download
+                    </button>
+                    <a id='wa-share-btn' class='btn btn-wa' href='#' target='_blank'>
+                        📲 WhatsApp Par Share Karo
+                    </a>
+                    <button class='btn btn-gray' onclick='location.reload()'>
+                        🔄 New Check Karo
+                    </button>
+                </div>
+            </div>
+
+        </div><!-- /screen-report -->
+
+    </div><!-- /container -->
+    <script>
+        // ── Global State ────────────────────────────────────
+        let diagnosisId = null;  // Backend se milega — report ke liye zaroori
+
+        // ── Screen Switch Function ──────────────────────────
+        function showScreen(screenId) {
+            // Saare screens hide karo
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            // Sirf requested screen dikhao
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // ── Animation: Progress Steps ───────────────────────
+        function runAnalyzingAnimation(callback) {
+            const steps = [
+                'st-1', 'st-2', 'st-3', 'st-4', 'st-5',
+                'st-6', 'st-7', 'st-8', 'st-9', 'st-10'
+            ];
+            const bar = document.getElementById('progress-bar');
+            let i = 0;
+
+            function nextStep() {
+                if (i > 0) {
+                    document.getElementById(steps[i - 1]).classList.remove('active');
+                    document.getElementById(steps[i - 1]).classList.add('done');
+                }
+                if (i < steps.length) {
+                    document.getElementById(steps[i]).classList.add('active');
+                    bar.style.width = ((i + 1) * 10) + '%';
+                    i++;
+                    // Har step 1.2 second mein
+                    if (i < steps.length) {
+                        setTimeout(nextStep, 1200);
+                    } else {
+                        // Animation khatam — callback chalao
+                        setTimeout(callback, 800);
+                    }
+                }
+            }
+            nextStep();
+        }
+
+        // ── Main: Form Submit ────────────────────────────────
+        async function startAnalysis() {
+            // Data collect karo
+            const name = document.getElementById('business_name').value.trim();
+            const type = document.getElementById('business_type').value;
+            const city = document.getElementById('city').value.trim();
+
+            // Basic validation
+            if (!name || !type || !city) {
+                const errEl = document.getElementById('form-error');
+                errEl.textContent = '⚠️ Business naam, type aur city zaroori hain!';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            // Form screen band karo, analyzing screen kholo
+            showScreen('screen-analyzing');
+
+            // Animation shuru karo — parallel mein API call bhi
+            const formData = {
+                business_name: name,
+                business_type: type,
+                city: city,
+                website_url: document.getElementById('website_url').value.trim(),
+                revenue_range: document.getElementById('revenue_range').value,
+                language: document.getElementById('language').value,
+                competitors: '',
+            };
+
+            try {
+                // API call — backend ko data bhejo
+                const response = await fetch('/api/diagnosis/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                const data = await response.json();
+
+                if (!data.success) {
+                    alert('Error: ' + (data.error || 'Unknown error'));
+                    showScreen('screen-form');
+                    return;
+                }
+
+                // Diagnosis ID save karo
+                diagnosisId = data.diagnosis_id;
+
+                // Score display update karo
+                updateScoreDisplay(data);
+
+                // Animation khatam hone par report generate karo
+                runAnalyzingAnimation(async () => {
+                    // Animation ke baad report generate karo
+                    await generateReport();
+                    showScreen('screen-report');
+                });
+
+            } catch (err) {
+                console.error('Error:', err);
+                alert('Network error. Server chal raha hai? Local mein: python manage.py runserver');
+                showScreen('screen-form');
+            }
+        }
+
+        // ── Score Display Update ─────────────────────────────
+        function updateScoreDisplay(data) {
+            const score = data.overall_score || 0;
+            const grade = data.grade || 'F';
+            const scores = data.scores || {};
+
+            // Score circle update
+            document.getElementById('score-val').textContent = score;
+            document.getElementById('grade-val').textContent = 'Grade: ' + grade;
+
+            // Conic gradient update
+            const pct = (score / 100 * 360) + 'deg';
+            document.getElementById('score-circle').style.setProperty('--pct', pct);
+
+            // Score text
+            const texts = {
+                'A+': '🏆 Excellent! Aapka business digital mein champion hai!',
+                'A': '🌟 Bahut achha! Thodi aur mehnat aur top par pohonch jaoge!',
+                'B': '👍 Good progress! Kuch important areas mein improvement needed.',
+                'C': '📈 Average. Significant improvements se business grow kar sakta hai.',
+                'D': '⚠️ Below average. Immediate action zaroori hai.',
+                'F': '🚨 Critical! Aapka business digital mein nahi dikh raha — urgent help chahiye.',
+            };
+            document.getElementById('score-text').textContent = texts[grade] || '';
+
+            // Category scores
+            document.getElementById('sc-google').textContent = (scores.google || 0) + '/30';
+            document.getElementById('sc-web').textContent = (scores.web || 0) + '/20';
+            document.getElementById('sc-speed').textContent = (scores.speed || 0) + '/20';
+            document.getElementById('sc-seo').textContent = (scores.seo || 0) + '/20';
+        }
+
+        // ── Generate Report ──────────────────────────────────
+        async function generateReport() {
+            if (!diagnosisId) return;
+            try {
+                const response = await fetch('/api/diagnosis-report/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ diagnosis_id: diagnosisId })
+                });
+                const data = await response.json();
+                if (data.success && data.report) {
+                    // Report text save kar lo — lead submit ke baad dikhayenge
+                    window._reportText = data.report;
+                }
+            } catch (e) {
+                window._reportText = 'Report generate karne mein error aaya. Dobara try karein.';
+            }
+        }
+
+        // ── Lead Capture Submit ──────────────────────────────
+        async function submitLead() {
+            const name = document.getElementById('lead-name').value.trim();
+            const phone = document.getElementById('lead-phone').value.trim();
+            const email = document.getElementById('lead-email').value.trim();
+
+            if (!name || !phone) {
+                const errEl = document.getElementById('lead-error');
+                errEl.textContent = '⚠️ Naam aur phone number zaroori hain!';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/lead-capture/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        diagnosis_id: diagnosisId,
+                        name: name, phone: phone, email: email
+                    })
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    // Lead card hide karo, report card dikhao
+                    document.getElementById('lead-card').style.display = 'none';
+                    document.getElementById('report-card').style.display = 'block';
+
+                    // Report text dikhao
+                    document.getElementById('report-text').textContent =
+                        window._reportText || 'Report load ho rahi hai...';
+
+                    // WhatsApp share link banao
+                    const waText = encodeURIComponent(
+                        `Mere business ki AI health report dekho! Score: ${document.getElementById('score-val').textContent}/100`
+                    );
+                    document.getElementById('wa-share-btn').href =
+                        `https://wa.me/?text=${waText}`;
+                }
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1336 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Software Development Services | Enterprise Solutions | WebsiteExpress India USA</title>
+    <meta name="description"
+        content="Custom software development for enterprises. Microservices, scalability, security, and ROI-driven solutions for competitive advantage. Build custom apps tailored to your business needs." />
+    <meta name="keywords"
+        content="custom software development, enterprise software, microservices, SaaS development, DevOps, cloud solutions, application development, software outsourcing" />
+    <meta name="author" content="WebsiteExpress" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="language" content="English" />
+    <meta name="geo.placename" content="India, United States" />
+    <meta name="geo.country" content="IN, US" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://websiteexpress.com/services/custom-software-development/" />
+
+    <!-- favicon -->
+    <link rel="icon" type="image/x-icon" href="{% static 'images/websiteexpresslogo.gif' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/websiteexpresslogo.gif' %}">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Custom Software Development Services - Enterprise Solutions | WebsiteExpress" />
+    <meta property="og:description"
+        content="Stop adapting to software. Start building solutions designed exclusively for your business. Enterprise-grade custom software that scales infinitely." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://websiteexpress.com/assets/custom-software-og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://websiteexpress.com/services/custom-software-development/" />
+    <meta property="og:site_name" content="WebsiteExpress" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Custom Software Development - Enterprise Solutions" />
+    <meta name="twitter:description"
+        content="Build competitive advantage with custom enterprise software. Microservices, scalability, security, and ROI-driven development." />
+    <meta name="twitter:image" content="https://websiteexpress.com/assets/custom-software-twitter.jpg" />
+    <meta name="twitter:creator" content="@websiteexpress" />
+
+    <!-- Additional Meta Tags -->
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Structured Data - Organization -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "WebsiteExpress",
+          "url": "https://websiteexpress.com",
+          "logo": "https://websiteexpress.com/websiteexpresslogo.gif",
+          "description": "Enterprise custom software development and cloud hosting services",
+          "areaServed": [{"@type": "Country", "name": "India"}, {"@type": "Country", "name": "United States"}],
+          "contactPoint": {"@type": "ContactPoint", "contactType": "Sales", "telephone": "+91-7000-748-316", "email": "info@websiteexpress.com"}
+        }
+    </script>
+
+    <!-- Structured Data - Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Custom Software Development",
+      "provider": {"@type": "Organization", "name": "WebsiteExpress"},
+      "description": "Enterprise-grade custom software development with microservices, scalability, and security-first design",
+      "serviceType": "Software Development",
+      "areaServed": ["India", "United States"],
+      "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "priceCurrency": "INR", "price": "25000"},
+      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "180"}
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: #00fffc;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 252, .1);
+            animation: scan 5s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00fffc;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 252, .3);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .2rem;
+            background: linear-gradient(to right, #00fffc, #0084ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 252, 0.5));
+        }
+
+        .back-btn {
+            background: rgba(0, 255, 252, .1);
+            border: 1px solid rgba(0, 255, 252, .3);
+            color: #00fffc;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 255, 252, .2);
+            box-shadow: 0 0 15px rgba(0, 255, 252, .4);
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            max-height: calc(100vh - 40px);
+            padding: 2rem;
+            background: rgba(0, 20, 30, .6);
+            border: 1px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            overflow-y: auto;
+        }
+
+        .sidebar h4 {
+            color: #00ff41;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(0, 255, 65, .3);
+            padding-bottom: 0.5rem;
+        }
+
+        .sidebar-nav-item {
+            display: block;
+            padding: 0.7rem 0 0.7rem 1rem;
+            color: rgba(255, 255, 255, .7);
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar-nav-item:hover,
+        .sidebar-nav-item.active {
+            color: #00fffc;
+            border-left-color: #00fffc;
+            text-shadow: 0 0 10px rgba(0, 255, 252, .5);
+        }
+
+        .main-content {
+            min-height: 100vh;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            animation: heroGlow 4s infinite;
+        }
+
+        @keyframes heroGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 255, 252, .3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 252, .5);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, .8);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 252, .5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #00fffc;
+            color: #00fffc;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 252, .1);
+            box-shadow: 0 0 25px #00fffc;
+        }
+
+        .section {
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            transition: all 0.4s;
+        }
+
+        .section:hover {
+            border-color: #00fffc;
+            box-shadow: 0 0 30px rgba(0, 255, 252, .5);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            color: #00fffc;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 15px rgba(0, 255, 252, .5);
+        }
+
+        .section h3 {
+            font-size: 1.8rem;
+            color: #00ff41;
+            margin: 2rem 0 1rem;
+            text-shadow: 0 0 10px rgba(0, 255, 65, .4);
+        }
+
+        .section h4 {
+            font-size: 1.4rem;
+            color: #00fffc;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .section p {
+            color: rgba(255, 255, 255, .9);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .section strong {
+            color: #00ff41;
+        }
+
+        .section ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .section ul li {
+            padding: 0.7rem 0 0.7rem 2rem;
+            position: relative;
+            color: rgba(255, 255, 255, .9);
+        }
+
+        .section ul li::before {
+            content: '▸';
+            color: #00ff41;
+            position: absolute;
+            left: 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 0 20px rgba(0, 255, 252, .1);
+        }
+
+        th,
+        td {
+            border: 1px solid rgba(0, 255, 252, .2);
+            padding: 1.2rem;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(0, 255, 252, .15);
+            color: #00fffc;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(0, 20, 30, .3);
+        }
+
+        tr:hover {
+            background: rgba(0, 255, 252, .08);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: rgba(0, 20, 30, .5);
+            border: 2px solid rgba(0, 255, 252, .2);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: #0084ff;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 132, 255, .3);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: #00fffc;
+            margin-bottom: 1rem;
+            margin-top: 0;
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, .8);
+            font-size: 0.95rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background: rgba(0, 20, 30, .7);
+            border: 3px solid rgba(0, 255, 252, .2);
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: all 0.5s;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: #00fffc;
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(0, 255, 252, .4);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(45deg, #00ff41, #00fffc);
+            color: #000;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0 15px 0 15px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .pricing-tier {
+            font-size: 1.3rem;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #00fffc;
+            margin: 1rem 0;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.7rem 0 0.7rem 2rem;
+            position: relative;
+            color: rgba(255, 255, 255, .9);
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .pricing-features li::before {
+            content: '▸';
+            color: #00ff41;
+            position: absolute;
+            left: 0;
+        }
+
+        .form-section {
+            background: rgba(0, 5, 10, .7);
+            border: 2px solid #00fffc;
+            border-radius: 12px;
+            padding: 3rem;
+            margin-top: 3rem;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 2.2rem;
+            color: #00fffc;
+        }
+
+        .form-section p {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, .8);
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            color: #00ff41;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 1rem;
+            background: rgba(0, 255, 252, .08);
+            border: 1px solid #00fffc;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Rajdhani', monospace;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: #00ff41;
+            background: rgba(0, 255, 65, .08);
+            box-shadow: 0 0 15px rgba(0, 255, 65, .4);
+            outline: none;
+        }
+
+        .form-textarea {
+            grid-column: 1 / -1;
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            grid-column: 1 / -1;
+            margin-top: 1rem;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, #00ff41, #00fffc);
+            color: #000;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 255, 252, .8);
+        }
+
+        .form-success {
+            display: none;
+            grid-column: 1 / -1;
+            padding: 1.5rem;
+            background: rgba(0, 255, 65, .1);
+            border: 2px solid #00ff41;
+            border-radius: 8px;
+            color: #00ff41;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .sidebar {
+                position: static;
+                max-height: none;
+                margin-bottom: 2rem;
+            }
+
+            .sidebar-nav-item {
+                display: inline-block;
+                margin-right: 1rem;
+                border-left: none;
+                border-bottom: 2px solid transparent;
+                padding: 0.5rem;
+            }
+
+            .sidebar-nav-item:hover,
+            .sidebar-nav-item.active {
+                border-bottom-color: #00fffc;
+                transform: translateY(-2px);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .hero,
+            .section,
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+    <div class="scan-line"></div>
+    <div class="custom-cursor"></div>
+
+    <div class="content-wrapper">
+        <header class="header">
+            <h1 class="logo">
+                <img src="{% static 'images/websiteexpresslogo.gif' %}" alt="" class="logo-img">
+                WebsiteExpress IT Solution - Custom Software Development
+            </h1>
+            <a href="{% url 'services' %}" class="back-btn">← Back</a>
+        </header>
+
+        <nav class="sidebar">
+            <h4>Table of Contents</h4>
+            <a href="#hero" class="sidebar-nav-item active">Introduction</a>
+            <a href="#strategic" class="sidebar-nav-item">Strategic Imperative</a>
+            <a href="#architecture" class="sidebar-nav-item">Development Framework</a>
+            <a href="#technical" class="sidebar-nav-item">Technical Deep Dive</a>
+            <a href="#implementation" class="sidebar-nav-item">Implementation</a>
+            <a href="#roi" class="sidebar-nav-item">ROI & Impact</a>
+            <a href="#solutions" class="sidebar-nav-item">Solutions</a>
+            <a href="#pricing" class="sidebar-nav-item">Pricing</a>
+            <a href="#contact" class="sidebar-nav-item">Contact</a>
+        </nav>
+
+        <main class="main-content">
+            <section class="hero" id="hero">
+                <h1>Custom Software Development: Build Your Competitive Advantage</h1>
+                <p>Stop adapting to software. Start building solutions designed exclusively for your business.
+                    Enterprise-grade custom software that scales infinitely.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Get Free Consultation</a>
+                    <a href="#strategic" class="btn btn-secondary">Read Full Guide</a>
+                </div>
+            </section>
+
+            <section class="section" id="strategic">
+                <h2>Part 1: Why Custom Software Trumps Commercial Solutions</h2>
+                <p>Custom Software Development is a strategic business investment that transforms your operations and
+                    creates sustainable competitive advantages.</p>
+
+                <h3>The Core Business Case</h3>
+                <p>Commercial off-the-shelf software addresses only 80% of typical business needs. Your unique 20%—the
+                    processes that differentiate you—remains unaddressed. Custom software eliminates this compromise.
+                </p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Factor</th>
+                                <th>Commercial Software</th>
+                                <th>Custom-Built Software</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Business Fit</strong></td>
+                                <td>You adapt processes to the software</td>
+                                <td>Software designed around your processes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Scalability</strong></td>
+                                <td>Limited by licensing and infrastructure</td>
+                                <td>Unlimited growth potential</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Security & IP</strong></td>
+                                <td>Vendor controls your data</td>
+                                <td>100% ownership and control</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Integration</strong></td>
+                                <td>Costly third-party connectors</td>
+                                <td>Native integration with legacy systems</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Cost</strong></td>
+                                <td>Recurring licensing + lock-in</td>
+                                <td>One-time investment, full ownership</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Three Strategic Functions of Custom Software</h3>
+                <ul>
+                    <li><strong>Revenue Amplification:</strong> Unlock new business models and revenue streams your
+                        competitors cannot replicate</li>
+                    <li><strong>Operational Automation:</strong> Reduce costs by 30-50% and eliminate manual errors</li>
+                    <li><strong>Data-Driven Decisions:</strong> Real-time insights that inform executive strategy</li>
+                </ul>
+            </section>
+
+            <section class="section" id="architecture">
+                <h2>Part 2: The 5-Phase Development Framework</h2>
+                <p>Our proven methodology delivers maximum strategic value while minimizing risk and delay.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phase</th>
+                                <th>Key Deliverables</th>
+                                <th>Strategic Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Discovery & Blueprinting</strong></td>
+                                <td>Business analysis, user stories, architecture specifications</td>
+                                <td>Validates solution aligns with business goals before development</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. UX/UI Design</strong></td>
+                                <td>Wireframes, mockups, interactive prototypes</td>
+                                <td>Ensures high adoption rates and maximum ROI</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Agile Development</strong></td>
+                                <td>2-week sprints, CI/CD pipelines, regular demos</td>
+                                <td>Delivers working software fast with real-time feedback</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. QA & Security</strong></td>
+                                <td>Automated testing, load testing, penetration testing</td>
+                                <td>Guarantees stability and security under extreme load</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. Deployment & Support</strong></td>
+                                <td>Cloud deployment, training, managed support</td>
+                                <td>Smooth launch and continuous optimization</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section" id="technical">
+                <h2>Part 3: Technical Deep Dive</h2>
+
+                <h3>A. Microservices Architecture</h3>
+                <p>We decompose applications into independent services that scale separately. If one service fails, your
+                    core business continues operating.</p>
+                <ul>
+                    <li>Independent scaling of high-demand features</li>
+                    <li>Resilience through service isolation</li>
+                    <li>Flexibility to use best technology for each service</li>
+                    <li>Faster development through parallel teams</li>
+                </ul>
+
+                <h3>B. Security-First Design</h3>
+                <ul>
+                    <li>Encryption in transit and at rest (AES-256)</li>
+                    <li>OWASP Top 10 compliance</li>
+                    <li>Multi-factor authentication and role-based access</li>
+                    <li>GDPR, HIPAA, and SOC 2 compliance built-in</li>
+                </ul>
+
+                <h3>C. DevOps & Cloud Infrastructure</h3>
+                <ul>
+                    <li>Infrastructure as Code (Terraform, CloudFormation)</li>
+                    <li>Automated scaling with Kubernetes and Docker</li>
+                    <li>30-50% cloud cost reduction through optimization</li>
+                    <li>Automatic failover and disaster recovery</li>
+                </ul>
+            </section>
+
+            <section class="section" id="implementation">
+                <h2>Part 4: Implementation Process</h2>
+
+                <h3>Agile Development Methodology</h3>
+                <p>We deliver working software every 2 weeks in iterative sprints, not after months of waiting.</p>
+                <ul>
+                    <li><strong>Sprint Planning:</strong> You prioritize features, we estimate complexity</li>
+                    <li><strong>Daily Standups:</strong> Real-time alignment and issue resolution</li>
+                    <li><strong>Continuous Integration:</strong> Code tested and merged daily, preventing integration
+                        nightmares</li>
+                    <li><strong>Sprint Review:</strong> Working features demonstrated to stakeholders</li>
+                    <li><strong>Retrospective:</strong> Continuous process improvement</li>
+                </ul>
+
+                <h3>Technology Stack We Specialize In</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Layer</th>
+                                <th>Technologies</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Backend</strong></td>
+                                <td>Python, Node.js, Java, Go, Ruby</td>
+                                <td>APIs, microservices, real-time processing</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Frontend</strong></td>
+                                <td>React, Vue.js, Angular, TypeScript</td>
+                                <td>Web apps, real-time dashboards</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mobile</strong></td>
+                                <td>React Native, Flutter, Swift, Kotlin</td>
+                                <td>Cross-platform apps with native performance</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Database</strong></td>
+                                <td>PostgreSQL, MongoDB, DynamoDB, Elasticsearch</td>
+                                <td>Data storage, search, analytics</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cloud</strong></td>
+                                <td>AWS, Google Cloud, Azure</td>
+                                <td>Scalable hosting, global distribution</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section" id="roi">
+                <h2>Part 5: ROI & Business Impact</h2>
+
+                <h3>Direct Financial Returns</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Benefit</th>
+                                <th>Impact</th>
+                                <th>ROI Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Operational Automation</strong></td>
+                                <td>Save 40-60% of manual labor, ₹10-50 lakhs annually</td>
+                                <td>6-12 months</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Revenue Growth</strong></td>
+                                <td>New sales channels, higher order values, market expansion</td>
+                                <td>6-24 months</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quality & Efficiency</strong></td>
+                                <td>70-80% reduction in defects, faster execution</td>
+                                <td>3-6 months</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Competitive Advantage</strong></td>
+                                <td>Market differentiation, 10-20% higher retention</td>
+                                <td>12-36 months</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Strategic Benefits</h3>
+                <ul>
+                    <li><strong>Scalability:</strong> Grow without proportional infrastructure costs</li>
+                    <li><strong>Competitive Moat:</strong> Software your competitors cannot replicate</li>
+                    <li><strong>Data Ownership:</strong> 100% control, no vendor lock-in</li>
+                    <li><strong>Innovation Velocity:</strong> New features added as markets evolve</li>
+                </ul>
+            </section>
+
+            <section class="section" id="solutions">
+                <h2>Our Custom Software Solutions</h2>
+                <p>From enterprise systems to innovative platforms that drive measurable business impact.</p>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>⚙️ Enterprise ERP/CRM</h3>
+                        <p>Custom resource planning systems that integrate all operations with complete control and
+                            flexibility.</p>
+                    </div>
+                    <div class="card">
+                        <h3>📊 Data & Analytics Platforms</h3>
+                        <p>Real-time data integration and business intelligence for data-driven executive decisions.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🌐 SaaS Platforms</h3>
+                        <p>Subscription-based platforms that create recurring revenue and defensible market position.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>🤖 AI & Machine Learning</h3>
+                        <p>Custom AI solutions for predictive analytics, automation, and process optimization.</p>
+                    </div>
+                    <div class="card">
+                        <h3>📱 Mobile & Web Apps</h3>
+                        <p>High-performance cross-platform applications with native-level performance.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🔌 API & Integration Services</h3>
+                        <p>Seamless integration connecting legacy systems, third-party tools, and cloud services.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="pricing">
+                <h2>Pricing Models</h2>
+                <p>Choose the engagement model that fits your project scope and strategic timeline.</p>
+
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-tier">Startup Solution</div>
+                        <div class="pricing-amount">₹55,000</div>
+                        <ul class="pricing-features">
+                            <li>Simple web/mobile application</li>
+                            <li>Basic database architecture</li>
+                            <li>4-week development timeline</li>
+                            <li>Standard hosting setup</li>
+                            <li>3 months free support</li>
+                            <li>1 major feature revision</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary"
+                            style="margin-top: 1.5rem; width: 100%; text-align: center;">Get Started</a>
+                    </div>
+
+                    <div class="pricing-card featured">
+                        <div class="pricing-badge">Most Scalable</div>
+                        <div class="pricing-tier">Professional Enterprise</div>
+                        <div class="pricing-amount">₹1,50,000</div>
+                        <ul class="pricing-features">
+                            <li>Mid-complexity multi-service application</li>
+                            <li>Microservices architecture</li>
+                            <li>Advanced authentication & authorization</li>
+                            <li>Cloud deployment (AWS/Azure)</li>
+                            <li>Real-time analytics dashboard</li>
+                            <li>Security & compliance implementation</li>
+                            <li>6 months free support</li>
+                            <li>Unlimited revisions</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary"
+                            style="margin-top: 1.5rem; width: 100%; text-align: center;">Get Started</a>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="pricing-tier">Enterprise Platform</div>
+                        <div class="pricing-amount">₹2,50,000+</div>
+                        <ul class="pricing-features">
+                            <li>Complex enterprise-grade platform</li>
+                            <li>Full microservices ecosystem</li>
+                            <li>Advanced security & data encryption</li>
+                            <li>High-availability infrastructure</li>
+                            <li>Machine learning integration</li>
+                            <li>Multi-tenant architecture</li>
+                            <li>12 months managed support</li>
+                            <li>Ongoing optimization & scaling</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary"
+                            style="margin-top: 1.5rem; width: 100%; text-align: center;">Get Started</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section" id="contact">
+                <h2>Start Your Software Transformation</h2>
+                <p>Let's discuss how custom software can create your competitive advantage. Schedule a confidential
+                    discovery session.</p>
+
+                <form class="form-container" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-input" id="fullName" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Company Name *</label>
+                        <input type="text" class="form-input" id="companyName" placeholder="Your company" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-input" id="phoneNumber" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-input" id="emailAddress" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group" style="grid-column:1 / -1">
+                        <label class="form-label">Project Details *</label>
+                        <textarea class="form-textarea" id="projectDetails"
+                            placeholder="Describe your software requirements, business challenges, and expected outcomes..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Schedule Discovery Session</button>
+                    <div class="form-success" id="formSuccess">✓ Thank you! Our expert will contact you within 2 hours.
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Cursor tracking
+        const cursor = document.querySelector('.custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Sidebar navigation
+        const navItems = document.querySelectorAll('.sidebar-nav-item');
+        const sections = document.querySelectorAll('.section, .hero, .form-section');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navItems.forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('href') === `#${id}`) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(item.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Form submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value;
+            const company = document.getElementById('companyName').value;
+            const phone = document.getElementById('phoneNumber').value;
+            const email = document.getElementById('emailAddress').value;
+            const details = document.getElementById('projectDetails').value;
+
+            const message = `Hi, I'm ${name} from ${company}.\n\n${details}\n\nContact: ${phone} | ${email}`;
+            const whatsappURL = `https://wa.me/917000748316?text=${encodeURIComponent(message)}`;
+
+            document.getElementById('formSuccess').style.display = 'block';
+            document.getElementById('fullName').value = '';
+            document.getElementById('companyName').value = '';
+            document.getElementById('phoneNumber').value = '';
+            document.getElementById('emailAddress').value = '';
+            document.getElementById('projectDetails').value = '';
+
+            setTimeout(() => {
+                window.open(whatsappURL, '_blank');
+            }, 1000);
+        }
+
+        // Three.js Background
+        function initThreeJSBackground() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !window.THREE) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particleCount = 200;
+            const posArray = new Float32Array(particleCount * 3);
+            const colorArray = new Float32Array(particleCount * 3);
+
+            const colors = [
+                { r: 0, g: 1, b: 1 },
+                { r: 0, g: 0.52, b: 1 },
+                { r: 0, g: 1, b: 0.25 }
+            ];
+
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                posArray[i] = (Math.random() - 0.5) * 30;
+                posArray[i + 1] = (Math.random() - 0.5) * 30;
+                posArray[i + 2] = (Math.random() - 0.5) * 15;
+
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                colorArray[i] = color.r;
+                colorArray[i + 1] = color.g;
+                colorArray[i + 2] = color.b;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.12,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.7,
+                sizeAttenuation: true
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            const shapes = [];
+
+            const cubeGeometry1 = new THREE.BoxGeometry(3, 3, 3);
+            const cubeMaterial1 = new THREE.MeshBasicMaterial({
+                color: 0x00fffc,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.4
+            });
+            const cube1 = new THREE.Mesh(cubeGeometry1, cubeMaterial1);
+            cube1.position.set(-4, 2, -5);
+            cube1.userData = { rotX: 0.003, rotY: 0.002, rotZ: 0 };
+            scene.add(cube1);
+            shapes.push(cube1);
+
+            const octGeometry = new THREE.OctahedronGeometry(2);
+            const octMaterial = new THREE.MeshBasicMaterial({
+                color: 0x0084ff,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.5
+            });
+            const octahedron = new THREE.Mesh(octGeometry, octMaterial);
+            octahedron.position.set(4, -1, -6);
+            octahedron.userData = { rotX: 0.002, rotY: 0.004, rotZ: 0.001 };
+            scene.add(octahedron);
+            shapes.push(octahedron);
+
+            const tetGeometry = new THREE.TetrahedronGeometry(2.5);
+            const tetMaterial = new THREE.MeshBasicMaterial({
+                color: 0x00ff41,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.45
+            });
+            const tetrahedron = new THREE.Mesh(tetGeometry, tetMaterial);
+            tetrahedron.position.set(0, 3, -4);
+            tetrahedron.userData = { rotX: 0.001, rotY: 0.003, rotZ: 0.002 };
+            scene.add(tetrahedron);
+            shapes.push(tetrahedron);
+
+            const cubeGeometry2 = new THREE.BoxGeometry(2, 2, 2);
+            const cubeMaterial2 = new THREE.MeshBasicMaterial({
+                color: 0x00fffc,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.35
+            });
+            const cube2 = new THREE.Mesh(cubeGeometry2, cubeMaterial2);
+            cube2.position.set(-3, -3, -8);
+            cube2.userData = { rotX: 0.004, rotY: 0.001, rotZ: 0.003 };
+            scene.add(cube2);
+            shapes.push(cube2);
+
+            const icoGeometry = new THREE.IcosahedronGeometry(1.8);
+            const icoMaterial = new THREE.MeshBasicMaterial({
+                color: 0x0084ff,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.4
+            });
+            const icosahedron = new THREE.Mesh(icoGeometry, icoMaterial);
+            icosahedron.position.set(3, 1, -3);
+            icosahedron.userData = { rotX: 0.003, rotY: 0.002, rotZ: 0.004 };
+            scene.add(icosahedron);
+            shapes.push(icosahedron);
+
+            const lines = [];
+            for (let i = 0; i < shapes.length; i++) {
+                for (let j = i + 1; j < shapes.length; j++) {
+                    const lineGeometry = new THREE.BufferGeometry();
+                    lineGeometry.setFromPoints([
+                        shapes[i].position,
+                        shapes[j].position
+                    ]);
+                    const lineMaterial = new THREE.LineBasicMaterial({
+                        color: 0x00fffc,
+                        transparent: true,
+                        opacity: 0.1
+                    });
+                    const line = new THREE.Line(lineGeometry, lineMaterial);
+                    scene.add(line);
+                    lines.push({
+                        mesh: line,
+                        start: i,
+                        end: j
+                    });
+                }
+            }
+
+            camera.position.z = 12;
+            let time = 0;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                time += 0.01;
+
+                particlesMesh.rotation.x += 0.00002;
+                particlesMesh.rotation.y += 0.00003;
+
+                const positionsArray = particlesGeometry.attributes.position.array;
+                for (let i = 0; i < positionsArray.length; i += 3) {
+                    positionsArray[i + 1] += Math.sin(time + i) * 0.02;
+                    if (positionsArray[i + 1] > 15) positionsArray[i + 1] = -15;
+                    if (positionsArray[i + 1] < -15) positionsArray[i + 1] = 15;
+                }
+                particlesGeometry.attributes.position.needsUpdate = true;
+
+                shapes.forEach((shape) => {
+                    shape.rotation.x += shape.userData.rotX;
+                    shape.rotation.y += shape.userData.rotY;
+                    shape.rotation.z += shape.userData.rotZ;
+                });
+
+                lines.forEach((line, idx) => {
+                    const opacity = 0.1 + Math.sin(time + idx * 0.5) * 0.15;
+                    line.mesh.material.opacity = opacity;
+                });
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initThreeJSBackground);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,384 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #f5f5f5;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .header h1 {
+        color: #333;
+        font-size: 2rem;
+    }
+
+    .back-btn {
+        background: white;
+        border: 2px solid #333;
+        color: #333;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+    }
+
+    .back-btn:hover {
+        background: #333;
+        color: white;
+        transform: translateX(-5px);
+    }
+
+    .form-section {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+        color: #333;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group input[type="url"],
+    .form-group input[type="email"],
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 15px;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        color: #333;
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #333;
+        background: white;
+        box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .image-preview {
+        margin-top: 15px;
+        max-width: 300px;
+    }
+
+    .image-preview img {
+        max-width: 100%;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        display: block;
+    }
+
+    .help-text {
+        color: #888;
+        font-size: 0.85rem;
+        margin-top: 5px;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    .checkbox-group label {
+        margin: 0;
+        color: #555;
+        font-weight: 400;
+        cursor: pointer;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .btn {
+        padding: 12px 35px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-save {
+        background: #333;
+        color: white;
+        flex: 0 1 auto;
+    }
+
+    .btn-save:hover {
+        background: #000;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .btn-cancel {
+        background: #f0f0f0;
+        border: 1px solid #ddd;
+        color: #333;
+        flex: 0 1 auto;
+    }
+
+    .btn-cancel:hover {
+        background: #e0e0e0;
+    }
+
+    .errorlist {
+        list-style: none;
+        background: #fff3cd;
+        border-left: 3px solid #ffc107;
+        color: #856404;
+        padding: 10px 15px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+    }
+
+    .errorlist li {
+        margin: 5px 0;
+    }
+
+    .required::after {
+        content: " *";
+        color: #dc3545;
+    }
+
+    .field-description {
+        color: #666;
+        font-size: 0.85rem;
+        margin-top: 8px;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .header {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+        }
+
+        .form-section {
+            padding: 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="header">
+        <h1>{{ title }}</h1>
+        <a href="{% url 'service_dashboard' %}" class="back-btn">← Back to Services</a>
+    </div>
+
+    {% if form.non_field_errors %}
+        <div class="errorlist">
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- BASIC INFORMATION SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">📋 Basic Information</h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.icon.id_for_label }}" class="required">Icon/Emoji</label>
+                    {{ form.icon }}
+                    {% if form.icon.errors %}
+                        <div class="errorlist">{{ form.icon.errors }}</div>
+                    {% endif %}
+                    <div class="field-description">e.g., 🌐 or 📱 or 🎨</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.title.id_for_label }}" class="required">Service Title</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                        <div class="errorlist">{{ form.title.errors }}</div>
+                    {% endif %}
+                    <div class="field-description">e.g., Website Development, Mobile App, SEO</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.short_description.id_for_label }}" class="required">Short Description</label>
+                {{ form.short_description }}
+                {% if form.short_description.errors %}
+                    <div class="errorlist">{{ form.short_description.errors }}</div>
+                {% endif %}
+                <div class="field-description">Brief description shown on services card (max 200 characters)</div>
+            </div>
+        </div>
+
+        <!-- SERVICE IMAGE -->
+        <div class="form-section">
+            <h2 class="section-title">🖼️ Service Image</h2>
+
+            <div class="form-group">
+                <label for="{{ form.image.id_for_label }}" class="required">Service Image</label>
+                {{ form.image }}
+                {% if form.image.errors %}
+                    <div class="errorlist">{{ form.image.errors }}</div>
+                {% endif %}
+                <div class="field-description">Service image (recommended size: 500x300 pixels)</div>
+                {% if form.image.value %}
+                    <div class="image-preview">
+                        <img src="{{ form.image.value.url }}" alt="Preview">
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- DESCRIPTION SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">📝 Description</h2>
+
+            <div class="form-group">
+                <label for="{{ form.full_description.id_for_label }}" class="required">Full Description</label>
+                {{ form.full_description }}
+                {% if form.full_description.errors %}
+                    <div class="errorlist">{{ form.full_description.errors }}</div>
+                {% endif %}
+                <div class="field-description">Detailed description of the service shown on service detail page</div>
+            </div>
+        </div>
+
+        <!-- HIGHLIGHTS SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">✓ Key Highlights</h2>
+
+            <div class="form-group">
+                <label for="{{ form.highlights.id_for_label }}" class="required">Highlights</label>
+                {{ form.highlights }}
+                {% if form.highlights.errors %}
+                    <div class="errorlist">{{ form.highlights.errors }}</div>
+                {% endif %}
+                <div class="field-description">
+                    One highlight per line. Examples:<br>
+                    Responsive Design<br>
+                    Custom CMS<br>
+                    SEO Optimized<br>
+                    24/7 Support
+                </div>
+            </div>
+        </div>
+
+        <!-- STATUS SECTION -->
+        <div class="form-section">
+            <h2 class="section-title">✓ Status</h2>
+
+            <div class="checkbox-group">
+                {{ form.is_active }}
+                <label for="{{ form.is_active.id_for_label }}">Active (Show on Website)</label>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="form-actions">
+            <button type="submit" class="btn btn-save">💾 Save Service</button>
+            <a href="{% url 'service_dashboard' %}" class="btn btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

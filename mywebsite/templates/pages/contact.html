@@ -1,0 +1,793 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiry Form - WebsiteExpress IT Solution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Courier New', monospace;
+        }
+
+        body {
+            background: #000;
+            color: #00fffc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 252, .1);
+            animation: scan 5s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border: 2px solid #00fffc;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform .15s ease-out;
+        }
+
+        .cursor-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 252, .3);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 65, .8); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 255, 65, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0); }
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(0, 20, 30, 0.8);
+            border-bottom: 1px solid rgba(0, 255, 252, .3);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: linear-gradient(to right, #00fffc, #0084ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+
+        .header-btn {
+            background: rgba(0, 255, 252, 0.1);
+            border: 1px solid rgba(0, 255, 252, 0.3);
+            color: #00fffc;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .header-btn:hover {
+            background: rgba(0, 255, 252, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 255, 252, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 0.5rem;
+            text-align: center;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 3rem;
+        }
+
+        .inquiry-card {
+            background: rgba(0, 20, 30, .4);
+            border: 1px solid rgba(0, 255, 252, .3);
+            border-radius: 16px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            animation: cardGlow 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes cardGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(0, 255, 252, .3);
+                border-color: rgba(0, 255, 252, .3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 252, .5);
+                border-color: rgba(0, 255, 252, .6);
+            }
+        }
+
+        .inquiry-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 252, .05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #00fffc;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #00fffc;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-label span {
+            color: #ff0080;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            background: rgba(0, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 252, 0.3);
+            color: #fff;
+            padding: 0.9rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #00fffc;
+            box-shadow: 0 0 20px rgba(0, 255, 252, 0.3);
+            background: rgba(0, 30, 40, 0.7);
+        }
+
+        .form-input::placeholder, .form-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-select {
+            cursor: pointer;
+        }
+
+        .form-select option {
+            background: #001a1a;
+            color: #fff;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .name-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            border: none;
+            color: #000;
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(0, 255, 252, 0.3);
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 255, 252, 0.6);
+        }
+
+        .contact-info {
+            background: rgba(0, 20, 30, .4);
+            border: 1px solid rgba(0, 255, 252, .3);
+            border-radius: 16px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: #00fffc;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 255, 252, 0.05);
+            border: 1px solid rgba(0, 255, 252, 0.2);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(0, 255, 252, 0.1);
+            border-color: #00fffc;
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-value {
+            font-size: 1.05rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .contact-value a {
+            color: #00fffc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-value a:hover {
+            color: #00ff41;
+            text-shadow: 0 0 10px rgba(0, 255, 252, 0.8);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 255, 252, 0.1);
+            border: 1px solid rgba(0, 255, 252, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .social-btn:hover {
+            background: rgba(0, 255, 252, 0.2);
+            border-color: #00fffc;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 5px 20px rgba(0, 255, 252, 0.4);
+        }
+
+        .working-hours {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(0, 132, 255, 0.1);
+            border: 1px solid rgba(0, 132, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .working-hours h4 {
+            color: #0084ff;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 255, 252, 0.1);
+        }
+
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+
+        .hours-day {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .hours-time {
+            color: #00ff41;
+            font-weight: 600;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(0, 255, 65, 0.2);
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .inquiry-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .contact-info {
+                padding: 2rem 1.5rem;
+            }
+
+            .name-group {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <div class="scan-line"></div>
+    <div class="custom-cursor">
+        <div class="cursor-pulse"></div>
+    </div>
+
+    <header class="header">
+        <a href="index.html" class="logo">WebsiteExpress IT Solution</a>
+        <a href="javascript:history.back()" class="header-btn"> Back</a>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Get In Touch</h1>
+        <p class="page-subtitle">Let's discuss how we can help transform your business</p>
+
+        <div class="content-wrapper">
+            <!-- Inquiry Form -->
+            <div class="inquiry-card">
+                <h2 class="form-title">Send Us Your Inquiry</h2>
+
+                <div id="successMessage" class="success-message">
+                    ✅ Thank you! Your inquiry has been submitted successfully. We'll get back to you within 24 hours.
+                </div>
+
+                <form id="inquiryForm" onsubmit="handleInquiry(event)">
+                    <div class="name-group">
+                        <div class="form-group">
+                            <label class="form-label">First Name <span>*</span></label>
+                            <input type="text" name="firstName" class="form-input" placeholder="Enter first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name <span>*</span></label>
+                            <input type="text" name="lastName" class="form-input" placeholder="Enter last name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address <span>*</span></label>
+                        <input type="email" name="email" class="form-input" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number <span>*</span></label>
+                        <input type="tel" name="phone" class="form-input" placeholder="+91 1234567890" pattern="[0-9+\s-]+" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Address <span>*</span></label>
+                        <input type="text" name="address" class="form-input" placeholder="City, State, Country" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Business Name <span>*</span></label>
+                        <input type="text" name="businessName" class="form-input" placeholder="Your business name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Choose Service <span>*</span></label>
+                        <select name="service" class="form-select" required>
+                            <option value="">Select a service</option>
+                            <option value="website-development">Website Development</option>
+                            <option value="ecommerce">E-Commerce Development</option>
+                            <option value="seo">SEO Services</option>
+                            <option value="digital-marketing">Digital Marketing</option>
+                            <option value="mobile-app">Mobile App Development</option>
+                            <option value="business-consulting">Business Consulting</option>
+                            <option value="domain-hosting">Domain & Hosting</option>
+                            <option value="maintenance">Website Maintenance</option>
+                            <option value="content-writing">Content Writing</option>
+                            <option value="graphic-design">Graphic Design</option>
+                            <option value="other">Other Services</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Project Description <span>*</span></label>
+                        <textarea name="description" class="form-textarea" placeholder="Tell us about your project requirements..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Inquiry</button>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Phone</div>
+                        <div class="contact-value">
+                            <a href="tel:+917000748316">+91 7000748316</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">
+                            <a href="mailto:info@websiteexpress.in">info@websiteexpress.in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">🌐</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Website</div>
+                        <div class="contact-value">
+                            <a href="https://websiteexpress.in" target="_blank">www.websiteexpress.in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Address</div>
+                        <div class="contact-value">
+                            Chhindwara, Madhya Pradesh<br>India
+                        </div>
+                    </div>
+                </div>
+
+                <div class="working-hours">
+                    <h4>⏰ Working Hours</h4>
+                    <div class="hours-item">
+                        <span class="hours-day">Monday - Friday</span>
+                        <span class="hours-time">9:00 AM - 6:00 PM</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Saturday</span>
+                        <span class="hours-time">10:00 AM - 4:00 PM</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Sunday</span>
+                        <span class="hours-time">Closed</span>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <button class="social-btn" onclick="window.open('https://www.facebook.com/share/17dQ8P3so6/', '_blank')" title="Facebook">📘</button>
+                    <button class="social-btn" onclick="window.open('https://www.instagram.com/websiteexpress.in?igsh=Ym5ycTJ3eW9yNjNo', '_blank')" title="Instagram">📷</button>
+                    <button class="social-btn" onclick="window.open('https://www.linkedin.com/in/websiteexpressitsolution?utm_source=share_via&utm_content=profile&utm_medium=member_android', '_blank')" title="LinkedIn">💼</button>
+                    <button class="social-btn" onclick="window.open('https://twitter.com', '_blank')" title="Twitter">🐦</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Three.js Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x000000, 0);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particleCount = 1000;
+        const posArray = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 10;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.03,
+            color: 0x00fffc,
+            transparent: true,
+            opacity: 0.8
+        });
+        const particleMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particleMesh);
+
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particleMesh.rotation.x += 0.0005;
+            particleMesh.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Handle Inquiry Form Submission
+        function handleInquiry(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = {
+                firstName: formData.get('firstName'),
+                lastName: formData.get('lastName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                address: formData.get('address'),
+                businessName: formData.get('businessName'),
+                service: formData.get('service'),
+                description: formData.get('description'),
+                timestamp: new Date().toISOString()
+            };
+
+            console.log('Inquiry Data:', data);
+
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+
+            // Reset form
+            event.target.reset();
+
+            // Scroll to success message
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 5000);
+
+            // Here you can send data to backend
+            // sendToBackend(data);
+        }
+
+        // Function to send data to backend (optional)
+        async function sendToBackend(data) {
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/contact/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                console.log('Backend Response:', result);
+            } catch (error) {
+                console.error('Error sending inquiry:', error);
+            }
+        }
+
+
+        // Handle Contact Form Submission (from contact.html)
+       async function handleInquiry(event) {
+    event.preventDefault();
+
+    const formData = new FormData(event.target);
+    const data = {
+        first_name: formData.get('firstName'),      // ✅ first_name
+        last_name: formData.get('lastName'),        // ✅ last_name
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        address: formData.get('address'),
+        business_name: formData.get('businessName'), // ✅ business_name
+        service: formData.get('service'),
+        description: formData.get('description'),
+    };
+
+    console.log('Sending Data:', data);
+
+    try {
+        const response = await fetch('http://127.0.0.1:8000/api/contact/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+    
+        const result = await response.json();
+        
+        console.log('Response:', result);
+    
+        if (result.ok) {
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.textContent = '✅ ' + result.message;
+            successMsg.classList.add('show');
+        
+            // Reset form
+            event.target.reset();
+        
+            // Scroll to success message
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 5000);
+        
+            console.log('✅ Success:', result.data);
+        } else {
+            alert('❌ Error: ' + (result.error || 'Unknown error'));
+            console.log('Error details:', result.details);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('❌ Connection Error!\n\nMake sure Django server is running on port 8000.');
+    }
+}
+    </script>
+</body>
+</html>
