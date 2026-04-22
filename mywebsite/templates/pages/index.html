@@ -1,0 +1,2859 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebsiteExpress IT Solution - #1 Web Development, SEO & Digital Marketing Agency India USA | Chhindwara MP
+    </title>
+    <meta name="title"
+        content="WebsiteExpress IT Solution - #1 Web Development, SEO & Digital Marketing Agency India USA | Chhindwara MP">
+    <meta name="description"
+        content="☆☆☆☆☆ Top-rated IT company offering professional website development, SEO services, digital marketing & business development. 50+ projects, 100+ happy clients across India & USA. Free consultation +91-7000748316" />
+    <meta name="keywords"
+        content="best web development company India, top SEO agency USA, digital marketing services Madhya Pradesh, business development agency Chhindwara, affordable website design India, professional IT solutions USA, WordPress development company, mobile app development India, e-commerce website development, local SEO services India, Google ranking expert USA, custom software development, responsive web design, business growth consultant India, online marketing agency USA, website company near me, top IT company Chhindwara, SEO expert India, digital transformation services, enterprise software solutions" />
+    <meta name="author" content="WebsiteExpress IT Solution">
+    <meta name="copyright" content="© 2024 WebsiteExpress IT Solution. All Rights Reserved.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="geo.region" content="IN-MP">
+    <meta name="geo.placename" content="Chhindwara">
+    <meta name="geo.position" content="22.0567;78.9369">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://websiteexpress.in/">
+    <meta property="og:title" content="WebsiteExpress IT Solution - #1 Business Development Agency India & USA">
+    <meta property="og:locale" content="en_IN">
+    <link rel="canonical" href="https://websiteexpress.in/">
+    <link rel="icon" type="image/gif" sizes="32x32" href="{% static 'images/websiteexpresslogo.gif' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+    <style>
+        :root {
+            --services-border-thickness: 2px;
+            --services-title-weight: 800;
+            --services-card-shadow: 0 0 25px rgba(0, 255, 252, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Courier New', monospace;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: #000;
+            color: #00fffc;
+            cursor: default;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border: 2px solid #00fffc;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform .15s ease-out
+        }
+
+        .cursor-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 252, .3);
+            border-radius: 50%;
+            animation: pulse 2s infinite
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 252, .3);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem
+        }
+
+        .logo {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .2rem;
+            background: linear-gradient(to right, #00fffc, #0084ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 255, 252, .5)
+        }
+
+        .status {
+            font-size: .9rem;
+            color: #00fffc;
+            display: flex;
+            align-items: center
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #00ff41;
+            margin-right: .5rem;
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 65, .8)
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 255, 65, 0)
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 65, 0)
+            }
+        }
+
+        .main-interface {
+            display: grid;
+            grid-template-columns: minmax(200px, 300px) 1fr;
+            gap: 1.5rem;
+            min-height: calc(100vh - 150px)
+        }
+
+        .sidebar {
+            border-right: 1px solid rgba(0, 255, 252, .3);
+            padding-right: 1rem
+        }
+
+        .nav-item {
+            display: block;
+            padding: .8rem 0;
+            cursor: pointer;
+            transition: all .4s ease;
+            border-bottom: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 252, .1), transparent);
+            transition: left .5s ease
+        }
+
+        .nav-item:hover::before {
+            left: 100%
+        }
+
+        .nav-item:hover {
+            color: #fff;
+            border-bottom: 1px solid #00fffc;
+            text-shadow: 0 0 10px rgba(0, 255, 252, .5);
+            transform: translateX(10px)
+        }
+
+        .nav-item:hover::after {
+            content: '>';
+            position: absolute;
+            left: -1rem;
+            color: #00fffc;
+            animation: navBlink 1s infinite;
+            text-shadow: 0 0 10px rgba(0, 255, 252, .8)
+        }
+
+        @keyframes navBlink {
+            0% {
+                opacity: 0;
+                transform: translateX(-5px)
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateX(0)
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(5px)
+            }
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            position: relative
+        }
+
+        .card {
+            background: rgba(0, 20, 30, .3);
+            border: 1px solid rgba(0, 255, 252, .2);
+            border-radius: 8px;
+            padding: 1.5rem;
+            backdrop-filter: blur(5px);
+            transition: all .4s ease;
+            position: relative;
+            overflow: hidden;
+            transform: perspective(1000px) rotateX(0) rotateY(0);
+            animation: cardFloat 6s ease-in-out infinite
+        }
+
+        .card:nth-child(even) {
+            animation-delay: -3s
+        }
+
+        .card:hover {
+            border-color: #00fffc;
+            box-shadow: 0 0 25px rgba(0, 255, 252, .6), 0 0 50px rgba(0, 255, 252, .3);
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateY(-10px) scale(1.02);
+            background: rgba(0, 30, 40, .5)
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 252, .1), transparent);
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity .3s ease;
+            z-index: -1
+        }
+
+        .card:hover::before {
+            opacity: 1;
+            animation: borderGlow 2s linear infinite
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .1), transparent);
+            transition: left .5s ease
+        }
+
+        .card:hover::after {
+            left: 100%
+        }
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: perspective(1000px) rotateX(0) rotateY(0) translateY(0)
+            }
+
+            50% {
+                transform: perspective(1000px) rotateX(2deg) rotateY(2deg) translateY(-5px)
+            }
+        }
+
+        @keyframes borderGlow {
+            0% {
+                background: linear-gradient(45deg, transparent, rgba(0, 255, 252, .1), transparent)
+            }
+
+            25% {
+                background: linear-gradient(135deg, transparent, rgba(0, 255, 252, .2), transparent)
+            }
+
+            50% {
+                background: linear-gradient(225deg, transparent, rgba(0, 255, 252, .1), transparent)
+            }
+
+            75% {
+                background: linear-gradient(315deg, transparent, rgba(0, 255, 252, .2), transparent)
+            }
+
+            100% {
+                background: linear-gradient(45deg, transparent, rgba(0, 255, 252, .1), transparent)
+            }
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 255, 252, .2);
+            padding-bottom: .5rem;
+            color: #00fffc;
+            position: relative;
+            overflow: hidden
+        }
+
+        .card-title::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00fffc, transparent);
+            transition: left .5s ease
+        }
+
+        .card:hover .card-title::before {
+            left: 100%
+        }
+
+        .card-title::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: rgba(0, 255, 252, .1);
+            transition: width .3s ease;
+            z-index: -1
+        }
+
+        .card:hover .card-title::after {
+            width: 100%
+        }
+
+        .card-content {
+            font-size: .9rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, .8)
+        }
+
+        .hero-section {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 20, 30, .2);
+            border: 1px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            animation: heroGlow 4s ease-in-out infinite
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 252, .05) 0%, transparent 70%);
+            animation: heroRotate 20s linear infinite;
+            z-index: -1
+        }
+
+        @keyframes heroGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 255, 252, .3);
+                border-color: rgba(0, 255, 252, .3)
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 252, .5);
+                border-color: rgba(0, 255, 252, .6)
+            }
+        }
+
+        @keyframes heroRotate {
+            0% {
+                transform: rotate(0)
+            }
+
+            100% {
+                transform: rotate(360deg)
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41, #00fffc);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 255, 252, .5)
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, .8);
+            margin-bottom: 1rem
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, .7);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.6
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 255, 252, .1);
+            border: 1px solid rgba(0, 255, 252, .2);
+            border-radius: 8px;
+            transition: all .4s ease;
+            position: relative;
+            overflow: hidden;
+            transform: translateY(0)
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 252, .1), transparent);
+            transform: translateX(-100%);
+            transition: transform .6s ease
+        }
+
+        .stat-item:hover::before {
+            transform: translateX(100%)
+        }
+
+        .stat-item:hover {
+            background: rgba(0, 255, 252, .2);
+            border-color: #00fffc;
+            box-shadow: 0 0 20px rgba(0, 255, 252, .4);
+            transform: translateY(-5px) scale(1.05)
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00fffc;
+            margin-bottom: .5rem;
+            animation: numberPulse 2s ease-in-out infinite
+        }
+
+        @keyframes numberPulse {
+
+            0%,
+            100% {
+                text-shadow: 0 0 5px rgba(0, 255, 252, .5)
+            }
+
+            50% {
+                text-shadow: 0 0 20px rgba(0, 255, 252, .8)
+            }
+        }
+
+        .stat-label {
+            font-size: .9rem;
+            color: rgba(255, 255, 255, .8)
+        }
+
+        .card-image {
+            margin-top: 1rem;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 252, .1);
+            position: relative
+        }
+
+        .card-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 255, 252, .1) 0%, transparent 50%, rgba(0, 255, 252, .1) 100%);
+            opacity: 0;
+            transition: opacity .3s ease;
+            z-index: 1
+        }
+
+        .card:hover .card-image::before {
+            opacity: 1;
+            animation: imageShimmer 1.5s ease-in-out infinite
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease, filter .3s ease;
+            filter: brightness(.7) contrast(1.1) saturate(1.2)
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.1) rotate(2deg);
+            filter: brightness(.9) contrast(1.3) saturate(1.4) hue-rotate(10deg)
+        }
+
+        @keyframes imageShimmer {
+            0% {
+                transform: translateX(-100%) skewX(-15deg)
+            }
+
+            100% {
+                transform: translateX(200%) skewX(-15deg)
+            }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 255, 252, .3);
+            opacity: .5;
+            animation: float 15s infinite linear
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0)
+            }
+
+            25% {
+                transform: translate(50px, 50px) rotate(90deg)
+            }
+
+            50% {
+                transform: translate(100px, 0) rotate(180deg)
+            }
+
+            75% {
+                transform: translate(50px, -50px) rotate(270deg)
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(360deg)
+            }
+        }
+
+        .portfolio-section {
+            grid-column: 1 / -1;
+            margin: 3rem 0
+        }
+
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 3rem
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 255, 252, .5)
+        }
+
+        .section-subtitle {
+            color: rgba(255, 255, 255, .8);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6
+        }
+
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem
+        }
+
+        .filter-btn {
+            background: rgba(0, 255, 252, .1);
+            border: 1px solid rgba(0, 255, 252, .3);
+            color: #00fffc;
+            padding: .8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all .3s ease;
+            font-family: 'Rajdhani', monospace;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 252, .2), transparent);
+            transition: left .5s ease
+        }
+
+        .filter-btn:hover::before {
+            left: 100%
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: rgba(0, 255, 252, .2);
+            border-color: #00fffc;
+            box-shadow: 0 0 15px rgba(0, 255, 252, .4);
+            color: #fff
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem
+        }
+
+        .portfolio-card {
+            background: rgba(0, 20, 30, .4);
+            border: 1px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all .4s ease;
+            animation: cardFloat 8s ease-in-out infinite;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .portfolio-card:nth-child(even) {
+            animation-delay: -4s
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #00fffc;
+            box-shadow: 0 20px 40px rgba(0, 255, 252, .3)
+        }
+
+        .card-image-container {
+            position: relative;
+            height: 250px;
+            overflow: hidden
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease, filter .3s ease;
+            filter: brightness(.8) contrast(1.1)
+        }
+
+        .portfolio-card:hover .portfolio-image {
+            transform: scale(1.1);
+            filter: brightness(1) contrast(1.2)
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 252, .8), rgba(0, 132, 255, .7));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity .4s ease
+        }
+
+        .portfolio-card:hover .image-overlay {
+            opacity: 1
+        }
+
+        .overlay-content {
+            text-align: center;
+            transform: translateY(20px);
+            transition: transform .4s ease
+        }
+
+        .portfolio-card:hover .overlay-content {
+            transform: translateY(0)
+        }
+
+        .view-btn,
+        .edit-btn {
+            background: rgba(255, 255, 255, .9);
+            border: none;
+            padding: .8rem 1.5rem;
+            margin: .5rem;
+            border-radius: 25px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s ease;
+            font-family: 'Rajdhani', monospace
+        }
+
+        .view-btn:hover,
+        .edit-btn:hover {
+            background: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .2)
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1.5rem;
+        }
+
+        .project-type {
+            background: rgba(0, 255, 252, .2);
+            color: #00fffc;
+            padding: .3rem .8rem;
+            border-radius: 15px;
+            font-size: .8rem;
+            font-weight: 600
+        }
+
+        .project-year {
+            color: rgba(255, 255, 255, .6);
+            font-size: .9rem
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            color: #00fffc;
+            margin-bottom: .8rem;
+            font-weight: 600;
+            padding: 0 1.5rem;
+        }
+
+        .project-description {
+            color: rgba(255, 255, 255, .8);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: .95rem;
+            padding: 0 1.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin-bottom: 1.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .tech {
+            background: rgba(0, 132, 255, .2);
+            color: #0084ff;
+            padding: .3rem .8rem;
+            border-radius: 12px;
+            font-size: .75rem;
+            font-weight: 500;
+            border: 1px solid rgba(0, 132, 255, .3)
+        }
+
+        .project-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            border-top: 1px solid rgba(0, 255, 252, .2);
+            padding: 1.5rem;
+        }
+
+        .result-item {
+            text-align: center
+        }
+
+        .result-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00ff41;
+            text-shadow: 0 0 10px rgba(0, 255, 65, .5)
+        }
+
+        .result-label {
+            font-size: .8rem;
+            color: rgba(255, 255, 255, .7);
+            text-transform: uppercase;
+            letter-spacing: .5px
+        }
+
+        .portfolio-cta {
+            text-align: center;
+            background: rgba(0, 20, 30, .3);
+            border: 1px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            margin-top: 3rem
+        }
+
+        .portfolio-cta h3 {
+            font-size: 1.8rem;
+            color: #00fffc;
+            margin-bottom: 1rem
+        }
+
+        .portfolio-cta p {
+            color: rgba(255, 255, 255, .8);
+            margin-bottom: 2rem;
+            font-size: 1.1rem
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            border: none;
+            color: #000;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s ease;
+            font-family: 'Rajdhani', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 255, 252, .4)
+        }
+
+        /* NEW GAMING CONSOLE TERMINAL STYLES */
+        .ai-terminal-section {
+            grid-column: 1 / -1;
+            max-width: 100%;
+            margin: 3rem 0;
+            background: radial-gradient(ellipse at top, rgba(0, 255, 252, 0.1), rgba(0, 0, 0, 0.9));
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #00fffc, #0084ff, #00ff41, #ffaa00) 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow:
+                0 0 60px rgba(0, 255, 252, 0.4),
+                0 0 120px rgba(0, 132, 255, 0.2),
+                inset 0 0 60px rgba(0, 255, 252, 0.1),
+                inset 0 0 100px rgba(0, 132, 255, 0.05);
+            position: relative;
+            animation: terminalPulse 3s ease-in-out infinite;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        @keyframes terminalPulse {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 0 60px rgba(0, 255, 252, 0.4),
+                    0 0 120px rgba(0, 132, 255, 0.2),
+                    inset 0 0 60px rgba(0, 255, 252, 0.1);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 80px rgba(0, 255, 252, 0.6),
+                    0 0 150px rgba(0, 132, 255, 0.3),
+                    inset 0 0 80px rgba(0, 255, 252, 0.15);
+            }
+        }
+
+        .terminal-header {
+            background: linear-gradient(90deg,
+                    rgba(0, 255, 252, 0.1) 0%,
+                    rgba(0, 132, 255, 0.1) 50%,
+                    rgba(0, 255, 252, 0.1) 100%);
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, #00fffc, #0084ff) 1;
+            padding: 25px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(0, 255, 252, 0.2),
+                    transparent);
+            animation: scanHeader 4s infinite;
+        }
+
+        @keyframes scanHeader {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .system-status {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .status-light {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid #00fffc;
+            background: radial-gradient(circle at 30% 30%, #00ff41, rgba(0, 255, 65, 0.3));
+            box-shadow: 0 0 10px #00ff41, inset 0 0 5px #00ff41;
+            animation: statusPulse 1.5s infinite;
+        }
+
+        @keyframes statusPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 10px #00ff41, inset 0 0 5px #00ff41;
+            }
+
+            50% {
+                box-shadow: 0 0 20px #00ff41, inset 0 0 10px #00ff41;
+            }
+        }
+
+        .status-text {
+            font-size: 0.85rem;
+            color: #00ff41;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .terminal-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #00fffc, #0084ff, #00ff41);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(0, 255, 252, 0.5);
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 10px rgba(0, 255, 252, 0.5);
+            }
+
+            50% {
+                text-shadow: 0 0 30px rgba(0, 255, 252, 0.8), 0 0 60px rgba(0, 132, 255, 0.4);
+            }
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .stat-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 15px;
+            background: rgba(0, 255, 252, 0.05);
+            border: 1px solid rgba(0, 255, 252, 0.3);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            background: rgba(0, 255, 252, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 252, 0.3);
+            transform: scale(1.05);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: rgba(0, 255, 252, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            color: #0084ff;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .terminal-controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        .control-btn {
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            padding: 0;
+        }
+
+        .btn-minimize {
+            border-color: #ffaa00;
+        }
+
+        .btn-maximize {
+            border-color: #00ff41;
+        }
+
+        .btn-close {
+            border-color: #ff5555;
+        }
+
+        .btn-minimize:hover {
+            background: #ffaa00;
+        }
+
+        .btn-maximize:hover {
+            background: #00ff41;
+        }
+
+        .btn-close:hover {
+            background: #ff5555;
+        }
+
+        .terminal-body {
+            display: flex;
+            min-height: 500px;
+            position: relative;
+        }
+
+        .terminal-sidebar {
+            width: 200px;
+            background: rgba(0, 0, 0, 0.6);
+            border-right: 2px solid rgba(0, 255, 252, 0.2);
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-title {
+            font-size: 0.75rem;
+            color: #0084ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(0, 255, 252, 0.2);
+            font-family: 'Orbitron', monospace;
+        }
+
+        .sidebar-item {
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: rgba(0, 255, 252, 0.7);
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 252, 0.1);
+            z-index: -1;
+            transition: top 0.3s ease;
+        }
+
+        .sidebar-item:hover {
+            color: #00fffc;
+            border-left-color: #00ff41;
+            box-shadow: inset 0 0 10px rgba(0, 255, 252, 0.1);
+        }
+
+        .sidebar-item:hover::before {
+            top: 0;
+        }
+
+        .sidebar-item::after {
+            content: '▶';
+            margin-left: 8px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-item:hover::after {
+            opacity: 1;
+        }
+
+        .terminal-output {
+            flex: 1;
+            background: linear-gradient(180deg,
+                    rgba(0, 255, 252, 0.02) 0%,
+                    rgba(0, 0, 0, 0.5) 100%);
+            padding: 30px 35px;
+            overflow-y: scroll;
+            position: relative;
+            border-right: 2px solid rgba(0, 255, 252, 0.1);
+        }
+
+        .terminal-output::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                repeating-linear-gradient(0deg,
+                    rgba(0, 255, 252, 0.02) 0px,
+                    rgba(0, 255, 252, 0.02) 1px,
+                    transparent 1px,
+                    transparent 2px);
+            pointer-events: none;
+            z-index: 1;
+            animation: scanlines 0.2s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(2px);
+            }
+        }
+
+        .output-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+
+        .terminal-output-line {
+            font-size: 0.95rem;
+            line-height: 2;
+            margin-bottom: 8px;
+            animation: lineSlideIn 0.5s ease forwards;
+            opacity: 0;
+            text-shadow: 0 0 5px rgba(0, 255, 252, 0.3);
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+        }
+
+        @keyframes lineSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .terminal-output-line:hover {
+            background: rgba(0, 255, 252, 0.1);
+            border-left: 3px solid #0084ff;
+            padding-left: 15px;
+        }
+
+        .line-number {
+            color: rgba(0, 255, 252, 0.3);
+            margin-right: 15px;
+            font-weight: 700;
+        }
+
+        .terminal-output-line.command {
+            color: #00fffc;
+            font-weight: 600;
+            border-left: 3px solid #00fffc;
+        }
+
+        .terminal-output-line.input {
+            color: #0084ff;
+            font-weight: 500;
+        }
+
+        .terminal-output-line.output {
+            color: #00ff41;
+        }
+
+        .terminal-output-line.error {
+            color: #ff5555;
+            font-weight: 700;
+            box-shadow: inset 0 0 20px rgba(255, 85, 85, 0.1);
+        }
+
+        .terminal-output-line.warning {
+            color: #ffaa00;
+            font-weight: 600;
+        }
+
+        .terminal-output-line.info {
+            color: #00d9ff;
+        }
+
+        .terminal-output-line.success {
+            color: #00ff41;
+            font-weight: 600;
+        }
+
+        .terminal-output::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .terminal-output::-webkit-scrollbar-track {
+            background: rgba(0, 255, 252, 0.05);
+        }
+
+        .terminal-output::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00fffc, #0084ff);
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0, 255, 252, 0.4);
+        }
+
+        .terminal-output::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #00ff41, #00fffc);
+            box-shadow: 0 0 15px rgba(0, 255, 252, 0.6);
+        }
+
+        .terminal-input-wrapper {
+            background: linear-gradient(180deg,
+                    rgba(0, 20, 30, 0.6) 0%,
+                    rgba(0, 0, 0, 0.8) 100%);
+            border-top: 2px solid;
+            border-image: linear-gradient(90deg, #00fffc, #0084ff) 1;
+            padding: 20px 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal-input-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00fffc, #0084ff, #00ff41);
+            animation: inputGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes inputGlow {
+            0% {
+                width: 0;
+                left: 0;
+            }
+
+            50% {
+                width: 100%;
+            }
+
+            100% {
+                width: 0;
+                left: 100%;
+            }
+        }
+
+        .prompt {
+            color: #00fffc;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-shadow: 0 0 10px #00fffc;
+            flex-shrink: 0;
+        }
+
+        .terminal-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid rgba(0, 255, 252, 0.3);
+            color: #00fffc;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1rem;
+            outline: none;
+            caret-color: #00ff41;
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 15px rgba(0, 255, 252, 0.05);
+        }
+
+        .terminal-input:focus {
+            border-color: #00fffc;
+            box-shadow:
+                inset 0 0 15px rgba(0, 255, 252, 0.1),
+                0 0 20px rgba(0, 255, 252, 0.3);
+            background: rgba(0, 10, 20, 0.9);
+        }
+
+        .terminal-input::placeholder {
+            color: rgba(0, 255, 252, 0.4);
+        }
+
+        .terminal-send-btn {
+            background: linear-gradient(135deg, #00fffc, #0084ff);
+            color: #000;
+            border: 2px solid #00fffc;
+            padding: 12px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 252, 0.4),
+                0 0 40px rgba(0, 132, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal-send-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .terminal-send-btn:hover::before {
+            left: 100%;
+        }
+
+        .terminal-send-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 30px rgba(0, 255, 252, 0.6),
+                0 0 50px rgba(0, 132, 255, 0.3);
+            background: linear-gradient(135deg, #00ff41, #00fffc);
+        }
+
+        .terminal-send-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .terminal-clear-btn {
+            background: rgba(255, 0, 100, 0.2);
+            color: #ff6b9d;
+            border: 1.5px solid #ff6b9d;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: 'Roboto Mono', monospace;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal-clear-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 107, 157, 0.3);
+            transition: left 0.4s ease;
+        }
+
+        .terminal-clear-btn:hover::before {
+            left: 100%;
+        }
+
+        .terminal-clear-btn:hover {
+            background: rgba(255, 0, 100, 0.3);
+            border-color: #ff00ff;
+            color: #ff00ff;
+            box-shadow: 0 0 15px rgba(255, 0, 100, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .loading-animation {
+            display: inline-block;
+            color: #ffaa00;
+        }
+
+        .loading-dot {
+            animation: loadingDot 1.4s infinite;
+            margin: 0 2px;
+        }
+
+        .loading-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes loadingDot {
+
+            0%,
+            60%,
+            100% {
+                opacity: 0.3;
+            }
+
+            30% {
+                opacity: 1;
+            }
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 252, .1);
+            animation: scan 5s linear infinite
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0
+            }
+
+            100% {
+                top: 100%
+            }
+        }
+
+        .company-info {
+            grid-column: 1 / -1;
+            background: rgba(0, 20, 30, .4);
+            border: 1px solid rgba(0, 255, 252, .3);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0
+        }
+
+        .company-info h2 {
+            color: #00fffc;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center
+        }
+
+        .company-info p {
+            color: rgba(255, 255, 255, .8);
+            line-height: 1.6;
+            text-align: justify
+        }
+
+        #servicesContainer {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem
+        }
+
+        .services-card {
+            border-width: var(--services-border-thickness) !important;
+            box-shadow: var(--services-card-shadow)
+        }
+
+        .services-card .card-title {
+            font-weight: var(--services-title-weight)
+        }
+
+        .services-card .card-content {
+            font-weight: 500
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+            margin-right: 10px;
+            vertical-align: middle;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 252, 0.5));
+        }
+
+        @media (max-width:1024px) {
+            .main-interface {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid rgba(0, 255, 252, .3);
+                padding-right: 0;
+                padding-bottom: 1rem;
+                margin-bottom: 1rem
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 1.5rem
+            }
+
+            .terminal-body {
+                min-height: 400px;
+                flex-direction: column;
+            }
+
+            .terminal-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 2px solid rgba(0, 255, 252, 0.2);
+                display: flex;
+                gap: 20px;
+                overflow-x: auto;
+                padding: 15px 25px;
+            }
+
+            .sidebar-section {
+                margin-bottom: 0;
+                white-space: nowrap;
+            }
+
+            .header-stats {
+                display: none;
+            }
+        }
+
+        @media (max-width:768px) {
+            .dashboard {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: .5rem;
+                padding-bottom: .5rem
+            }
+
+            .nav-item {
+                padding: .5rem 1rem;
+                font-size: .9rem
+            }
+
+            .content {
+                padding: 1rem
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem
+            }
+
+            .terminal-title {
+                font-size: 1rem;
+            }
+
+            .ai-terminal-section {
+                margin: 2rem 0;
+                border-radius: 12px;
+                border-width: 1.5px;
+            }
+        }
+
+        /* SOCIAL SECTION STYLES */
+        .social-section {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(0, 255, 252, 0.1), rgba(0, 132, 255, 0.1));
+            border: 2px solid;
+            border-image: linear-gradient(45deg, #00fffc, #0084ff, #00ff41) 1;
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: socialGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes socialGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(0, 255, 252, 0.3),
+                    inset 0 0 30px rgba(0, 255, 252, 0.05);
+            }
+
+            50% {
+                box-shadow: 0 0 60px rgba(0, 255, 252, 0.5),
+                    inset 0 0 50px rgba(0, 132, 255, 0.1);
+            }
+        }
+
+        .social-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 252, 0.03) 0%, transparent 70%);
+            animation: socialRotate 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes socialRotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .social-section>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-title {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41, #ffaa00);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 255, 252, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .social-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 255, 252, 0.4);
+            background: rgba(0, 20, 30, 0.6);
+            color: #00fffc;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 252, 0.3), transparent);
+            transition: left 0.5s ease;
+            z-index: 1;
+        }
+
+        .social-btn:hover::before {
+            left: 100%;
+        }
+
+        .social-btn svg {
+            width: 28px;
+            height: 28px;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .social-btn:hover svg {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Individual Social Platform Colors */
+        .social-btn.facebook {
+            border-color: rgba(59, 89, 152, 0.6);
+            color: #3b5998;
+        }
+
+        .social-btn.facebook:hover {
+            background: rgba(59, 89, 152, 0.2);
+            border-color: #3b5998;
+            box-shadow: 0 0 20px rgba(59, 89, 152, 0.5), inset 0 0 20px rgba(59, 89, 152, 0.1);
+            color: #fff;
+        }
+
+        .social-btn.twitter {
+            border-color: rgba(29, 161, 242, 0.6);
+            color: #1da1f2;
+        }
+
+        .social-btn.twitter:hover {
+            background: rgba(29, 161, 242, 0.2);
+            border-color: #1da1f2;
+            box-shadow: 0 0 20px rgba(29, 161, 242, 0.5), inset 0 0 20px rgba(29, 161, 242, 0.1);
+            color: #fff;
+        }
+
+        .social-btn.linkedin {
+            border-color: rgba(0, 119, 181, 0.6);
+            color: #0077b5;
+        }
+
+        .social-btn.linkedin:hover {
+            background: rgba(0, 119, 181, 0.2);
+            border-color: #0077b5;
+            box-shadow: 0 0 20px rgba(0, 119, 181, 0.5), inset 0 0 20px rgba(0, 119, 181, 0.1);
+            color: #fff;
+        }
+
+        .social-btn.instagram {
+            border-color: rgba(229, 72, 110, 0.6);
+            color: #e5486e;
+        }
+
+        .social-btn.instagram:hover {
+            background: linear-gradient(135deg, rgba(229, 72, 110, 0.2), rgba(242, 112, 156, 0.2));
+            border-color: #e5486e;
+            box-shadow: 0 0 20px rgba(229, 72, 110, 0.5), inset 0 0 20px rgba(229, 72, 110, 0.1);
+            color: #fff;
+        }
+
+        .social-btn.youtube {
+            border-color: rgba(255, 0, 0, 0.6);
+            color: #ff0000;
+        }
+
+        .social-btn.youtube:hover {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5), inset 0 0 20px rgba(255, 0, 0, 0.1);
+            color: #fff;
+        }
+
+        .social-btn.whatsapp {
+            border-color: rgba(37, 211, 102, 0.6);
+            color: #25d366;
+        }
+
+        .social-btn.whatsapp:hover {
+            background: rgba(37, 211, 102, 0.2);
+            border-color: #25d366;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.5), inset 0 0 20px rgba(37, 211, 102, 0.1);
+            color: #fff;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .social-section {
+                padding: 2rem 1.5rem;
+                margin: 2rem 0;
+            }
+
+            .social-title {
+                font-size: 1.5rem;
+            }
+
+            .social-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 2rem;
+            }
+
+            .social-links {
+                gap: 1rem;
+            }
+
+            .social-btn {
+                width: 50px;
+                height: 50px;
+            }
+
+            .social-btn svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body itemscope itemtype="https://schema.org/WebPage">
+    <div id="canvas-container"></div>
+    <div class="scan-line"></div>
+    <div class="custom-cursor">
+        <div class="cursor-pulse"></div>
+    </div>
+
+    <div class="content">
+        <header class="header" role="banner">
+            <h1 class="logo" id="companyName" itemprop="name">
+                <img src="{% static 'images/websiteexpresslogo.gif' %}" alt="WebsiteExpress IT Solution Logo"
+                    class="logo-img" itemprop="logo">
+                WebsiteExpress IT Solution
+            </h1>
+            <div class="status" itemprop="availability">
+                <div class="status-indicator" aria-label="Online"></div>
+                <span id="headerStats">Loading...</span>
+            </div>
+        </header>
+
+        <div class="main-interface">
+            <nav class="sidebar" id="navigation" role="navigation" aria-label="Main navigation"></nav>
+            <main class="dashboard" role="main">
+                <section class="hero-section" itemscope itemtype="https://schema.org/Service">
+                    <h2 class="hero-title" id="heroTitle" itemprop="name">Loading...</h2>
+                    <p class="hero-subtitle" id="heroSubtitle" itemprop="slogan">Loading...</p>
+                    <p class="hero-description" id="heroDescription" itemprop="description">Loading...</p>
+                    <div class="hero-stats" id="statsContainer"></div>
+                </section>
+
+                <div id="servicesContainer"></div>
+
+                <section class="portfolio-section">
+                    <div class="portfolio-header">
+                        <h2 class="section-title">Our Portfolio</h2>
+                        <p class="section-subtitle">Real Projects, Real Results - Transforming Businesses Across India &
+                            USA</p>
+                    </div>
+                    <div class="portfolio-filters" id="portfolioFilters" role="group" aria-label="Portfolio filters">
+                    </div>
+                    <div class="portfolio-grid" id="portfolioGrid"></div>
+                    <div class="portfolio-cta">
+                        <h3>Ready to Start Your Project?</h3>
+                        <p>Let's discuss how we can help transform your business with our proven expertise</p>
+                        <button class="cta-btn" onclick="handleCTAClick()" aria-label="Get free consultation">Get Free
+                            Consultation</button>
+                    </div>
+                </section>
+
+                <section class="company-info" itemscope itemtype="https://schema.org/AboutPage">
+                    <h2 id="companyInfoTitle" itemprop="headline">Loading...</h2>
+                    <div id="companyInfoText" itemprop="text"></div>
+                </section>
+
+                <section class="ai-terminal-section" role="complementary" aria-label="Futuristic Gaming Console">
+                    <div class="terminal-header">
+                        <div class="header-content">
+                            <div class="header-left">
+                                <div class="system-status">
+                                    <div class="status-light"></div>
+                                    <div class="status-text">SYSTEM ONLINE</div>
+                                </div>
+                                <h2 class="terminal-title">⚡ WebsiteExpress Console</h2>
+                            </div>
+                            <div class="header-stats">
+                                <div class="stat-box">
+                                    <div class="stat-label">Status</div>
+                                    <div class="stat-value">ACTIVE</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label">Clients</div>
+                                    <div class="stat-value">100+</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label">Projects</div>
+                                    <div class="stat-value">50+</div>
+                                </div>
+                            </div>
+                            <div class="terminal-controls">
+                                <button class="control-btn btn-minimize" title="Minimize"></button>
+                                <button class="control-btn btn-maximize" title="Maximize"></button>
+                                <button class="control-btn btn-close" title="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-body">
+                        <div class="terminal-sidebar">
+                            <div class="sidebar-section">
+                                <div class="sidebar-title">📋 Commands</div>
+                                <div class="sidebar-item" onclick="executeCommand('help')">help</div>
+                                <div class="sidebar-item" onclick="executeCommand('services')">services</div>
+                                <div class="sidebar-item" onclick="executeCommand('portfolio')">portfolio</div>
+                                <div class="sidebar-item" onclick="executeCommand('contact')">contact</div>
+                            </div>
+                            <div class="sidebar-section">
+                                <div class="sidebar-title">💼 Business</div>
+                                <div class="sidebar-item" onclick="executeCommand('pricing')">pricing</div>
+                                <div class="sidebar-item" onclick="executeCommand('about')">about</div>
+                                <div class="sidebar-item" onclick="executeCommand('stats')">stats</div>
+                            </div>
+                        </div>
+
+                        <div id="terminalOutput" class="terminal-output">
+                            <div class="output-wrapper" id="outputWrapper"></div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-input-wrapper">
+                        <span class="prompt">$</span>
+                        <input type="text" id="terminalInput" class="terminal-input"
+                            placeholder="help / services / contact / pricing"
+                            onkeydown="if(event.key==='Enter') sendTerminalMessage()" autocomplete="off" />
+                        <button class="terminal-send-btn" onclick="sendTerminalMessage()">⚡ EXECUTE</button>
+                        <button class="terminal-clear-btn" onclick="clearTerminal()">🗑️ Clear</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <div class="floating-elements" aria-hidden="true">
+            <div class="floating-circle" style="width:50px;height:50px;top:20%;left:30%"></div>
+            <div class="floating-circle" style="width:80px;height:80px;top:60%;left:70%"></div>
+            <div class="floating-circle" style="width:30px;height:30px;top:30%;left:80%"></div>
+            <div class="floating-circle" style="width:60px;height:60px;top:70%;left:20%"></div>
+            <div class="floating-circle" style="width:40px;height:40px;top:40%;left:50%"></div>
+        </div>
+    </div>
+    <section class="social-section">
+        <h2 class="social-title">Connect With Us on Social Media</h2>
+        <p class="social-subtitle">
+            Join our growing community! Follow us for tech insights, industry updates, success stories, and
+            behind-the-scenes glimpses of life at WebsiteExpress.
+        </p>
+        <div class="social-links">
+            <a href="https://www.facebook.com/share/17dQ8P3so6/" target="_blank" class="social-btn facebook"
+                aria-label="Facebook" title="Follow us on Facebook">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+            </a>
+            <a href="https://twitter.com/websiteexpress" target="_blank" class="social-btn twitter" aria-label="Twitter"
+                title="Follow us on Twitter">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417a9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/websiteexpressitsolution?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                target="_blank" class="social-btn linkedin" aria-label="LinkedIn" title="Follow us on LinkedIn">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+            </a>
+            <a href="https://www.instagram.com/websiteexpress.in?igsh=Ym5ycTJ3eW9yNjNo" target="_blank"
+                class="social-btn instagram" aria-label="Instagram" title="Follow us on Instagram">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z" />
+                </svg>
+            </a>
+            <a href="https://youtube.com/websiteexpress" target="_blank" class="social-btn youtube" aria-label="YouTube"
+                title="Subscribe on YouTube">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+            </a>
+            <a href="https://wa.me/917000748316" target="_blank" class="social-btn whatsapp" aria-label="WhatsApp"
+                title="Chat on WhatsApp">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        const siteData = {
+            company: {
+                name: "WebsiteExpress IT",
+                location: "Chhindwara, MP",
+                projectsCount: "50+",
+                clientsCount: "100+",
+                experienceYears: "5+",
+                supportHours: "24/7"
+            },
+            hero: {
+                title: "WebsiteExpress IT Solution",
+                subtitle: "Leading Business Development Agency in Madhya Pradesh",
+                description: "It's not what you sell that matters as much as how you sell it! We provide comprehensive website, app, SEO, and digital marketing solutions to help your business dominate the digital landscape across India & USA."
+            },
+            navigation: [
+                { label: "Services", href: "{% url 'services' %}" },
+                { label: "Portfolio", href: "{% url 'portfolio_list' %}" },
+                { label: "About Us", href: "{% url 'about' %}" },
+                { label: "Contact", href: "{% url 'contact' %}" },
+                { label: "Login & SignUP", href: "{% url 'auth' %}" },
+                { label: "🤖 AI Assistant", href: "{% url 'terminal' %}" }
+            ],
+            services: [
+                {
+                    title: "Website Development",
+                    description: "Website development is our specialty at WebsiteExpress IT Solution. As a top business development agency in India, we create responsive, SEO-friendly websites that help your business grow and engage customers effectively. From simple sites to complex platforms, we deliver solutions tailored to your needs.",
+                    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop&crop=center",
+                    url: "{% url 'web_development' %}"
+                },
+                {
+                    title: "SEO & Search Marketing",
+                    description: "SEO and digital marketing are the keys to growing your business online. We specialize in optimizing your website to rank higher on search engines and crafting targeted marketing campaigns that drive quality traffic and leads.",
+                    image: "https://images.unsplash.com/photo-1562577309-2592ab84b1bc?w=500&h=300&fit=crop&crop=center",
+                    url: "{% url 'seo' %}"
+                },
+                {
+                    title: "Business Development Services",
+                    description: "Our Business Development services are designed to help your company grow and succeed in a competitive market. We offer tailored strategies including market research, lead generation, and client relationship management to boost your revenue.",
+                    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=500&h=300&fit=crop&crop=center",
+                    url: "{% url 'business_development' %}"
+                },
+                {
+                    title: "Strategic Consultation & Planning",
+                    description: "Achieve your business goals with our expert strategic consultations. We craft a tailor-made roadmap integrating website development, digital marketing, and business intelligence to ensure a powerful, results-driven approach.",
+                    image: "https://images.unsplash.com/photo-1542744094-24638eff58bb?w=500&h=300&fit=crop&crop=center",
+                    url: "{% url 'consultation' %}"
+                },
+                {
+                    title: "Innovative Design & Development",
+                    description: "Make your vision a reality with our innovative, high-impact web design and development services. We craft beautifully designed, user-friendly websites that increase engagement and improve conversions.",
+                    image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=500&h=300&fit=crop&crop=center",
+                    url: "{% url 'ui_ux' %}"
+                },
+                {
+                    title: "Data-Driven Optimization",
+                    description: "Leverage business intelligence for insightful analytics and continuous optimization. We analyze data to provide actionable insights, ensuring sustained success through monitoring and adapting to evolving trends.",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=300&fit=crop&crop=center",
+                    url: "{% url 'data_optimization' %}"
+                }
+            ],
+            portfolioFilters: [
+                { id: "all", label: "All Projects" },
+                { id: "website", label: "Website Development" },
+                { id: "ecommerce", label: "E-Commerce" },
+                { id: "seo", label: "SEO & Marketing" },
+                { id: "app", label: "Mobile Apps" }
+            ],
+            portfolio: [],
+
+            companyInfo: {
+                title: "From Chhindwara to All Over India & USA",
+                text: "WebsiteExpress IT Solution is a unique IT company from Chhindwara that is making its mark and dominating the digital landscape across India and USA. As a full-service IT solution provider and trusted business development agency, we deliver expert business development services, software development, web development, search engine optimization, and digital marketing – all designed to help businesses grow and succeed globally.\n\nOur commitment to innovation, quality, and client satisfaction has made WebsiteExpress IT Solution stand out as the go-to IT company not only in Chhindwara but throughout India and USA. We empower startups, SMEs, and large enterprises with customized technology solutions that drive growth and improve market reach.\n\nIf you are looking for a trusted IT partner who understands local needs but delivers international-level results, WebsiteExpress IT Solution is your answer. We are proud to represent Chhindwara on the global stage, proving that local companies can lead and excel worldwide."
+            }
+        };
+
+        // ===== HELPER FUNCTIONS =====
+        const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value ?? ''; };
+        const setHTML = (id, value) => { const el = document.getElementById(id); if (el) el.innerHTML = value ?? ''; };
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue || '';
+        }
+
+        // ===== PAGE INITIALIZATION =====
+        function initializeWebsite() {
+            console.log('🚀 Initializing website...');
+
+            try { loadHeaderStats(); } catch (e) { console.error('Header:', e); }
+            try { loadNavigation(); } catch (e) { console.error('Nav:', e); }
+            try { loadHeroSection(); } catch (e) { console.error('Hero:', e); }
+            try { loadServices(); } catch (e) { console.error('Services:', e); }
+            try { loadPortfolioFilters(); } catch (e) { console.error('Filters:', e); }
+            try { loadPortfolioFromAPI(); } catch (e) { console.error('Portfolio API:', e); }
+            try { loadCompanyInfo(); } catch (e) { console.error('Info:', e); }
+            try { initCustomCursor(); } catch (e) { console.error('Cursor:', e); }
+            try { initThreeJSBackground(); } catch (e) { console.error('ThreeJS:', e); }
+            try { initTerminal(); } catch (e) { console.error('Terminal:', e); }
+
+            console.log('✅ Website initialization complete!');
+        }
+
+        function loadHeaderStats() {
+            const c = siteData.company || {};
+            setText('headerStats', `Active Projects: ${c.projectsCount} | Clients: ${c.clientsCount} | Location: ${c.location}`);
+        }
+
+        function loadNavigation() {
+            const nav = (siteData.navigation || []).map(item =>
+                `<a class="nav-item" href="${item.href}" itemprop="url"><span itemprop="name">${item.label}</span></a>`
+            ).join('');
+            setHTML('navigation', nav);
+        }
+
+        function loadHeroSection() {
+            const h = siteData.hero || {};
+            setText('heroTitle', h.title);
+            setText('heroSubtitle', h.subtitle);
+            setText('heroDescription', h.description);
+
+            const c = siteData.company || {};
+            const statsHTML = `
+        <div class="stat-item" itemprop="numberOfProjects"><div class="stat-number">${c.projectsCount}</div><div class="stat-label">Projects Completed</div></div>
+        <div class="stat-item" itemprop="numberOfClients"><div class="stat-number">${c.clientsCount}</div><div class="stat-label">Happy Clients</div></div>
+        <div class="stat-item" itemprop="yearsInBusiness"><div class="stat-number">${c.experienceYears}</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat-item" itemprop="supportHours"><div class="stat-number">${c.supportHours}</div><div class="stat-label">Support</div></div>`;
+            setHTML('statsContainer', statsHTML);
+        }
+
+        function loadServices() {
+            const html = (siteData.services || []).map(s => {
+                return `
+        <div class="card services-card" onclick="window.location.href='${s.url}'" style="cursor: pointer;" itemscope itemtype="https://schema.org/Service">
+            <div class="card-title" itemprop="name">${s.title}</div>
+            <div class="card-content" itemprop="description">${s.description}</div>
+            <div class="card-image"><img src="${s.image}" alt="${s.title}" loading="lazy" itemprop="image"/></div>
+        </div>`;
+            }).join('');
+            setHTML('servicesContainer', html);
+        }
+
+        function loadPortfolioFilters() {
+            const html = (siteData.portfolioFilters || []).map((f, i) =>
+                `<button class="filter-btn ${i === 0 ? 'active' : ''}" data-filter="${f.id}" onclick="filterPortfolio('${f.id}')" aria-label="Filter ${f.label}">${f.label}</button>`
+            ).join('');
+            setHTML('portfolioFilters', html);
+        }
+
+        function loadCompanyInfo() {
+            const info = siteData.companyInfo || {};
+            setText('companyInfoTitle', info.title);
+            const text = (info.text || '').split('\n\n').map(p => `<p>${p}</p>`).join('');
+            setHTML('companyInfoText', text);
+        }
+
+        function filterPortfolio(category) {
+            console.log('🔍 Filtering by category:', category);
+
+            const cards = document.querySelectorAll('.portfolio-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(b => {
+                b.classList.toggle('active', b.dataset.filter === category);
+            });
+
+            cards.forEach(card => {
+                const cardCategory = card.dataset.category;
+                const display = (category === 'all' || cardCategory === category) ? 'block' : 'none';
+                card.style.display = display;
+            });
+        }
+
+        function redirectToPortfolioDetail(projectId) {
+            console.log('🔗 Redirecting to portfolio detail:', projectId);
+            window.location.href = `{% url 'portfolio_list' %}?project=${projectId}`;
+        }
+
+        function editImage(name) {
+            alert(`Edit image for: ${name}\n\nThis would open an image editor.`);
+        }
+
+        function handleCTAClick() {
+            window.location.href = '{% url "contact" %}';
+        }
+
+        function initCustomCursor() {
+            const cursor = document.querySelector('.custom-cursor');
+            if (!cursor) return;
+            document.addEventListener('mousemove', e => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+            document.addEventListener('mousedown', () => {
+                cursor.style.transform = 'translate(-50%,-50%) scale(0.8)';
+            });
+            document.addEventListener('mouseup', () => {
+                cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+            });
+        }
+
+        function initThreeJSBackground() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !window.THREE) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particleCount = 1000;
+            const posArray = new Float32Array(particleCount * 3);
+            const colorArray = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+                colorArray[i] = Math.random() * 0.5 + 0.5;
+            }
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.03,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+            const particleMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particleMesh);
+
+            const gridHelper = new THREE.GridHelper(20, 20, 0x00a1a1, 0x005050);
+            gridHelper.rotation.x = Math.PI / 2;
+            scene.add(gridHelper);
+
+            const nodes = [];
+            const nodeGeometry = new THREE.IcosahedronGeometry(0.1, 3);
+            const nodeMaterial = new THREE.MeshBasicMaterial({
+                color: 0x00fffc,
+                transparent: true,
+                opacity: 0.6,
+                wireframe: true
+            });
+            for (let i = 0; i < 15; i++) {
+                const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
+                node.position.set(
+                    (Math.random() - 0.5) * 5,
+                    (Math.random() - 0.5) * 5,
+                    (Math.random() - 0.5) * 5
+                );
+                node.userData = {
+                    speedX: Math.random() * 0.02 - 0.01,
+                    speedY: Math.random() * 0.02 - 0.01,
+                    speedZ: Math.random() * 0.02 - 0.01
+                };
+                nodes.push(node);
+                scene.add(node);
+            }
+
+            const connections = [];
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    if (Math.random() > 0.7) {
+                        connections.push([i, j]);
+                    }
+                }
+            }
+
+            const lines = connections.map(([i, j]) => {
+                const geometry = new THREE.BufferGeometry().setFromPoints([
+                    nodes[i].position,
+                    nodes[j].position
+                ]);
+                const mat = new THREE.LineBasicMaterial({
+                    color: 0x008cff,
+                    transparent: true,
+                    opacity: 0.3
+                });
+                const line = new THREE.Line(geometry, mat);
+                scene.add(line);
+                return line;
+            });
+
+            camera.position.z = 5;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                particleMesh.rotation.x += 0.0005;
+                particleMesh.rotation.y += 0.0005;
+                nodes.forEach(n => {
+                    n.position.x += n.userData.speedX;
+                    n.position.y += n.userData.speedY;
+                    n.position.z += n.userData.speedZ;
+                    if (Math.abs(n.position.x) > 3) n.userData.speedX *= -1;
+                    if (Math.abs(n.position.y) > 3) n.userData.speedY *= -1;
+                    if (Math.abs(n.position.z) > 3) n.userData.speedZ *= -1;
+                });
+                lines.forEach((line, idx) => {
+                    const [i, j] = connections[idx];
+                    const a = nodes[i].position;
+                    const b = nodes[j].position;
+                    const arr = line.geometry.attributes.position.array;
+                    arr[0] = a.x; arr[1] = a.y; arr[2] = a.z;
+                    arr[3] = b.x; arr[4] = b.y; arr[5] = b.z;
+                    line.geometry.attributes.position.needsUpdate = true;
+                });
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        // ===== TERMINAL VARIABLES =====
+         let terminalSessionId = 'term_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        let isTerminalProcessing = false;
+        let lineCount = 1;
+        let terminalHistory = [];  // Conversation history store karne ke liye
+
+        // ===== TERMINAL FUNCTIONS =====
+        function initTerminal() {
+            addLine('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'command', 0);
+            addLine('       WEBSITEEXPRESS GAMING CONSOLE v3.0 - INITIALIZED       ', 'command', 100);
+            addLine('            Futuristic AI Terminal - Full Access               ', 'command', 200);
+            addLine('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'command', 300);
+            addLine('', 'output', 400);
+            addLine('Ask me anything about web development, SEO, digital marketing, apps!', 'info', 500);
+            addLine('System Status: ALL SYSTEMS OPERATIONAL ✓', 'success', 600);
+            addLine('', 'output', 700);
+        }
+
+        function addLine(text, type = 'output', delay = 0) {
+            setTimeout(() => {
+                const line = document.createElement('div');
+                line.className = `terminal-output-line ${type}`;
+
+                if (!text.includes('●') && !text.includes('━')) {
+                    line.innerHTML = `<span class="line-number">[${lineCount}]</span> ${text}`;
+                    lineCount++;
+                } else {
+                    line.textContent = text;
+                }
+
+                document.getElementById('outputWrapper').appendChild(line);
+                const output = document.getElementById('terminalOutput');
+                if (output) {
+                    output.scrollTop = output.scrollHeight;
+                }
+            }, delay);
+        }
+
+        window.executeCommand = function (cmd) {
+            const input = document.getElementById('terminalInput');
+            if (input) {
+                input.value = cmd;
+                sendTerminalMessage();
+            }
+        };
+
+        // ===== RESPONSE FORMATTER =====
+        function formatTerminalResponse(text) {
+            // Remove markdown symbols but keep structure
+            let formatted = text
+                .replace(/\*\*(.*?)\*\*/g, '$1')  // Remove bold markers
+                .replace(/_(.*?)_/g, '$1')         // Remove italic markers
+                .replace(/`(.*?)`/g, '$1');        // Remove code markers
+
+            return formatted;
+        }
+
+        // ===== TERMINAL MESSAGE =====
+        window.sendTerminalMessage = function () {
+            // ... existing code
+        }
+
+        window.sendTerminalMessage = function () {
+            const input = document.getElementById('terminalInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+            if (isTerminalProcessing) return;
+
+            isTerminalProcessing = true;
+
+            addLine(message, 'command');
+            input.value = '';
+
+            const loading = document.createElement('div');
+            loading.className = 'terminal-output-line warning';
+            loading.id = 'loadingIndicator';
+            loading.innerHTML = '<span class="loading-animation"><span class="loading-dot">●</span><span class="loading-dot">●</span><span class="loading-dot">●</span></span>';
+            document.getElementById('outputWrapper').appendChild(loading);
+            document.getElementById('terminalOutput').scrollTop = document.getElementById('terminalOutput').scrollHeight;
+
+            setTimeout(() => {
+                const loadingEl = document.getElementById('loadingIndicator');
+                if (loadingEl && loadingEl.parentNode) {
+                    loadingEl.parentNode.removeChild(loadingEl);
+                }
+
+                // User ka message history mein save karo
+                terminalHistory.push({ role: 'user', content: message });
+
+                fetch('/api/ai-reply/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: terminalSessionId,
+                        language: 'en',
+                        history: terminalHistory.slice(-10)
+                    })
+
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('✅ API Response:', data);
+
+                       if (data.ok === true) {
+                            const aiResponse = data.reply || data.message || 'No response received';
+                            const formatted = formatTerminalResponse(aiResponse);
+                            addLine(formatted, 'output');
+                            // AI ka response bhi history mein save karo
+                            terminalHistory.push({ role: 'assistant', content: aiResponse });
+                        }
+                        else {
+                            const errorMsg = data.error || 'Something went wrong';
+                            addLine(`❌ ${errorMsg}`, 'error');
+                        }
+
+                        isTerminalProcessing = false;
+                    })
+                    .catch(error => {
+                        console.error('❌ Error:', error);
+                        addLine(`❌ Connection Error: ${error.message}`, 'error');
+                        isTerminalProcessing = false;
+                    });
+
+            }, 1500);
+        };
+
+        window.clearTerminal = function () {
+            document.getElementById('outputWrapper').innerHTML = '';
+            lineCount = 1;
+            initTerminal();
+        };
+
+        // ===== INITIALIZE ON LOAD =====
+        document.addEventListener('DOMContentLoaded', initializeWebsite);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const projectId = urlParams.get('project');
+
+            if (projectId) {
+                setTimeout(() => {
+                    redirectToPortfolioDetail(parseInt(projectId));
+                }, 500);
+            }
+        });
+        // ===== PORTFOLIO API INTEGRATION =====
+
+        // Portfolio को API से fetch करो
+        // ===== PORTFOLIO API INTEGRATION =====
+        // ===== PORTFOLIO API INTEGRATION =====
+        async function loadPortfolioFromAPI() {
+            try {
+                console.log('📦 Fetching portfolio from API...');
+
+                const response = await fetch('/api/portfolio/', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                console.log('📊 Response Status:', response.status);
+
+                if (!response.ok) {
+                    console.error('❌ Portfolio API Error:', response.status, response.statusText);
+                    // Fallback: Empty portfolio section
+                    document.getElementById('portfolioGrid').innerHTML = '<p style="text-align:center; color:#00fffc; grid-column:1/-1;">No projects available yet. Please add projects in admin panel.</p>';
+                    return false;
+                }
+
+                const data = await response.json();
+                console.log('✅ API Response Data:', data);
+
+                // Data को handle करो - multiple formats support karo
+                let portfolioItems = [];
+
+                if (data.data && Array.isArray(data.data)) {
+                    portfolioItems = data.data;
+                } else if (data.results && Array.isArray(data.results)) {
+                    portfolioItems = data.results;
+                } else if (Array.isArray(data)) {
+                    portfolioItems = data;
+                }
+
+                console.log(`📦 Portfolio Items Count: ${portfolioItems.length}`);
+
+                if (portfolioItems.length === 0) {
+                    console.warn('⚠️ No portfolio items found in API response');
+                    document.getElementById('portfolioGrid').innerHTML = '<p style="text-align:center; color:#00fffc; grid-column:1/-1;">No projects available yet.</p>';
+                    return false;
+                }
+
+                console.log(`✅ Loaded ${portfolioItems.length} portfolio items`);
+
+                // Portfolio को render करो
+                renderPortfolioCards(portfolioItems);
+                return true;
+
+            } catch (error) {
+                console.error('❌ Error loading portfolio:', error);
+                document.getElementById('portfolioGrid').innerHTML = '<p style="text-align:center; color:#ff5555; grid-column:1/-1;">Error loading portfolio. Check console for details.</p>';
+                return false;
+            }
+        }
+
+        // ===== RENDER PORTFOLIO CARDS =====
+        function renderPortfolioCards(portfolioItems) {
+            console.log('🎨 Rendering portfolio cards...');
+
+            const html = portfolioItems.map((p, index) => {
+                try {
+                    const projectId = p.id || index + 1;
+                    const category = (p.category || 'website').toLowerCase();
+                    const projectType = p.project_type || 'Project';
+                    const year = p.year || new Date().getFullYear();
+                    const title = p.title || 'Untitled Project';
+                    const description = p.short_description || p.full_description || 'Project description';
+
+                    // Image URL handle karo - full URL ya relative path
+                    let image = p.featured_image || p.image || '';
+                    if (image && !image.startsWith('http')) {
+                        image = window.location.origin + image;
+                    }
+                    if (!image) {
+                        image = 'https://via.placeholder.com/600x400/020b12/00fffc?text=' + encodeURIComponent(title);
+                    }
+
+                    const techArray = p.technologies || p.tech || [];
+                    const resultsArray = p.results || [];
+
+                    return `
+                <article class="portfolio-card" 
+                         data-category="${category}" 
+                         data-project-id="${projectId}"
+                         onclick="redirectToPortfolioDetail(${projectId})"
+                         itemscope itemtype="https://schema.org/CreativeWork">
+                    <div class="card-image-container">
+                        <img src="${image}" 
+                             alt="${title}" 
+                             class="portfolio-image" 
+                             loading="lazy" 
+                             itemprop="image"
+                             onerror="this.src='https://via.placeholder.com/600x400/020b12/00fffc?text=${encodeURIComponent(title)}';" />
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <button class="view-btn" 
+                                        onclick="event.stopPropagation(); redirectToPortfolioDetail(${projectId})" 
+                                        aria-label="View ${title}">
+                                    View Project
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-meta">
+                        <span class="project-type">${projectType}</span>
+                        <span class="project-year" itemprop="datePublished">${year}</span>
+                    </div>
+                    <h3 class="project-title" itemprop="name">${title}</h3>
+                    <p class="project-description" itemprop="description">${description}</p>
+                    <div class="tech-stack">
+                        ${techArray.slice(0, 4).map(t => `<span class="tech" itemprop="keywords">${t}</span>`).join('')}
+                    </div>
+                    <div class="project-results">
+                        ${resultsArray.slice(0, 2).map(r => `
+                            <div class="result-item">
+                                <span class="result-number">${r.metric || r.number || '✓'}</span>
+                                <span class="result-label">${r.label || 'Success'}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </article>
+            `;
+                } catch (e) {
+                    console.error('❌ Error rendering card:', p, e);
+                    return '';
+                }
+            }).join('');
+
+            const gridContainer = document.getElementById('portfolioGrid');
+            if (gridContainer) {
+                gridContainer.innerHTML = html;
+                console.log('✅ Portfolio cards rendered successfully!');
+            } else {
+                console.error('❌ portfolioGrid container not found!');
+            }
+        }
+
+
+
+
+        // Filter Portfolio
+        function filterPortfolio(category) {
+            const cards = document.querySelectorAll('.portfolio-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(b => {
+                b.classList.toggle('active', b.dataset.filter === category);
+            });
+
+            cards.forEach(card => {
+                const cardCategory = card.dataset.category;
+                card.style.display = (category === 'all' || cardCategory === category) ? 'block' : 'none';
+            });
+        }
+
+        // Call this when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('📄 Page loaded - Starting initialization...');
+            initializeWebsite();
+        });
+
+        // ===== DEBUGGING HELPER =====
+        window.debugPortfolio = function () {
+            console.log('🔧 Portfolio Debug Info:');
+            console.log('Grid Container:', document.getElementById('portfolioGrid'));
+            console.log('Portfolio Cards:', document.querySelectorAll('.portfolio-card').length);
+            console.log('Filter Buttons:', document.querySelectorAll('.filter-btn').length);
+
+            // Test API call
+            fetch('/api/portfolio/')
+                .then(r => r.json())
+                .then(d => console.log('API Response:', d))
+                .catch(e => console.error('API Error:', e));
+        };
+    </script>
+
+<!-- ══ BUSINESS DOCTOR POPUP ═══════════════════════════════ -->
+<div id='bd-popup' style='
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+'>
+    <div style='
+        background: linear-gradient(135deg, #1e3a5f, #0f172a);
+        border: 2px solid #2563eb;
+        border-radius: 20px;
+        padding: 36px;
+        max-width: 460px;
+        width: 100%;
+        text-align: center;
+        color: #fff;
+        position: relative;
+    '>
+        <!-- Close Button -->
+        <button onclick='closeBdPopup()'
+            style='
+                position: absolute; top: 14px; right: 18px;
+                background: none; border: none;
+                color: #94a3b8; font-size: 1.4rem;
+                cursor: pointer;
+            '>✕</button>
+ 
+        <div style='font-size:3rem; margin-bottom:10px;'>🏥</div>
+        <div style='
+            background: #10b981;
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 14px;
+        '>100% FREE</div>
+ 
+        <h2 style='font-size:1.5rem; margin-bottom:10px; color:#93c5fd;'>
+            Kya Aapka Business Online Dikh Raha Hai?
+        </h2>
+        <p style='color:#94a3b8; font-size:0.95rem; margin-bottom:20px;'>
+            Hamara AI Doctor 60 seconds mein aapke business ki free health check
+            karega — score, problems, aur solution sab batayega!
+        </p>
+ 
+        <button onclick='location.href="/business-doctor/"' style='
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white; border: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 1rem; font-weight: bold;
+            cursor: pointer; width: 100%; margin-bottom: 10px;
+        '>🚀 FREE Check Shuru Karo</button>
+ 
+        <button onclick='closeBdPopup()' style='
+            background: none; border: none;
+            color: #64748b; font-size: 0.85rem;
+            cursor: pointer;
+        '>Abhi Nahi — Baad Mein Karunga</button>
+    </div>
+</div>
+ 
+<script>
+// 5 second baad popup dikhao
+// Lekin pehle check karo — agar user pehle dekh chuka hai to mat dikhao
+function showBdPopup() {
+    const alreadyShown = localStorage.getItem('bd_popup_shown');
+    if (!alreadyShown) {
+        document.getElementById('bd-popup').style.display = 'flex';
+    }
+}
+ 
+function closeBdPopup() {
+    document.getElementById('bd-popup').style.display = 'none';
+    // Save karo ki popup dikhaya ja chuka hai — is session mein dobara mat dikhe
+    localStorage.setItem('bd_popup_shown', 'yes');
+}
+ 
+// 5000ms = 5 second
+setTimeout(showBdPopup, 5000);
+</script>
+<!-- ══ END POPUP ═════════════════════════════════════════════ -->
+
+</body>
+
+</html>

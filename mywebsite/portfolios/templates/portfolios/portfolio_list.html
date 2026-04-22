@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Our Portfolio</title>
+  <style>
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px; }
+    .portfolio-card { display:block; padding:1rem; border:1px solid #00fffc; border-radius:12px; text-decoration:none; color:white; background:#020b12; }
+    .portfolio-card:hover { background:#001f25; }
+  </style>
+</head>
+<body style="background:#01090f; color:white; font-family:Arial;">
+
+  <h1 style="text-align:center;">Our Portfolio</h1>
+  <div class="portfolio-grid">
+    {% for portfolio in portfolios %}
+      <a href="{% url 'portfolio_detail_view' portfolio.id %}" class="portfolio-card">
+        <img src="{{ portfolio.featured_image.url }}" alt="{{ portfolio.title }}" style="width:100%; height:auto; border-radius:8px;">
+        <h3>{{ portfolio.title }}</h3>
+        <p>{{ portfolio.short_description }}</p>
+        <small>{{ portfolio.project_type }} — {{ portfolio.year }}</small>
+      </a>
+    {% empty %}
+      <p>No portfolio items yet.</p>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

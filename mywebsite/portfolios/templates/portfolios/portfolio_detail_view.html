@@ -1,0 +1,909 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>{{ portfolio.title }} - Web Development, SEO & Digital Marketing Case Study | WebsiteExpress IT Solution
+    </title>
+    <meta name="title"
+        content="{{ portfolio.title }} - Case Study | WebsiteExpress IT Solution - Web Development, SEO & Digital Marketing" />
+    <meta name="description"
+        content="Explore the {{ portfolio.title }} case study by WebsiteExpress IT Solution. See {{ portfolio.project_type }} results, technologies used, and measurable business growth. Contact us for similar services in India and USA." />
+    <meta name="keywords"
+        content="WebsiteExpress {{ portfolio.title }}, {{ portfolio.project_type }} case study, {{ portfolio.category }} project, web development India USA, SEO success story, digital marketing results, {{ portfolio.title }} portfolio, business growth case study" />
+    <meta name="author" content="WebsiteExpress IT Solution" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+    <meta name="distribution" content="global" />
+    <meta name="rating" content="general" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://websiteexpress.in/portfolio/{{ portfolio.id }}/" />
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/gif" href="{% static 'images/Websiteexpresslogo.gif' %}" />
+    <link rel="shortcut icon" type="image/gif" href="{% static 'images/Websiteexpresslogo.gif' %}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/Websiteexpresslogo.gif' %}" />
+    <link rel="icon" type="image/gif" sizes="32x32" href="{% static 'images/Websiteexpresslogo.gif' %}" />
+    <link rel="icon" type="image/gif" sizes="16x16" href="{% static 'images/Websiteexpresslogo.gif' %}" />
+
+    <!-- Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://websiteexpress.in/portfolio/{{ portfolio.id }}/" />
+    <meta property="og:title" content="{{ portfolio.title }} - WebsiteExpress Portfolio" />
+    <meta property="og:description"
+        content="Professional {{ portfolio.project_type }} case study showcasing real results. See the transformation and success metrics." />
+    <meta property="og:image" content="{{ portfolio.featured_image.url }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="WebsiteExpress IT Solution" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://websiteexpress.in/portfolio/{{ portfolio.id }}/" />
+    <meta name="twitter:title" content="{{ portfolio.title }} - WebsiteExpress Case Study" />
+    <meta name="twitter:description"
+        content="Real project case study: {{ portfolio.project_type }}. See measurable results and business growth." />
+    <meta name="twitter:image" content="{{ portfolio.featured_image.url }}" />
+    <meta name="twitter:creator" content="@WebsiteExpress" />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "{{ portfolio.title }}",
+      "description": "{{ portfolio.full_description|truncatewords:30 }}",
+      "image": "{{ portfolio.featured_image.url }}",
+      "author": {
+        "@type": "Organization",
+        "name": "WebsiteExpress IT Solution",
+        "url": "https://websiteexpress.in"
+      },
+      "datePublished": "{{ portfolio.year }}-01-01",
+      "url": "https://websiteexpress.in/portfolio/{{ portfolio.id }}/",
+      "potentialAction": {
+        "@type": "ViewAction",
+        "target": "{% if portfolio.project_link %}{{ portfolio.project_link }}{% endif %}"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "WebsiteExpress IT Solution",
+      "url": "https://websiteexpress.in",
+      "logo": "https://websiteexpress.in/static/images/Websiteexpresslogo.gif",
+      "description": "Leading IT company providing web development, SEO, and digital marketing services across India and USA",
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "Chhindwara",
+          "addressLocality": "Chhindwara",
+          "addressRegion": "MP",
+          "postalCode": "480001",
+          "addressCountry": "IN"
+        },
+        {
+          "@type": "PostalAddress",
+          "addressCountry": "US"
+        }
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-7000748316",
+        "contactType": "Customer Service",
+        "availableLanguage": ["English", "Hindi"]
+      },
+      "sameAs": [
+        "https://www.facebook.com/websiteexpress",
+        "https://twitter.com/websiteexpress",
+        "https://www.linkedin.com/company/websiteexpress"
+      ]
+    }
+    </script>
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <link rel="dns-prefetch" href="https://via.placeholder.com" />
+
+    <!-- Geo Targeting -->
+    <meta name="geo.region" content="IN-MP,US" />
+    <meta name="geo.placename" content="Chhindwara,India,USA" />
+    <meta name="geo.position" content="22.0576;78.9395" />
+    <meta name="ICBM" content="22.0576, 78.9395" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Courier New', monospace;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: #000;
+            color: #00fffc;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border: 2px solid #00fffc;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform .15s ease-out;
+        }
+
+        .cursor-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 252, .3);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 252, .8);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 255, 252, 0);
+            }
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 252, .1);
+            animation: scan 5s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 252, .3);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .2rem;
+            background: linear-gradient(to right, #00fffc, #0084ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 252, 0.6));
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 8px rgba(0, 255, 252, 0.6));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 15px rgba(0, 255, 252, 0.9));
+            }
+        }
+
+        .back-btn {
+            background: rgba(0, 255, 252, .1);
+            border: 1px solid rgba(0, 255, 252, .3);
+            color: #00fffc;
+            padding: .8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all .3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 255, 252, .2);
+            border-color: #00fffc;
+            box-shadow: 0 0 15px rgba(0, 255, 252, .4);
+            transform: translateX(-5px);
+        }
+
+        .detail-hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            animation: heroGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes heroGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 255, 252, .3);
+                border-color: rgba(0, 255, 252, .3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 252, .5);
+                border-color: rgba(0, 255, 252, .6);
+            }
+        }
+
+        .detail-hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41, #00fffc);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .meta-label {
+            font-size: .9rem;
+            color: #00ff41;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .meta-value {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, .9);
+            margin-top: .3rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            transition: all .3s ease;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .live-btn {
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            color: #000;
+        }
+
+        .live-btn:hover {
+            box-shadow: 0 0 25px rgba(0, 255, 252, .6);
+            transform: translateY(-3px);
+        }
+
+        .video-btn {
+            background: rgba(255, 0, 85, .15);
+            border: 2px solid #ff0055;
+            color: #ff0055;
+        }
+
+        .video-btn:hover {
+            background: rgba(255, 0, 85, .25);
+            box-shadow: 0 0 25px rgba(255, 0, 85, .4);
+            transform: translateY(-3px);
+        }
+
+        .featured-image-container {
+            margin: 3rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 255, 252, .3);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: brightness(0.85) contrast(1.1);
+            transition: filter .3s ease;
+        }
+
+        .featured-image-container:hover .featured-image {
+            filter: brightness(1) contrast(1.2);
+        }
+
+        .detail-section {
+            margin-bottom: 3rem;
+            background: rgba(0, 20, 30, .75);
+            border: 2px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            padding: 2.5rem;
+        }
+
+        .detail-section h2 {
+            font-size: 1.8rem;
+            color: #00ff41;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 65, .4);
+        }
+
+        .detail-section p {
+            color: rgba(255, 255, 255, .85);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .tech {
+            background: rgba(0, 255, 252, 0.08);
+            padding: .4rem .8rem;
+            border-radius: 6px;
+            font-size: .9rem;
+            color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 255, 252, 0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 255, 65, .08);
+            border: 2px solid rgba(0, 255, 65, .2);
+            border-radius: 12px;
+            transition: all .3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(0, 255, 65, .15);
+            border-color: #00ff41;
+            box-shadow: 0 0 30px rgba(0, 255, 65, .3);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #00ff41;
+            text-shadow: 0 0 15px rgba(0, 255, 65, .5);
+        }
+
+        .stat-label {
+            font-size: .95rem;
+            color: rgba(255, 255, 255, .8);
+            text-transform: uppercase;
+            margin-top: .5rem;
+        }
+
+        .video-container {
+            margin: 3rem 0;
+            background: rgba(0, 20, 30, .85);
+            border: 2px solid rgba(0, 255, 252, .2);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .video-container h2 {
+            font-size: 1.8rem;
+            color: #00fffc;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 252, .3);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 2px solid rgba(0, 255, 252, .3);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .image-card {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 255, 252, .2);
+            transition: all .3s ease;
+        }
+
+        .image-card:hover {
+            border-color: #00fffc;
+            box-shadow: 0 0 20px rgba(0, 255, 252, .3);
+            transform: translateY(-5px);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.85) contrast(1.1);
+            transition: filter .3s ease;
+        }
+
+        .image-card:hover img {
+            filter: brightness(1) contrast(1.2);
+        }
+
+        .image-caption {
+            padding: 1rem;
+            background: rgba(0, 20, 30, .9);
+            color: rgba(255, 255, 255, .85);
+            font-size: .9rem;
+            border-top: 1px solid rgba(0, 255, 252, .2);
+        }
+
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 255, 252, .1) 0%, rgba(0, 132, 255, .1) 100%);
+            padding: 3rem;
+            border: 2px solid rgba(0, 255, 252, .3);
+            border-radius: 12px;
+            margin-top: 3rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            color: #00fffc;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, .8);
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 1rem;
+            }
+
+            .detail-hero {
+                padding: 2rem 1rem;
+            }
+
+            .detail-section {
+                padding: 1.5rem;
+            }
+
+            .meta-info {
+                gap: 1rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .images-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+    <div class="scan-line"></div>
+    <div class="custom-cursor">
+        <div class="cursor-pulse"></div>
+    </div>
+
+    <div class="content">
+        <header class="header">
+            <h1 class="logo">
+                <img src="{% static 'images/websiteexpresslogo.gif' %}" alt="WebsiteExpress Logo" class="logo-img" />
+                <span>WebsiteExpress IT Solution</span>
+            </h1>
+            <a href="{% url 'portfolio_list' %}" class="back-btn">← Back to Portfolio</a>
+        </header>
+
+     <section class="detail-hero">
+    <h1>{{ portfolio.title }}</h1>
+    <div class="meta-info">
+        <div class="meta-item">
+            <span class="meta-label">Type</span>
+            <span class="meta-value">{{ portfolio.project_type }}</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Category</span>
+            <span class="meta-value">{{ portfolio.category|upper }}</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Year</span>
+            <span class="meta-value">{{ portfolio.year }}</span>
+        </div>
+    </div>
+    <div class="action-buttons">
+        {% if portfolio.project_link %}
+        <a href="{{ portfolio.project_link }}" target="_blank" class="action-btn live-btn">🚀 View Live Project</a>
+        {% endif %}
+        {% if portfolio.video_url %}
+        <button class="action-btn video-btn" onclick="scrollToVideo()">▶️ Watch Video Demo</button>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Replace with this -->
+{% if portfolio.featured_image %}
+<div class="featured-image-container">
+    <img src="{{ portfolio.featured_image.url }}" alt="{{ portfolio.title }}" class="featured-image" />
+</div>
+{% endif %}
+
+        <section class="detail-section">
+            <h2>📋 Project Overview</h2>
+            <p>{{ portfolio.full_description|linebreaks }}</p>
+        </section>
+
+        {% if portfolio.video_url or portfolio.video_file %}
+        <div class="video-container" id="videoSection">
+            <h2>🎥 Project Video Demonstration</h2>
+            <div class="video-wrapper">
+                {% if portfolio.video_url %}
+                <!-- YouTube/Vimeo Embed -->
+                <iframe src="{{ portfolio.video_url }}" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+                {% elif portfolio.video_file %}
+                <!-- Local Video Upload -->
+                <video width="100%" height="100%" controls style="position: absolute; top: 0; left: 0;">
+                    <source src="{{ portfolio.video_file.url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if portfolio.technologies.all %}
+        <section class="detail-section">
+            <h2>💻 Technologies Used</h2>
+            <div class="tech-stack">
+                {% for tech in portfolio.technologies.all %}
+                <span class="tech">{{ tech.name }}</span>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if portfolio.results.all %}
+        <section class="detail-section">
+            <h2>📊 Key Results & Metrics</h2>
+            <div class="stats-grid">
+                {% for result in portfolio.results.all %}
+                <div class="stat-card">
+                    <div class="stat-number">{{ result.metric }}</div>
+                    <div class="stat-label">{{ result.label }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if portfolio.gallery_images.all %}
+        <section class="detail-section">
+            <h2>🖼️ Project Images</h2>
+            <div class="images-grid">
+                {% for img in portfolio.gallery_images.all %}
+                <div class="image-card">
+                    <img src="{{ img.image.url }}" alt="{{ img.caption }}" />
+                    {% if img.caption %}
+                    <div class="image-caption">{{ img.caption }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="cta-section">
+            <h2>🎯 Want Similar Results for Your Business?</h2>
+            <p>Let's discuss how we can help you achieve your digital goals. We serve clients across India and USA with
+                proven web development, SEO, and digital marketing solutions.</p>
+            <div class="action-buttons">
+                <a href="https://wa.me/917000748316?text=Hi, I'm interested in {{ portfolio.title }}" target="_blank"
+                    class="action-btn live-btn">
+                    💬 Start Your Project on WhatsApp
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function scrollToVideo() {
+            const videoSection = document.getElementById('videoSection');
+            if (videoSection) {
+                videoSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function initCustomCursor() {
+            const cursor = document.querySelector('.custom-cursor');
+            if (!cursor) return;
+            document.addEventListener('mousemove', e => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+            document.addEventListener('mousedown', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            });
+            document.addEventListener('mouseup', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        }
+
+        function initThreeJSBackground() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !window.THREE) return;
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particleCount = 1000;
+            const posArray = new Float32Array(particleCount * 3);
+            const colorArray = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+                colorArray[i] = Math.random() * 0.5 + 0.5;
+            }
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.03,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+            const particleMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particleMesh);
+
+            const gridHelper = new THREE.GridHelper(20, 20, 0x00a1a1, 0x005050);
+            gridHelper.rotation.x = Math.PI / 2;
+            scene.add(gridHelper);
+
+            const nodes = [];
+            const nodeGeometry = new THREE.IcosahedronGeometry(0.1, 3);
+            const nodeMaterial = new THREE.MeshBasicMaterial({
+                color: 0x00fffc,
+                transparent: true,
+                opacity: 0.6,
+                wireframe: true
+            });
+            for (let i = 0; i < 15; i++) {
+                const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
+                node.position.set(
+                    (Math.random() - 0.5) * 5,
+                    (Math.random() - 0.5) * 5,
+                    (Math.random() - 0.5) * 5
+                );
+                node.userData = {
+                    speedX: Math.random() * 0.02 - 0.01,
+                    speedY: Math.random() * 0.02 - 0.01,
+                    speedZ: Math.random() * 0.02 - 0.01
+                };
+                nodes.push(node);
+                scene.add(node);
+            }
+            const connections = [];
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    if (Math.random() > 0.7) {
+                        connections.push([i, j]);
+                    }
+                }
+            }
+            const lines = connections.map(([i, j]) => {
+                const geometry = new THREE.BufferGeometry().setFromPoints([
+                    nodes[i].position,
+                    nodes[j].position
+                ]);
+                const material = new THREE.LineBasicMaterial({
+                    color: 0x008cff,
+                    transparent: true,
+                    opacity: 0.3
+                });
+                const line = new THREE.Line(geometry, material);
+                scene.add(line);
+                return line;
+            });
+            camera.position.z = 5;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                particleMesh.rotation.x += 0.0005;
+                particleMesh.rotation.y += 0.0005;
+                nodes.forEach(node => {
+                    node.position.x += node.userData.speedX;
+                    node.position.y += node.userData.speedY;
+                    node.position.z += node.userData.speedZ;
+                    if (Math.abs(node.position.x) > 3) node.userData.speedX *= -1;
+                    if (Math.abs(node.position.y) > 3) node.userData.speedY *= -1;
+                    if (Math.abs(node.position.z) > 3) node.userData.speedZ *= -1;
+                });
+                lines.forEach((line, idx) => {
+                    const [i, j] = connections[idx];
+                    const posA = nodes[i].position;
+                    const posB = nodes[j].position;
+                    const positions = line.geometry.attributes.position.array;
+                    positions[0] = posA.x;
+                    positions[1] = posA.y;
+                    positions[2] = posA.z;
+                    positions[3] = posB.x;
+                    positions[4] = posB.y;
+                    positions[5] = posB.z;
+                    line.geometry.attributes.position.needsUpdate = true;
+                });
+                renderer.render(scene, camera);
+            }
+            animate();
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCustomCursor();
+            initThreeJSBackground();
+        });
+    </script>
+    <script>
+    // Stub functions to prevent console errors
+    window.renderFilters = function() {};
+    window.renderPortfolio = function() {};
+    window.filterPortfolio = function(category) {};
+    window.openProjectDetail = function(id) {
+        window.location.href = `/portfolio/${id}/`;
+    };
+</script>
+</body>
+
+</html>

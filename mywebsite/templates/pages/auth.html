@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Signup - WebsiteExpress IT Solution</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script async defer crossorigin="anonymous"
+        src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0&appId=YOUR_FACEBOOK_APP_ID"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Courier New', monospace;
+        }
+
+        body {
+            background: #000;
+            color: #00fffc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 252, .1);
+            animation: scan 5s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border: 2px solid #00fffc;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform .15s ease-out;
+        }
+
+        .cursor-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 252, .3);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 65, .8);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 255, 65, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 65, 0);
+            }
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(0, 20, 30, 0.8);
+            border-bottom: 1px solid rgba(0, 255, 252, .3);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.1);
+        }
+
+        .header-btn {
+            background: rgba(0, 255, 252, 0.1);
+            border: 1px solid rgba(0, 255, 252, 0.3);
+            color: #00fffc;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-btn:hover {
+            background: rgba(0, 255, 252, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 255, 252, 0.4);
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 100px);
+            padding: 2rem;
+        }
+
+        .auth-card {
+            background: rgba(0, 20, 30, .4);
+            border: 1px solid rgba(0, 255, 252, .3);
+            border-radius: 16px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            animation: cardGlow 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        @keyframes cardGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 255, 252, .3);
+                border-color: rgba(0, 255, 252, .3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 252, .5);
+                border-color: rgba(0, 255, 252, .6);
+            }
+        }
+
+        .toggle-wrapper {
+            display: flex;
+            background: rgba(0, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 252, 0.3);
+            border-radius: 10px;
+            padding: 0.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 0.8rem;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 252, 0.4);
+        }
+
+        .auth-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            background: linear-gradient(45deg, #00fffc, #0084ff, #00ff41);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #00fffc;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(0, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 252, 0.3);
+            color: #fff;
+            padding: 0.9rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #00fffc;
+            box-shadow: 0 0 20px rgba(0, 255, 252, 0.3);
+            background: rgba(0, 30, 40, 0.7);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .name-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #00fffc;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-password:hover {
+            color: #00ff41;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #00fffc;
+        }
+
+        .forgot-link {
+            color: #00fffc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .forgot-link:hover {
+            color: #00ff41;
+            text-shadow: 0 0 10px rgba(0, 255, 252, 0.8);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #00fffc, #0084ff);
+            border: none;
+            color: #000;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(0, 255, 252, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 255, 252, 0.6);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 2rem 0;
+            color: rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: rgba(0, 255, 252, 0.2);
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            background: rgba(0, 255, 252, 0.05);
+            border: 1px solid rgba(0, 255, 252, 0.2);
+            color: #00fffc;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .social-btn:hover {
+            background: rgba(0, 255, 252, 0.15);
+            border-color: #00fffc;
+            transform: translateY(-2px);
+        }
+
+        .terms {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .terms a {
+            color: #00fffc;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .auth-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .auth-title {
+                font-size: 2rem;
+            }
+
+            .header {
+                padding: 1rem;
+            }
+
+            .name-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+    <div class="scan-line"></div>
+    <div class="custom-cursor">
+        <div class="cursor-pulse"></div>
+    </div>
+
+    <header class="header">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="WebsiteExpress Logo" class="logo-img">
+        <a href="/" class="header-btn">🏠 Home</a>
+    </header>
+
+    <div class="container">
+        <div class="auth-card">
+            <div class="toggle-wrapper">
+                <button class="toggle-btn active" onclick="switchForm('login')">Login</button>
+                <button class="toggle-btn" onclick="switchForm('signup')">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginSection" class="form-section active">
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Login to access your dashboard</p>
+
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" placeholder="Enter your email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" class="form-input"
+                                placeholder="Enter your password" name="password" required>
+                            <button type="button" class="toggle-password"
+                                onclick="togglePassword('loginPassword')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+
+                <div class="divider">OR</div>
+
+                <div class="social-login">
+                    <button class="social-btn" type="button" id="googleLoginBtn">
+                        🔵 Google
+                    </button>
+                    <button class="social-btn" type="button" id="facebookLoginBtn">
+                        🔘 Facebook
+                    </button>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupSection" class="form-section">
+                <h1 class="auth-title">Create Account</h1>
+                <p class="auth-subtitle">Join us to grow your business</p>
+
+                <form onsubmit="handleSignup(event)">
+                    <div class="name-group">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-input" placeholder="First name" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-input" placeholder="Last name" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" placeholder="Enter your email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" placeholder="+91 1234567890" name="phone"
+                            pattern="[0-9+\s-]+" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="signupPassword" class="form-input" placeholder="Create password"
+                                name="password" required>
+                            <button type="button" class="toggle-password"
+                                onclick="togglePassword('signupPassword')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" class="form-input"
+                                placeholder="Confirm password" required>
+                            <button type="button" class="toggle-password"
+                                onclick="togglePassword('confirmPassword')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-wrapper" style="margin-bottom: 1.5rem;">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to <a href="#" class="forgot-link">Terms & Conditions</a></label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Create Account</button>
+                </form>
+
+                <div class="divider">OR</div>
+
+                <div class="social-login">
+                    <button class="social-btn" type="button" id="googleSignupBtn">
+                        🔵 Google
+                    </button>
+                    <button class="social-btn" type="button" id="facebookSignupBtn">
+                        🔘 Facebook
+                    </button>
+                </div>
+
+                <div class="terms">
+                    By signing up, you agree to our Terms of Service and Privacy Policy
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Three.js Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x000000, 0);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particleCount = 1000;
+        const posArray = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 10;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.03,
+            color: 0x00fffc,
+            transparent: true,
+            opacity: 0.8
+        });
+        const particleMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particleMesh);
+
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particleMesh.rotation.x += 0.0005;
+            particleMesh.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Switch between Login and Signup
+        function switchForm(type) {
+            const loginSection = document.getElementById('loginSection');
+            const signupSection = document.getElementById('signupSection');
+            const buttons = document.querySelectorAll('.toggle-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            if (type === 'login') {
+                loginSection.classList.add('active');
+                signupSection.classList.remove('active');
+                buttons[0].classList.add('active');
+            } else {
+                signupSection.classList.add('active');
+                loginSection.classList.remove('active');
+                buttons[1].classList.add('active');
+            }
+        }
+
+        // Toggle Password Visibility
+        function togglePassword(id) {
+            const passwordInput = document.getElementById(id);
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+        }
+
+        // Handle Login
+        async function handleLogin(event) {
+            event.preventDefault();
+            const email = event.target.elements.email.value;
+            const password = event.target.elements.password.value;
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/login/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.ok) {
+                    alert('✅ Login Successful!\n\nWelcome back, ' + data.user.first_name + '!');
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = '/';
+                } else {
+                    alert('❌ Login Failed!\n\n' + data.error);
+                }
+            } catch (error) {
+                console.error('Login Error:', error);
+                alert('❌ Connection Error!\n\nPlease make sure the Django server is running on port 8000.');
+            }
+        }
+
+        // Handle Signup
+        async function handleSignup(event) {
+            event.preventDefault();
+
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('❌ Passwords do not match!');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('❌ Password must be at least 6 characters long!');
+                return;
+            }
+
+            const firstName = event.target.elements.firstName.value;
+            const lastName = event.target.elements.lastName.value;
+            const email = event.target.elements.email.value;
+            const phone = event.target.elements.phone.value;
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/signup/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        firstName: firstName,
+                        lastName: lastName,
+                        email: email,
+                        phone: phone,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.ok) {
+                    alert('✅ Account Created Successfully!\n\nWelcome, ' + firstName + '!');
+                    localStorage.setItem('user', JSON.stringify(result.user));
+                    window.location.href = '/';
+                } else {
+                    alert('❌ Signup Failed!\n\n' + result.error);
+                }
+            } catch (error) {
+                console.error('Signup Error:', error);
+                alert('❌ Connection Error!\n\nPlease make sure the Django server is running on port 8000.');
+            }
+        }
+
+        // Google Login
+        // Window load पर एक बार initialize करो
+        window.addEventListener('load', function () {
+            google.accounts.id.initialize({
+                client_id: '850566667108-0bqifp5oeln10uk3jnlv093tvu8vd8bb.apps.googleusercontent.com',
+                callback: handleGoogleSignIn
+            });
+
+            const googleLoginBtn = document.getElementById('googleLoginBtn');
+            if (googleLoginBtn) {
+                googleLoginBtn.onclick = function (e) {
+                    e.preventDefault();
+                    google.accounts.id.prompt();
+                };
+            }
+        });
+
+
+        // Handle Google Sign In
+        function handleGoogleSignIn(response) {
+            console.log('Google response received:', response);
+
+            if (!response.credential) {
+                alert('❌ No credential received from Google');
+                return;
+            }
+
+            console.log('Sending token to backend...');
+
+            fetch('http://127.0.0.1:8000/api/login/google/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    token: response.credential
+                })
+            })
+                .then(res => {
+                    console.log('Response status:', res.status);
+                    if (!res.ok) throw new Error('HTTP error ' + res.status);
+                    return res.json();
+                })
+                .then(data => {
+                    console.log('✅ Backend response:', data);
+
+                    if (data.ok) {
+                        alert('✅ Google Login Successful!');
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        window.location.href = '/';
+                    } else {
+                        alert('❌ Login Failed!\n\n' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('❌ Error:', error);
+                    alert('❌ Error: ' + error.message);
+                });
+        }
+
+        // Google Signup
+        document.getElementById('googleSignupBtn')?.addEventListener('click', function () {
+            google.accounts.id.initialize({
+                client_id: '850566667108-0bqifp5oeln10uk3jnlv093tvu8vd8bb.apps.googleusercontent.com',
+                callback: handleGoogleSignIn
+            });
+            google.accounts.id.renderButton(this, { theme: "outline", size: "large" });
+        });
+
+        // Handle Google Sign In
+        function handleGoogleSignIn(response) {
+            console.log('Google response:', response);
+
+            if (!response.credential) {
+                alert('❌ No credential received from Google');
+                return;
+            }
+
+            fetch('http://127.0.0.1:8000/api/login/google/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    token: response.credential
+                })
+            })
+                .then(res => {
+                    console.log('Response status:', res.status);
+                    return res.json();
+                })
+                .then(data => {
+                    console.log('Response data:', data);
+
+                    if (data.ok) {
+                        alert('✅ Google Login Successful!');
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        window.location.href = '/';
+                    } else {
+                        alert('❌ Login Failed!\n\n' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('❌ Error: ' + error.message);
+                });
+        }
+
+        // Facebook Login
+        document.getElementById('facebookLoginBtn')?.addEventListener('click', facebookLogin);
+        document.getElementById('facebookSignupBtn')?.addEventListener('click', facebookLogin);
+
+        function facebookLogin() {
+            FB.login(function (response) {
+                if (response.authResponse) {
+                    handleFacebookSignIn(response.authResponse.accessToken);
+                }
+            }, { scope: 'public_profile,email' });
+        }
+
+        // Handle Facebook Sign In
+        async function handleFacebookSignIn(accessToken) {
+            try {
+                const res = await fetch('http://127.0.0.1:8000/api/login/facebook/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        token: accessToken
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.ok) {
+                    alert('✅ Facebook Login Successful!');
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = '/';
+                } else {
+                    alert('❌ Facebook Login Failed!\n\n' + data.error);
+                }
+            } catch (error) {
+                alert('❌ Facebook Login Error: ' + error);
+            }
+        }
+    </script>
+</body>
+
+</html>

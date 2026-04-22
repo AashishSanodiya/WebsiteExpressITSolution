@@ -1,0 +1,338 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+
+{% block title %}Services Management{% endblock %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #f5f5f5;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .header {
+        margin-bottom: 40px;
+    }
+
+    .header h1 {
+        color: #333;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .header p {
+        color: #888;
+        font-size: 1.05rem;
+    }
+
+    .action-bar {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+        background: #333;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #000;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .btn-secondary {
+        background: #f0f0f0;
+        color: #333;
+        border: 1px solid #ddd;
+    }
+
+    .btn-secondary:hover {
+        background: #e8e8e8;
+    }
+
+    .section-title {
+        color: #333;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    .service-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .service-card:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        transform: translateY(-4px);
+    }
+
+    .service-image {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+        background: #f0f0f0;
+    }
+
+    .service-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .service-image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0f0f0;
+        color: #999;
+        font-size: 3rem;
+    }
+
+    .service-content {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .service-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .service-title {
+        color: #333;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .service-description {
+        color: #888;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+        line-height: 1.4;
+        flex-grow: 1;
+    }
+
+    .service-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .badge-active {
+        background: #c8e6c9;
+        color: #1b5e20;
+    }
+
+    .badge-inactive {
+        background: #ffcdd2;
+        color: #b71c1c;
+    }
+
+    .service-actions {
+        display: flex;
+        gap: 10px;
+        padding-top: 15px;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .action-link {
+        flex: 1;
+        padding: 8px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .action-edit {
+        background: #e3f2fd;
+        color: #1565c0;
+    }
+
+    .action-edit:hover {
+        background: #1565c0;
+        color: white;
+    }
+
+    .action-delete {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .action-delete:hover {
+        background: #c62828;
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 8px;
+        color: #999;
+    }
+
+    .empty-state-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+        color: #666;
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+    }
+
+    .empty-state p {
+        color: #999;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 20px 15px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+        }
+
+        .action-bar {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>⚙️ Services Management</h1>
+        <p>Manage all your business services</p>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-bar">
+        <a href="{% url 'add_service' %}" class="btn btn-primary">➕ Add New Service</a>
+        <a href="{% url 'portfolio_dashboard' %}" class="btn btn-secondary">← Back to Dashboard</a>
+    </div>
+
+    <!-- SERVICES GRID -->
+    {% if services %}
+        <h2 class="section-title">📋 All Services</h2>
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <div class="service-image">
+                    {% if service.image %}
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                    {% else %}
+                        <div class="service-image-placeholder">
+                            {{ service.icon }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="service-content">
+                    <div class="service-title">
+                        <span class="service-icon">{{ service.icon }}</span>
+                        {{ service.title }}
+                    </div>
+
+                    <p class="service-description">{{ service.short_description }}</p>
+
+                    <div class="service-status">
+                        {% if service.is_active %}
+                            <span class="badge badge-active">✓ Active</span>
+                        {% else %}
+                            <span class="badge badge-inactive">✗ Inactive</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="service-actions">
+                        <a href="{% url 'edit_service' service.id %}" class="action-link action-edit">✎ Edit</a>
+                        <a href="{% url 'delete_service' service.id %}" class="action-link action-delete">🗑️ Delete</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">🔧</div>
+            <h3>No Services Yet</h3>
+            <p>Create your first service to showcase what you offer.</p>
+            <a href="{% url 'add_service' %}" class="btn btn-primary">Create First Service</a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
