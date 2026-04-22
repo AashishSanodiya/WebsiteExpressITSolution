@@ -2435,9 +2435,10 @@
         }
 
         // ===== TERMINAL VARIABLES =====
-        let terminalSessionId = 'term_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+         let terminalSessionId = 'term_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
         let isTerminalProcessing = false;
         let lineCount = 1;
+        let terminalHistory = [];  // Conversation history store karne ke liye
 
         // ===== TERMINAL FUNCTIONS =====
         function initTerminal() {
@@ -2520,6 +2521,9 @@
                     loadingEl.parentNode.removeChild(loadingEl);
                 }
 
+                // User ka message history mein save karo
+                terminalHistory.push({ role: 'user', content: message });
+
                 fetch('/api/ai-reply/', {
                     method: 'POST',
                     headers: {
@@ -2528,18 +2532,24 @@
                     },
                     body: JSON.stringify({
                         message: message,
-                        session_id: terminalSessionId
+                        session_id: terminalSessionId,
+                        language: 'en',
+                        history: terminalHistory.slice(-10)
                     })
+
                 })
                     .then(response => response.json())
                     .then(data => {
                         console.log('✅ API Response:', data);
 
-                        if (data.ok === true) {
+                       if (data.ok === true) {
                             const aiResponse = data.reply || data.message || 'No response received';
-                            const formatted = formatTerminalResponse(aiResponse);  // <-- YE ADD KARO
-                            addLine(formatted, 'output');  // formatted use karo
-                        } else {
+                            const formatted = formatTerminalResponse(aiResponse);
+                            addLine(formatted, 'output');
+                            // AI ka response bhi history mein save karo
+                            terminalHistory.push({ role: 'assistant', content: aiResponse });
+                        }
+                        else {
                             const errorMsg = data.error || 'Something went wrong';
                             addLine(`❌ ${errorMsg}`, 'error');
                         }
@@ -2754,6 +2764,96 @@
                 .catch(e => console.error('API Error:', e));
         };
     </script>
+
+<!-- ══ BUSINESS DOCTOR POPUP ═══════════════════════════════ -->
+<div id='bd-popup' style='
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+'>
+    <div style='
+        background: linear-gradient(135deg, #1e3a5f, #0f172a);
+        border: 2px solid #2563eb;
+        border-radius: 20px;
+        padding: 36px;
+        max-width: 460px;
+        width: 100%;
+        text-align: center;
+        color: #fff;
+        position: relative;
+    '>
+        <!-- Close Button -->
+        <button onclick='closeBdPopup()'
+            style='
+                position: absolute; top: 14px; right: 18px;
+                background: none; border: none;
+                color: #94a3b8; font-size: 1.4rem;
+                cursor: pointer;
+            '>✕</button>
+ 
+        <div style='font-size:3rem; margin-bottom:10px;'>🏥</div>
+        <div style='
+            background: #10b981;
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 14px;
+        '>100% FREE</div>
+ 
+        <h2 style='font-size:1.5rem; margin-bottom:10px; color:#93c5fd;'>
+            Kya Aapka Business Online Dikh Raha Hai?
+        </h2>
+        <p style='color:#94a3b8; font-size:0.95rem; margin-bottom:20px;'>
+            Hamara AI Doctor 60 seconds mein aapke business ki free health check
+            karega — score, problems, aur solution sab batayega!
+        </p>
+ 
+        <button onclick='location.href="/business-doctor/"' style='
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white; border: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 1rem; font-weight: bold;
+            cursor: pointer; width: 100%; margin-bottom: 10px;
+        '>🚀 FREE Check Shuru Karo</button>
+ 
+        <button onclick='closeBdPopup()' style='
+            background: none; border: none;
+            color: #64748b; font-size: 0.85rem;
+            cursor: pointer;
+        '>Abhi Nahi — Baad Mein Karunga</button>
+    </div>
+</div>
+ 
+<script>
+// 5 second baad popup dikhao
+// Lekin pehle check karo — agar user pehle dekh chuka hai to mat dikhao
+function showBdPopup() {
+    const alreadyShown = localStorage.getItem('bd_popup_shown');
+    if (!alreadyShown) {
+        document.getElementById('bd-popup').style.display = 'flex';
+    }
+}
+ 
+function closeBdPopup() {
+    document.getElementById('bd-popup').style.display = 'none';
+    // Save karo ki popup dikhaya ja chuka hai — is session mein dobara mat dikhe
+    localStorage.setItem('bd_popup_shown', 'yes');
+}
+ 
+// 5000ms = 5 second
+setTimeout(showBdPopup, 5000);
+</script>
+<!-- ══ END POPUP ═════════════════════════════════════════════ -->
+
 </body>
 
 </html>

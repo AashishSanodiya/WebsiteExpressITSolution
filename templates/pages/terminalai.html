@@ -553,6 +553,44 @@
             color: #000;
             font-weight: 700;
         }
+        /* Hindi button active - orange */
+        #btn-hi.active {
+            background: linear-gradient(135deg, #ff8c00, #ff5500);
+            color: #fff;
+            border-color: transparent;
+        }
+        /* Mix button active - purple */
+        #btn-mix.active {
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        #btn-hi.active {
+            background: linear-gradient(135deg, #ff8c00, #ff5500);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        #btn-mix.active {
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        /* EN+HI (mix) button active hone par purple color */
+        #btn-mix.active {
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        /* Hindi button active hone par orange tint */
+        #btn-hi.active {
+            background: linear-gradient(135deg, #ff8c00, #ff5500);
+            color: #fff;
+            border-color: transparent;
+        }
 
         .action-btn {
             background: rgba(0, 255, 252, 0.1);
@@ -1131,9 +1169,9 @@
             </h1>
             <nav class="chat-actions">
                 <div class="language-selector">
-                    <button class="lang-btn active" onclick="setLanguage('english')">English</button>
-                    <button class="lang-btn" onclick="setLanguage('hindi')">हिंदी</button>
-                    <button class="lang-btn" onclick="setLanguage('both')">Both</button>
+                    <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">🇬🇧 English</button>
+                    <button class="lang-btn" id="btn-hi" onclick="setLanguage('hi')">🇮🇳 हिंदी</button>
+                    <button class="lang-btn" id="btn-mix" onclick="setLanguage('mix')">🔀 EN+HI</button>
                 </div>
                 <button class="action-btn" onclick="clearChat()">🗑️ Clear</button>
                 <button class="action-btn" onclick="closeApp()">✕ Close</button>
@@ -1194,7 +1232,8 @@
 
     <script>
         let conversationHistory = [];
-        let currentLanguage = 'english';
+        let currentLanguage = 'en';
+        const messagesArea = document.getElementById('messagesArea');
         let sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
         let isProcessing = false;
 
@@ -1316,10 +1355,24 @@
 
         // ===== SET LANGUAGE =====
         function setLanguage(lang) {
+            // currentLanguage update karo
             currentLanguage = lang;
+
+            // Sabhi buttons se 'active' class hatao
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            addSystemMessage(`🌐 Language: ${lang === 'english' ? 'English' : lang === 'hindi' ? 'हिंदी' : 'English + हिंदी'}`);
+
+            // Sirf clicked button pe 'active' add karo
+            const btnMap = { 'en': 'btn-en', 'hi': 'btn-hi', 'mix': 'btn-mix' };
+            const activeBtn = document.getElementById(btnMap[lang]);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // User ko confirmation message dikhao
+            const langLabels = {
+                'en':  '🇬🇧 English — AI will respond in English only',
+                'hi':  '🇮🇳 हिंदी — AI हिंदी में जवाब देगा',
+                'mix': '🔀 EN + HI — Hinglish mix mode active'
+            };
+            addSystemMessage(`🌐 Language changed: ${langLabels[lang]}`);
         }
 
         // ===== GET CSRF TOKEN =====
@@ -1752,7 +1805,8 @@ WebsiteExpress specializes in complete digital solutions for your business.
                     body: JSON.stringify({
                         message: input,
                         session_id: sessionId,
-                        language: currentLanguage
+                        language: currentLanguage,
+                        history: conversationHistory.slice(-10)
                     })
                 });
 
@@ -1824,7 +1878,7 @@ WebsiteExpress specializes in complete digital solutions for your business.
 
         // PDF Generation Function
         function generatePDF() {
-            const messagesArea = document.getElementById('messagesArea');
+            // messagesArea is global
             const element = document.createElement('div');
             element.style.padding = '20px';
             element.style.backgroundColor = '#1a1a2e';

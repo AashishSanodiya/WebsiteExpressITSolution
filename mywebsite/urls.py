@@ -7,9 +7,10 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('pages.urls')),
-    path('', include('portfolios.urls')),  # ← PORTFOLIOS APP KA URL
-    path('api/', include('contact.urls')),
+    path('', include('accounts.urls')),
+    path('', include('pages.urls')),      # ← pages pehle — api/diagnosis* yahan match hoga
+    path('', include('portfolios.urls')),
+    path('api/contact/', include('contact.urls')),  # ← contact ko alag prefix do
 ]
 
 # Serve media files in development
