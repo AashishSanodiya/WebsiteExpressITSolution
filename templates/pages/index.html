@@ -4492,7 +4492,7 @@
                 await this.startStreaming();
                 
                 try {
-                    const response = await fetch('/api/ai-reply/', {
+                    const response = await fetch('/api/ai/chat/', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({

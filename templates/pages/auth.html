@@ -1,15 +1,15 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="hi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login & Signup - WebsiteExpress IT Solution</title>
-    <link rel="icon" href="{% static 'images/Websiteexpresslogo.gif' %}" alt="Logo">
-    <link rel="shortcut icon" href="{% static 'images/Websiteexpresslogo.gif' %}">
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script async defer crossorigin="anonymous"
+        src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0&appId=YOUR_FACEBOOK_APP_ID"></script>
+
     <style>
         * {
             margin: 0;
@@ -47,8 +47,13 @@
         }
 
         @keyframes scan {
-            0% { top: 0; }
-            100% { top: 100%; }
+            0% {
+                top: 0;
+            }
+
+            100% {
+                top: 100%;
+            }
         }
 
         .custom-cursor {
@@ -75,9 +80,17 @@
         }
 
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 255, 65, .8); }
-            70% { box-shadow: 0 0 0 10px rgba(0, 255, 65, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0); }
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 65, .8);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 255, 65, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 65, 0);
+            }
         }
 
         .header {
@@ -148,31 +161,17 @@
         }
 
         @keyframes cardGlow {
-            0%, 100% {
+
+            0%,
+            100% {
                 box-shadow: 0 0 20px rgba(0, 255, 252, .3);
                 border-color: rgba(0, 255, 252, .3);
             }
+
             50% {
                 box-shadow: 0 0 40px rgba(0, 255, 252, .5);
                 border-color: rgba(0, 255, 252, .6);
             }
-        }
-
-        .auth-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(0, 255, 252, .05) 0%, transparent 70%);
-            animation: rotate 20s linear infinite;
-            z-index: -1;
-        }
-
-        @keyframes rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
         }
 
         .toggle-wrapper {
@@ -217,8 +216,15 @@
         }
 
         @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
         }
 
         .auth-subtitle {
@@ -238,8 +244,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .form-group {
@@ -365,7 +378,8 @@
             position: relative;
         }
 
-        .divider::before, .divider::after {
+        .divider::before,
+        .divider::after {
             content: '';
             position: absolute;
             top: 50%;
@@ -374,8 +388,13 @@
             background: rgba(0, 255, 252, 0.2);
         }
 
-        .divider::before { left: 0; }
-        .divider::after { right: 0; }
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
 
         .social-login {
             display: flex;
@@ -397,6 +416,8 @@
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
+            font-family: inherit;
+            font-size: 0.9rem;
         }
 
         .social-btn:hover {
@@ -422,14 +443,29 @@
         }
 
         @media (max-width: 768px) {
-            .container { padding: 1rem; }
-            .auth-card { padding: 2rem 1.5rem; }
-            .auth-title { font-size: 2rem; }
-            .header { padding: 1rem; }
-            .name-group { grid-template-columns: 1fr; }
+            .container {
+                padding: 1rem;
+            }
+
+            .auth-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .auth-title {
+                font-size: 2rem;
+            }
+
+            .header {
+                padding: 1rem;
+            }
+
+            .name-group {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
+
 <body>
     <div id="canvas-container"></div>
     <div class="scan-line"></div>
@@ -438,8 +474,9 @@
     </div>
 
     <header class="header">
-        <img src="{% static 'images/Websiteexpresslogo.gif' %}" alt="WebsiteExpress Logo" class="logo-img">
-        <a href="{% url 'home' %}" class="header-btn">🏠 Home</a>
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="WebsiteExpress Logo" class="logo-img">
+        <a href="/" class="header-btn">🏠 Home</a>
     </header>
 
     <div class="container">
@@ -463,8 +500,10 @@
                     <div class="form-group">
                         <label class="form-label">Password</label>
                         <div class="password-wrapper">
-                            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" name="password" required>
-                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">👁️</button>
+                            <input type="password" id="loginPassword" class="form-input"
+                                placeholder="Enter your password" name="password" required>
+                            <button type="button" class="toggle-password"
+                                onclick="togglePassword('loginPassword')">👁️</button>
                         </div>
                     </div>
 
@@ -482,11 +521,11 @@
                 <div class="divider">OR</div>
 
                 <div class="social-login">
-                    <button class="social-btn" type="button" onclick="alert('Google login coming soon!')">
+                    <button class="social-btn" type="button" id="googleLoginBtn">
                         🔵 Google
                     </button>
-                    <button class="social-btn" type="button" onclick="alert('Facebook login coming soon!')">
-                        📘 Facebook
+                    <button class="social-btn" type="button" id="facebookLoginBtn">
+                        🔘 Facebook
                     </button>
                 </div>
             </div>
@@ -515,22 +554,27 @@
 
                     <div class="form-group">
                         <label class="form-label">Phone Number</label>
-                        <input type="tel" class="form-input" placeholder="+91 1234567890" name="phone" pattern="[0-9+\s-]+" required>
+                        <input type="tel" class="form-input" placeholder="+91 1234567890" name="phone"
+                            pattern="[0-9+\s-]+" required>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label">Password</label>
                         <div class="password-wrapper">
-                            <input type="password" id="signupPassword" class="form-input" placeholder="Create password" name="password" required>
-                            <button type="button" class="toggle-password" onclick="togglePassword('signupPassword')">👁️</button>
+                            <input type="password" id="signupPassword" class="form-input" placeholder="Create password"
+                                name="password" required>
+                            <button type="button" class="toggle-password"
+                                onclick="togglePassword('signupPassword')">👁️</button>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label">Confirm Password</label>
                         <div class="password-wrapper">
-                            <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm password" required>
-                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">👁️</button>
+                            <input type="password" id="confirmPassword" class="form-input"
+                                placeholder="Confirm password" required>
+                            <button type="button" class="toggle-password"
+                                onclick="togglePassword('confirmPassword')">👁️</button>
                         </div>
                     </div>
 
@@ -545,11 +589,11 @@
                 <div class="divider">OR</div>
 
                 <div class="social-login">
-                    <button class="social-btn" type="button" onclick="alert('Google signup coming soon!')">
+                    <button class="social-btn" type="button" id="googleSignupBtn">
                         🔵 Google
                     </button>
-                    <button class="social-btn" type="button" onclick="alert('Facebook signup coming soon!')">
-                        📘 Facebook
+                    <button class="social-btn" type="button" id="facebookSignupBtn">
+                        🔘 Facebook
                     </button>
                 </div>
 
@@ -637,7 +681,6 @@
         // Handle Login
         async function handleLogin(event) {
             event.preventDefault();
-
             const email = event.target.elements.email.value;
             const password = event.target.elements.password.value;
 
@@ -708,7 +751,7 @@
                 const result = await response.json();
 
                 if (result.ok) {
-                    alert('✅ Account Created Successfully!\n\nWelcome, ' + firstName + '!\n\nYou are now logged in.');
+                    alert('✅ Account Created Successfully!\n\nWelcome, ' + firstName + '!');
                     localStorage.setItem('user', JSON.stringify(result.user));
                     window.location.href = '/';
                 } else {
@@ -719,6 +762,154 @@
                 alert('❌ Connection Error!\n\nPlease make sure the Django server is running on port 8000.');
             }
         }
+
+        // Google Login
+        // Window load पर एक बार initialize करो
+        window.addEventListener('load', function () {
+            google.accounts.id.initialize({
+                client_id: '850566667108-0bqifp5oeln10uk3jnlv093tvu8vd8bb.apps.googleusercontent.com',
+                callback: handleGoogleSignIn
+            });
+
+            const googleLoginBtn = document.getElementById('googleLoginBtn');
+            if (googleLoginBtn) {
+                googleLoginBtn.onclick = function (e) {
+                    e.preventDefault();
+                    google.accounts.id.prompt();
+                };
+            }
+        });
+
+
+        // Handle Google Sign In
+        function handleGoogleSignIn(response) {
+            console.log('Google response received:', response);
+
+            if (!response.credential) {
+                alert('❌ No credential received from Google');
+                return;
+            }
+
+            console.log('Sending token to backend...');
+
+            fetch('http://127.0.0.1:8000/api/login/google/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    token: response.credential
+                })
+            })
+                .then(res => {
+                    console.log('Response status:', res.status);
+                    if (!res.ok) throw new Error('HTTP error ' + res.status);
+                    return res.json();
+                })
+                .then(data => {
+                    console.log('✅ Backend response:', data);
+
+                    if (data.ok) {
+                        alert('✅ Google Login Successful!');
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        window.location.href = '/';
+                    } else {
+                        alert('❌ Login Failed!\n\n' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('❌ Error:', error);
+                    alert('❌ Error: ' + error.message);
+                });
+        }
+
+        // Google Signup
+        document.getElementById('googleSignupBtn')?.addEventListener('click', function () {
+            google.accounts.id.initialize({
+                client_id: '850566667108-0bqifp5oeln10uk3jnlv093tvu8vd8bb.apps.googleusercontent.com',
+                callback: handleGoogleSignIn
+            });
+            google.accounts.id.renderButton(this, { theme: "outline", size: "large" });
+        });
+
+        // Handle Google Sign In
+        function handleGoogleSignIn(response) {
+            console.log('Google response:', response);
+
+            if (!response.credential) {
+                alert('❌ No credential received from Google');
+                return;
+            }
+
+            fetch('http://127.0.0.1:8000/api/login/google/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    token: response.credential
+                })
+            })
+                .then(res => {
+                    console.log('Response status:', res.status);
+                    return res.json();
+                })
+                .then(data => {
+                    console.log('Response data:', data);
+
+                    if (data.ok) {
+                        alert('✅ Google Login Successful!');
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        window.location.href = '/';
+                    } else {
+                        alert('❌ Login Failed!\n\n' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('❌ Error: ' + error.message);
+                });
+        }
+
+        // Facebook Login
+        document.getElementById('facebookLoginBtn')?.addEventListener('click', facebookLogin);
+        document.getElementById('facebookSignupBtn')?.addEventListener('click', facebookLogin);
+
+        function facebookLogin() {
+            FB.login(function (response) {
+                if (response.authResponse) {
+                    handleFacebookSignIn(response.authResponse.accessToken);
+                }
+            }, { scope: 'public_profile,email' });
+        }
+
+        // Handle Facebook Sign In
+        async function handleFacebookSignIn(accessToken) {
+            try {
+                const res = await fetch('http://127.0.0.1:8000/api/login/facebook/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        token: accessToken
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.ok) {
+                    alert('✅ Facebook Login Successful!');
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = '/';
+                } else {
+                    alert('❌ Facebook Login Failed!\n\n' + data.error);
+                }
+            } catch (error) {
+                alert('❌ Facebook Login Error: ' + error);
+            }
+        }
     </script>
 </body>
+
 </html>

@@ -28,9 +28,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles', 
-    'rest_framework',     
+    'rest_framework', 
+    'rest_framework.authtoken',    
     'corsheaders',
     'pages',
+    'django_crontab',
+    'accounts',
     'contact',
     'portfolios',
 ]
@@ -126,8 +129,6 @@ CSRF_TRUSTED_ORIGINS = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
 ]
 CORS_ALLOW_CREDENTIALS = True
 
@@ -136,6 +137,13 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.AllowAny',
     ],
 }
+# ✅ CSRF को disable करो API के लिए
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+]
+
+CORS_ALLOW_CREDENTIALS = True
 
 
 
@@ -203,8 +211,61 @@ LOGGING = {
 }
 
 
+# At the end of settings.py
 
+AUTH_USER_MODEL = 'accounts.CustomUser'
+
+# Login settings
+LOGIN_URL = 'accounts:login'
+LOGIN_REDIRECT_URL = '/'
+
+# सबसे आखिर में add करो:
+
+# ===== Final CSRF & CORS Configuration =====
+CSRF_COOKIE_SECURE = False
+CSRF_COOKIE_HTTPONLY = False
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    "https://accounts.google.com"
+]
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+]
+CORS_ALLOW_CREDENTIALS = True
+
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+]
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
 
 # JSON Encoder
 JSON_ENCODER_CLASS = 'django.core.serializers.json.DjangoJSONEncoder'
 
+
+# Email Configuration
+import os
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True') == 'True'
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+# Cron Jobs — django-crontab
+CRONJOBS = [
+    # Har mahine ki 1 tarikh ko raat 9 baje — monthly reports
+    # Format: (minute, hour, day_of_month, month, day_of_week)
+    ('0', '21', '1', '*', '*', 'pages.cron.send_monthly_reports'),
+]

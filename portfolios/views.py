@@ -12,7 +12,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 # ===== GEMINI API SETUP =====
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "AIzaSyBjDb-TpvAUwlmLtURKSCZp2lRb-U35baE"
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
 
 GEMINI_AVAILABLE = False
 GEMINI_CLIENT = None

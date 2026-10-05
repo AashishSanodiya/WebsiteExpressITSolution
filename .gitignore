@@ -18,6 +18,13 @@ staticfiles/
 local_settings.py
 .env
 
+# AI/ML
+chroma_db/
+learning_data/
+
+# Duplicate nested project
+mywebsite/mywebsite/
+
 # OS/IDE
 .vscode/
 .idea/

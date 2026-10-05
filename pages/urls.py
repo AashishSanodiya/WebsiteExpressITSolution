@@ -1,8 +1,10 @@
 from django.urls import path
 from . import views
+from ai_core.views_enhanced import terminal_health as ai_terminal_health, ai_clear_session
+from portfolios.views import portfolio_api
 
 urlpatterns = [
-    path('', views.index, name='home'),  # ✅ home, NOT index
+    # path('', views.index, name='home'),  # ✅ home, NOT index
     path('auth/', views.auth, name='auth'),
     path('contact/', views.contact, name='contact'),
     
@@ -24,14 +26,18 @@ urlpatterns = [
     path('service/cloud-hosting/', views.service_detail_cloudhosting, name='cloud_hosting'),
     path('service/custom-software/', views.service_detail_customsoftwaredevelopment, name='custom_software'),
     path('service/contentwriting/', views.service_detail_contentwriting, name='content_writing'),
-     path('service/maintenance/', views.service_detail_maintainance_support, name='maintenance'),
+    path('service/maintenance/', views.service_detail_maintainance_support, name='maintenance'),
     
     # Other Pages
     path('about/', views.about, name='about'),
     path('terminal/', views.terminalaai, name='terminal'),
     
     # AI Terminal APIs
-    path('api/ai-reply/', views.ai_terminal_response, name='ai_reply'),
-    path('api/clear-chat/', views.clear_chat, name='clear_chat'),
-    path('api/terminal-health/', views.terminal_health_check, name='health'),
+    path('api/terminal-health/', ai_terminal_health, name='terminal_health'),
+    path('api/clear-chat/', ai_clear_session, name='clear_chat'),
+    path('api/portfolio/', portfolio_api, name='portfolio_api'),
+    path('terminal/', views.terminalaai, name='terminal'),
+
+     # ── Business Doctor URLs ──
+    # (Removed - views not present in local version)
 ]
