@@ -3,7 +3,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
 import json
-import google.generativeai as genai
+from google import genai
 from portfolios.models import Portfolio, ProjectTechnology, ProjectResult, ProjectImage
 from .utils import conversation_memory, rate_limiter, print_memory_stats
 import os
@@ -12,23 +12,36 @@ import logging
 logger = logging.getLogger(__name__)
 
 # ===== GEMINI API SETUP =====
-GEMINI_API_KEY = "AIzaSyBjDb-TpvAUwlmLtURKSCZp2lRb-U35baE"
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "AIzaSyBjDb-TpvAUwlmLtURKSCZp2lRb-U35baE"
 
 GEMINI_AVAILABLE = False
+GEMINI_CLIENT = None
 
 if GEMINI_API_KEY and GEMINI_API_KEY.startswith("AIzaSy"):
     try:
-        genai.configure(api_key=GEMINI_API_KEY)
+        GEMINI_CLIENT = genai.Client(api_key=GEMINI_API_KEY)
         GEMINI_AVAILABLE = True
-        logger.info("✅ [SUCCESS] Gemini API configured!")
-        print("✅ [SUCCESS] Gemini API configured!")
+        logger.info("[SUCCESS] Gemini API configured!")
+        print("[SUCCESS] Gemini API configured!")
     except Exception as e:
-        logger.error(f"❌ [ERROR] Gemini config failed: {e}")
-        print(f"❌ [ERROR] Gemini config failed: {e}")
+        logger.error(f"[ERROR] Gemini config failed: {e}")
+        print(f"[ERROR] Gemini config failed: {e}")
         GEMINI_AVAILABLE = False
+        GEMINI_CLIENT = None
 else:
-    logger.warning("⚠️ [WARNING] GEMINI_API_KEY not valid!")
-    print("⚠️ [WARNING] GEMINI_API_KEY not valid!")
+    logger.warning("[WARNING] GEMINI_API_KEY not valid, will use enhanced LLM service!")
+    print("[WARNING] GEMINI_API_KEY not valid, will use enhanced LLM service!")
+
+# Try to import enhanced LLM service as fallback
+try:
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'ai_core'))
+    from ai_core.llm_service_enhanced import get_enhanced_llm_service
+    ENHANCED_LLM_AVAILABLE = True
+    logger.info("[SUCCESS] Enhanced LLM service available as fallback")
+except ImportError as e:
+    ENHANCED_LLM_AVAILABLE = False
+    logger.warning(f"Enhanced LLM service not available: {e}")
 
 # ===== WEBSITE DATA =====
 WEBSITE_DATA = {
@@ -289,6 +302,78 @@ def portfolio_detail_view(request, id):
 
 # ===== SEARCH & KNOWLEDGE BASE =====
 
+def get_fallback_response(user_message):
+    """Fallback response when AI services fail"""
+    msg = user_message.lower()
+    
+    if any(kw in msg for kw in ['price', 'cost', 'pricing', 'budget', 'quote', 'rate']):
+        return """**WebsiteExpress IT Solution - Pricing Overview**
+
+**Web Development:** Starting from ₹12,000 (Basic 2-3 weeks) to ₹45,000+ (E-Commerce 6-8 weeks)
+**Mobile App Development:** ₹80,000 (Basic) to ₹3,50,000+ (Enterprise)
+**E-Commerce Solutions:** ₹75,000 to custom pricing
+**SEO Services:** ₹15,000/month (Strategy) to ₹35,000/month (Growth)
+**Digital Marketing:** ₹18,000/month to ₹45,000/month
+**UI/UX Design:** ₹15,000 to custom pricing
+**Custom Software:** ₹25,000 to ₹1,00,000+
+**Cloud & Hosting:** ₹25,000 setup
+**Content Writing:** ₹25,000/month
+**Website Maintenance:** ₹15,000/month
+**Business Consultation:** ₹30,000
+**Data Optimization:** ₹25,000/month
+
+**Payment Terms:** 40% advance → 35% mid-project → 25% on delivery
+
+For custom quotes: **Call +91-7000748316** or email **info@websiteexpress.in**"""
+    
+    elif any(kw in msg for kw in ['contact', 'phone', 'email', 'address', 'location']):
+        return """**WebsiteExpress IT Solution - Contact Information**
+
+**Phone:** +91-7000748316
+**Email:** info@websiteexpress.in
+**Website:** https://websiteexpress.in
+**Location:** Chhindwara, Madhya Pradesh & Indore
+**Hours:** Mon-Sat 9 AM - 6 PM IST
+**Support:** 24/7 Available
+
+**About Us:**
+- 5+ years experience
+- 50+ successful projects
+- 100+ happy clients
+- 95% client retention
+- Serving India & USA markets"""
+    
+    elif any(kw in msg for kw in ['service', 'what do you do', 'offerings']):
+        return """**WebsiteExpress IT Solution - Our Services**
+
+**1. Website Development** - Full-stack, React/Next.js, Django, E-commerce
+**2. Mobile App Development** - Flutter, React Native, iOS/Android
+**3. Digital Marketing** - SEO, SEM, Social Media, Google Ads
+**4. AI/ML Solutions** - Custom models, Predictive analytics, MLOps
+**5. IoT & Data** - Hardware integration, Big data, BI dashboards
+**6. Custom Software** - Enterprise SaaS, APIs, Cloud-native apps
+
+**Contact:** +91-7000748316 | info@websiteexpress.in"""
+    
+    else:
+        return """**Hello! I'm your AI assistant from WebsiteExpress IT Solution.**
+
+I'm currently experiencing technical issues with my AI models, but I can still help you with:
+
+🌐 **Web Development** - Websites from ₹12,000
+📱 **Mobile Apps** - From ₹80,000
+📊 **SEO & Marketing** - From ₹15,000/month
+🤖 **AI/ML Solutions** - Custom models & analytics
+🔧 **IoT & Data** - Hardware, Big data, BI
+
+**Quick Contact:**
+📞 **+91-7000748316**
+📧 **info@websiteexpress.in**
+🌐 **websiteexpress.in**
+
+**Please try your question again or contact us directly!**"""
+
+
 def search_website_knowledge(query):
     """Website ke data mein se answer dhundo"""
     query_lower = query.lower()
@@ -344,34 +429,31 @@ def search_website_knowledge(query):
 def get_gemini_response(user_message, conversation_history):
     """Google Gemini API se response lo"""
     try:
-        if not GEMINI_AVAILABLE:
-            logger.error("❌ Gemini not configured!")
-            print("❌ Gemini not configured!")
+        if not GEMINI_AVAILABLE or GEMINI_CLIENT is None:
+            logger.error("[ERROR] Gemini not configured!")
+            print("[ERROR] Gemini not configured!")
             return None
         
-        print(f"📡 [GEMINI] Initializing model...")
+        print(f"[GEMINI] Initializing model...")
         
-        model = None
+        model_name = 'gemini-2.5-flash'
         
-        try:
-            model = genai.GenerativeModel('gemini-2.5-flash')
-            print("✅ Using gemini-2.5-flash")
-        except Exception as e:
-            print(f"⚠️ gemini-2.5-flash failed: {e}")
+        # Try models in order of preference
+        for model_name in ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-pro']:
             try:
-                model = genai.GenerativeModel('gemini-2.0-flash')
-                print("✅ Using gemini-2.0-flash")
-            except Exception as e2:
-                print(f"⚠️ gemini-2.0-flash failed: {e2}")
-                try:
-                    model = genai.GenerativeModel('gemini-pro-latest')
-                    print("✅ Using gemini-pro-latest")
-                except Exception as e3:
-                    logger.error(f"❌ All models failed: {e3}")
-                    print(f"❌ All models failed: {e3}")
-                    return None
-        
-        if not model:
+                # Test if model works
+                test_response = GEMINI_CLIENT.models.generate_content(
+                    model=model_name,
+                    contents="test"
+                )
+                print(f"[OK] Using {model_name}")
+                break
+            except Exception as e:
+                print(f"[WARN] {model_name} failed: {e}")
+                continue
+        else:
+            logger.error("[ERROR] All models failed")
+            print("[ERROR] All models failed")
             return None
         
         system_prompt = """You are WebsiteExpress IT Solution's expert AI Assistant.
@@ -414,26 +496,70 @@ Provide a detailed and helpful answer."""
         
         print(f"📤 [GEMINI] Sending: {user_message[:50]}...")
         
-        response = model.generate_content(
-            full_prompt,
-            generation_config=genai.types.GenerationConfig(
+        from google.genai import types
+        
+        response = GEMINI_CLIENT.models.generate_content(
+            model=model_name,
+            contents=full_prompt,
+            config=types.GenerateContentConfig(
                 temperature=0.7,
                 max_output_tokens=2048,
             )
         )
         
         if response and response.text and len(response.text.strip()) > 10:
-            print(f"✅ [GEMINI] Got response: {response.text[:60]}...")
+            print(f"[OK] [GEMINI] Got response: {response.text[:60]}...")
             return response.text
         else:
-            print("❌ [GEMINI] Empty response")
+            print("[ERROR] [GEMINI] Empty response")
             return None
             
     except Exception as e:
-        logger.error(f"❌ Gemini Exception: {str(e)}")
-        print(f"❌ Gemini Exception: {str(e)}")
+        logger.error(f"[ERROR] Gemini Exception: {str(e)}")
+        print(f"[ERROR] Gemini Exception: {str(e)}")
         import traceback
         traceback.print_exc()
+        
+        # Fallback to Enhanced LLM Service
+        if ENHANCED_LLM_AVAILABLE:
+            print("[FALLBACK] Trying Enhanced LLM Service...")
+            try:
+                import asyncio
+                llm_service = get_enhanced_llm_service()
+                
+                # Build conversation history for enhanced service
+                history = []
+                if conversation_history:
+                    for msg in conversation_history[-10:]:
+                        role = "user" if msg.get("role") == "user" else "assistant"
+                        history.append({"role": role, "content": msg.get("content", "")})
+                
+                async def get_enhanced_response():
+                    response = await llm_service.generate_response(
+                        user_message=user_message,
+                        session_id="portfolio_chat",
+                        stream=False,
+                        use_rag=True,
+                        temperature=0.7,
+                        max_tokens=2048
+                    )
+                    return response.content
+                
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                try:
+                    response_text = loop.run_until_complete(get_enhanced_response())
+                    loop.close()
+                except RuntimeError:
+                    response_text = asyncio.run(get_enhanced_response())
+                
+                if response_text and len(response_text.strip()) > 10:
+                    print(f"[OK] [ENHANCED LLM] Got response: {response_text[:60]}...")
+                    return response_text
+            except Exception as e2:
+                logger.error(f"[ERROR] Enhanced LLM fallback failed: {e2}")
+                print(f"[ERROR] Enhanced LLM fallback failed: {e2}")
+        
         return None
 
 
@@ -609,16 +735,16 @@ def ai_terminal_response(request):
             logger.warning(f"Rate limit exceeded for {session_id}")
             return JsonResponse({
                 'ok': False, 
-                'error': '⏱️ Thoda wait karo! Boht jaldi questions pooch rahe ho 😊'
+                'error': 'Thoda wait karo! Boht jaldi questions pooch rahe ho :)'
             }, status=429)
         
-        print("✅ Rate limit OK")
+        print("[OK] Rate limit OK")
         
         print("\n[STEP 1] Searching website knowledge...")
         website_results = search_website_knowledge(user_message)
         
         if website_results:
-            print(f"✅ Found {len(website_results)} match(es)!")
+            print(f"[OK] Found {len(website_results)} match(es)!")
             
             response_text = "\n\n".join([
                 f"**{result['title']}**\n{result['content']}" 
@@ -637,17 +763,17 @@ def ai_terminal_response(request):
                 'source': 'website_knowledge'
             })
         
-        print("⚠️ No website match, going to Gemini AI...")
+        print("[WARN] No website match, going to Gemini AI...")
         
         print("\n[STEP 2] Loading conversation history...")
         conversation_history = conversation_memory.get_history(session_id)
-        print(f"✅ Got {len(conversation_history)} previous messages")
+        print(f"[OK] Got {len(conversation_history)} previous messages")
         
         print("\n[STEP 3] Calling Gemini AI...")
         ai_response = get_gemini_response(user_message, conversation_history)
         
         if ai_response and len(ai_response.strip()) > 10:
-            print("✅ [STEP 3] Got valid response!")
+            print("[OK] [STEP 3] Got valid response!")
             
             conversation_memory.add_message(session_id, 'user', user_message)
             conversation_memory.add_message(session_id, 'assistant', ai_response)
@@ -661,11 +787,18 @@ def ai_terminal_response(request):
                 'source': 'gemini_ai'
             })
         else:
-            print("❌ [STEP 3] Invalid/empty response from Gemini")
+            print("[ERROR] [STEP 3] Invalid/empty response from Gemini")
+            # Fallback response when AI fails
+            fallback_response = get_fallback_response(user_message)
+            conversation_memory.add_message(session_id, 'user', user_message)
+            conversation_memory.add_message(session_id, 'assistant', fallback_response)
+            
             return JsonResponse({
-                'ok': False,
-                'error': '❌ Kuch error hua! Phir se try karo 🤖'
-            }, status=500)
+                'ok': True,
+                'reply': fallback_response,
+                'message': fallback_response,
+                'source': 'fallback'
+            })
         
     except json.JSONDecodeError as e:
         logger.error(f"JSON Decode Error: {e}")
@@ -698,7 +831,7 @@ def clear_chat(request):
         
         if session_id:
             conversation_memory.clear_history(session_id)
-            print(f"✅ [CLEAR CHAT] Cleared history for {session_id}")
+            print(f"[OK] [CLEAR CHAT] Cleared history for {session_id}")
         
         return JsonResponse({
             'ok': True,

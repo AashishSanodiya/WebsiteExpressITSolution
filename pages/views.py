@@ -28,9 +28,9 @@ OPENROUTER_AVAILABLE = False
 
 if OPENROUTER_API_KEY and "sk-or" in OPENROUTER_API_KEY:
     OPENROUTER_AVAILABLE = True
-    print("✅ OpenRouter API Ready!")
+    print("[OK] OpenRouter API Ready!")
 else:
-    print("⚠️ OpenRouter API key not set")
+    print("[WARN] OpenRouter API key not set")
 
 # ============ GOOGLE SEARCH API ============
 GOOGLE_API_KEY = ""  # Optional: अगर है तो Google से search करेगा
@@ -184,7 +184,7 @@ def google_search(query):
         if not GOOGLE_API_KEY:
             return None
         
-        print(f"🔍 Google से search कर rahe hain: {query[:50]}...")
+        print(f"[SEARCH] Google search: {query[:50]}...")
         
         url = "https://www.googleapis.com/customsearch/v1"
         params = {
@@ -608,10 +608,10 @@ def get_ai_response(user_message, history=[]):
     """Enhanced AI response with Google search"""
     try:
         if not OPENROUTER_AVAILABLE:
-            print("⚠️ OpenRouter not available, using enhanced fallback...")
+            print("[WARN] OpenRouter not available, using enhanced fallback...")
             return get_enhanced_fallback_response(user_message)
         
-        print("🤖 OpenRouter AI से detailed response ले rahe hain...")
+        print("[AI] OpenRouter AI detailed response...")
         
         messages = [
             {
@@ -631,7 +631,7 @@ Format responses in Markdown with proper structure."""
             {"role": "user", "content": user_message}
         ]
         
-        print(f"   📤 Sending to OpenRouter...")
+        print(f"   [SEND] Sending to OpenRouter...")
         
         response = requests.post(
             url="https://openrouter.ai/api/v1/chat/completions",
@@ -649,10 +649,10 @@ Format responses in Markdown with proper structure."""
             timeout=15
         )
         
-        print(f"   ✅ OpenRouter responded: {response.status_code}")
+        print(f"   [OK] OpenRouter responded: {response.status_code}")
         
         if response.status_code != 200:
-            print(f"   ⚠️ Error: {response.status_code}")
+            print(f"   [WARN] Error: {response.status_code}")
             return get_enhanced_fallback_response(user_message)
         
         data = response.json()
@@ -660,17 +660,17 @@ Format responses in Markdown with proper structure."""
         if "choices" in data and len(data["choices"]) > 0:
             result = data["choices"][0]["message"]["content"].strip()
             if len(result) > 10:
-                print(f"   ✅ Got detailed response ({len(result)} chars)")
+                print(f"   [OK] Got detailed response ({len(result)} chars)")
                 return result
         
-        print("   ⚠️ Empty response")
+        print("   [WARN] Empty response")
         return get_enhanced_fallback_response(user_message)
         
     except requests.exceptions.Timeout:
-        print("   ⚠️ Request timeout, using fallback...")
+        print("   [WARN] Request timeout, using fallback...")
         return get_enhanced_fallback_response(user_message)
     except Exception as e:
-        print(f"   ❌ Error: {str(e)}")
+        print(f"   [ERROR] Error: {str(e)}")
         return get_enhanced_fallback_response(user_message)
 
 # ============ PAGE VIEWS ============
@@ -767,7 +767,7 @@ def ai_terminal_response(request):
     """✅ ENHANCED AI ENDPOINT"""
     try:
         print("\n" + "="*70)
-        print("🚀 AI REQUEST")
+        print("[AI] AI REQUEST")
         print("="*70)
         
         data = json.loads(request.body)
@@ -791,7 +791,7 @@ def ai_terminal_response(request):
         
         if website_results:
             response_text = "\n\n".join([f"**{r['title']}**\n\n{r['content']}" for r in website_results])
-            print("✅ Website match!")
+            print("[OK] Website match!")
             try:
                 conversation_memory.add_message(session_id, 'user', user_message)
                 conversation_memory.add_message(session_id, 'assistant', response_text)
@@ -811,7 +811,7 @@ def ai_terminal_response(request):
         if not ai_response or len(ai_response.strip()) < 5:
             return JsonResponse({'ok': False, 'error': 'Empty response'}, status=500)
         
-        print(f"✅ Got response ({len(ai_response)} chars)")
+        print(f"[OK] Got response ({len(ai_response)} chars)")
         
         try:
             conversation_memory.add_message(session_id, 'user', user_message)

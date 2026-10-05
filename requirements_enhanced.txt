@@ -1,0 +1,42 @@
+# Core Django
+Django>=4.2,<5.0
+djangorestframework>=3.14
+
+# Database
+# sqlite3 built-in
+
+# AI/ML Dependencies
+openai>=1.10.0
+groq>=0.5.0
+google-generativeai>=0.3.0
+requests>=2.31.0
+
+# Vector Database & Embeddings
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+rank-bm25>=0.2.2
+
+# Optional: For cross-encoder reranking
+# torch>=2.0.0
+# transformers>=4.30.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Async Support
+# asyncio built-in
+
+# Environment
+python-dotenv>=1.0.0
+
+# Monitoring (optional)
+# prometheus-client>=0.17.0
+
+# Development
+# pytest>=7.4.0
+# pytest-django>=4.5.0
+# pytest-asyncio>=0.21.0
+
+# For training data export (optional)
+# datasets>=2.14.0

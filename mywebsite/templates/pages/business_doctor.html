@@ -151,6 +151,11 @@
             display: block;
         }
 
+        /* ── FIX: hidden class (Step 6 sections use this) ─ */
+        .hidden {
+            display: none !important;
+        }
+
         /* ── Analyzing Animation ─────────────────────── */
         .progress-bar-wrap {
             background: rgba(255, 255, 255, 0.1);
@@ -252,29 +257,191 @@
             display: none;
         }
 
-        /* Print Styles - Sirf PDF/Print mein apply honge */
-        @media print {
-            body {
-                background: white !important;
-                color: black !important;
-            }
+        /* ── STEP 6: New Section Styles ──────────────── */
+        #screenshot-section,
+        #twin-section,
+        #sentiment-section {
+            margin: 20px 0;
+        }
 
-            .no-print {
+        #screenshot-section h3,
+        #twin-section h3,
+        #sentiment-section h3 {
+            color: #93c5fd;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        #twin-section table td,
+        #twin-section table th {
+            color: #1E293B;
+        }
+
+        #twin-section table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        /* ── STEP 7: Print / PDF CSS ─────────────────── */
+        @media print {
+            /* Hide karo jo print mein nahi chahiye */
+            #screen-form,
+            #screen-analyzing,
+            #action-buttons,
+            #lead-modal,
+            #lead-card,
+            nav,
+            footer,
+            .no-print,
+            .btn-green,
+            .btn-gray,
+            .btn-wa {
                 display: none !important;
             }
 
-            .card {
-                border: 1px solid #ccc;
-                box-shadow: none;
-                background: white !important;
-                color: black !important;
+            #screen-report {
+                display: block !important;
             }
 
-            .report-text {
-                max-height: none;
-                color: black !important;
-                background: white !important;
+            body {
+                font-family: Arial, sans-serif;
+                color: #1E293B;
+                background: #fff !important;
             }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            /* Header / card */
+            .card {
+                background: #fff !important;
+                border: 1px solid #CBD5E1;
+                border-radius: 8px;
+                margin-bottom: 16px;
+                padding: 20px;
+                break-inside: avoid;
+            }
+
+            /* Report header */
+            .report-header {
+                background: #1A56DB !important;
+                color: white !important;
+                padding: 20px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            /* Score circle */
+            .score-circle {
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                border: 8px solid #1A56DB;
+                background: none !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 32px;
+                font-weight: bold;
+                color: #1A56DB !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            /* Score grid items */
+            .score-item {
+                background: #EFF6FF !important;
+                border: 1px solid #BFDBFE;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .score-item .val {
+                color: #1A56DB !important;
+            }
+
+            .score-item .lbl {
+                color: #374151 !important;
+            }
+
+            /* Report text */
+            .report-text {
+                background: #F8FAFC !important;
+                color: #1E293B !important;
+                max-height: none;
+                overflow: visible;
+                border: 1px solid #E2E8F0;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            /* Tables */
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                page-break-inside: avoid;
+            }
+
+            th {
+                background: #1A56DB !important;
+                color: white !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            td,
+            th {
+                padding: 8px 12px;
+                border: 1px solid #CBD5E1;
+                color: #1E293B !important;
+            }
+
+            /* Screenshots */
+            #screenshot-section {
+                page-break-before: always;
+            }
+
+            #screenshot-section img {
+                max-width: 48%;
+            }
+
+            /* Sentiment cards */
+            #sentiment-section [style*="FEF2F2"] {
+                background: #FEF2F2 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            #sentiment-section [style*="F0FDF4"] {
+                background: #F0FDF4 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            /* Page setup */
+            @page {
+                margin: 1cm;
+                size: A4;
+            }
+
+            /* WebsiteExpress footer on every page */
+            .print-footer {
+                display: block !important;
+                text-align: center;
+                font-size: 0.8rem;
+                color: #64748b;
+                border-top: 1px solid #E2E8F0;
+                padding-top: 8px;
+                margin-top: 20px;
+            }
+        }
+
+        /* Hide print footer on screen */
+        .print-footer {
+            display: none;
         }
     </style>
 </head>
@@ -413,6 +580,73 @@
                 </div>
             </div>
 
+            <!-- ── STEP 6 FIX: SCREENSHOT COMPARISON SECTION ── -->
+            <div id="screenshot-section" class="hidden card">
+                <h3>📸 Website Comparison</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px">
+                    <div>
+                        <p style="font-weight:bold; color:#DC2626; margin-bottom:8px;">❌ Aapki Website</p>
+                        <img id="user-screenshot"
+                            style="width:100%; border:2px solid #DC2626; border-radius:8px; display:block;"
+                            alt="Your website screenshot">
+                    </div>
+                    <div>
+                        <p style="font-weight:bold; color:#16A34A; margin-bottom:8px;" id="comp-name">✅ Competitor</p>
+                        <img id="comp-screenshot"
+                            style="width:100%; border:2px solid #16A34A; border-radius:8px; display:block;"
+                            alt="Competitor website screenshot">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── STEP 6 FIX: BUSINESS TWIN TABLE ── -->
+            <div id="twin-section" class="hidden card">
+                <h3>⚔️ Competitor Comparison</h3>
+                <table style="width:100%; border-collapse:collapse; border-radius:8px; overflow:hidden;">
+                    <tr style="background:#1A56DB; color:white;">
+                        <th style="padding:10px; text-align:left;">Category</th>
+                        <th style="padding:10px; text-align:center;" id="twin-name-header">Competitor</th>
+                        <th style="padding:10px; text-align:center;">Aapka Business</th>
+                    </tr>
+                    <tr style="background:#fff;">
+                        <td style="padding:10px; color:#374151; font-weight:600;">⭐ Google Rating</td>
+                        <td style="padding:10px; color:#16A34A; text-align:center; font-weight:bold;"
+                            id="twin-rating">-</td>
+                        <td style="padding:10px; color:#DC2626; text-align:center; font-weight:bold;"
+                            id="user-rating">-</td>
+                    </tr>
+                    <tr style="background:#F8FAFC;">
+                        <td style="padding:10px; color:#374151; font-weight:600;">💬 Reviews</td>
+                        <td style="padding:10px; color:#16A34A; text-align:center; font-weight:bold;"
+                            id="twin-reviews">-</td>
+                        <td style="padding:10px; color:#DC2626; text-align:center; font-weight:bold;"
+                            id="user-reviews">-</td>
+                    </tr>
+                    <tr style="background:#fff;">
+                        <td style="padding:10px; color:#374151; font-weight:600;">🌐 Website</td>
+                        <td style="padding:10px; color:#16A34A; text-align:center;" id="twin-website">-</td>
+                        <td style="padding:10px; text-align:center;" id="user-website">-</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ── STEP 6 FIX: REVIEW SENTIMENT SECTION ── -->
+            <div id="sentiment-section" class="hidden card">
+                <h3>💬 Customer Review Analysis</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                    <div
+                        style="background:#FEF2F2; padding:15px; border-radius:8px; border-left:4px solid #DC2626;">
+                        <p style="font-weight:bold; color:#DC2626; margin-bottom:8px;">🔴 Main Complaint</p>
+                        <p id="sentiment-complaint" style="color:#374151; font-size:0.9rem;">-</p>
+                    </div>
+                    <div
+                        style="background:#F0FDF4; padding:15px; border-radius:8px; border-left:4px solid #16A34A;">
+                        <p style="font-weight:bold; color:#16A34A; margin-bottom:8px;">🟢 What Customers Love</p>
+                        <p id="sentiment-positive" style="color:#374151; font-size:0.9rem;">-</p>
+                    </div>
+                </div>
+            </div>
+
             <!-- Lead Capture — pehle contact info maango -->
             <div class='card' id='lead-card'>
                 <h3 style='color:#93c5fd; margin-bottom:15px;'>
@@ -445,32 +679,98 @@
                 <div class='report-text' id='report-text'>
                     Report load ho rahi hai...
                 </div>
-                <div style='margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;'>
-                    <button class='btn btn-green' onclick='window.print()'>
+                <div style='margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;' id='action-buttons'>
+                    <button class='btn btn-green no-print' onclick='window.print()'>
                         📄 PDF Download
                     </button>
-                    <a id='wa-share-btn' class='btn btn-wa' href='#' target='_blank'>
+                    <a id='wa-share-btn' class='btn btn-wa no-print' href='#' target='_blank'>
                         📲 WhatsApp Par Share Karo
                     </a>
-                    <button class='btn btn-gray' onclick='location.reload()'>
+                    <button class='btn btn-gray no-print' onclick='location.reload()'>
                         🔄 New Check Karo
                     </button>
                 </div>
             </div>
 
+            <!-- WebsiteExpress print footer (only visible in PDF) -->
+            <div class='print-footer'>
+                WebsiteExpress IT Solution &nbsp;|&nbsp; Indore, MP &nbsp;|&nbsp;
+                +91-7000748316 &nbsp;|&nbsp; websiteexpress.in
+            </div>
+
         </div><!-- /screen-report -->
 
     </div><!-- /container -->
+
     <script>
         // ── Global State ────────────────────────────────────
         let diagnosisId = null;  // Backend se milega — report ke liye zaroori
 
         // ── Screen Switch Function ──────────────────────────
         function showScreen(screenId) {
-            // Saare screens hide karo
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            // Sirf requested screen dikhao
             document.getElementById(screenId).classList.add('active');
+        }
+
+        // ── STEP 6 FIX: showReport() — complete function ────
+        function showReport(data) {
+
+            // ── Screenshots render karo ────────────────────
+            if (data.screenshots) {
+                const ssSection = document.getElementById("screenshot-section");
+
+                const hasUser = data.screenshots.user && data.screenshots.user.length > 0;
+                const hasComp = data.screenshots.competitor && data.screenshots.competitor.length > 0;
+
+                if (hasUser || hasComp) {
+                    ssSection.classList.remove("hidden");
+
+                    if (hasUser) {
+                        document.getElementById("user-screenshot").src =
+                            "data:image/png;base64," + data.screenshots.user;
+                    }
+
+                    if (hasComp) {
+                        document.getElementById("comp-screenshot").src =
+                            "data:image/png;base64," + data.screenshots.competitor;
+                    }
+                }
+            }
+
+            // ── Business Twin render karo ──────────────────
+            if (data.twin && data.twin.name) {
+                document.getElementById("twin-section").classList.remove("hidden");
+
+                // Header mein competitor ka naam
+                document.getElementById("twin-name-header").textContent = data.twin.name;
+                document.getElementById("comp-name").textContent = "✅ " + data.twin.name;
+
+                // Competitor data
+                document.getElementById("twin-rating").textContent =
+                    (data.twin.rating || "N/A") + " ⭐";
+                document.getElementById("twin-reviews").textContent =
+                    data.twin.reviews ? data.twin.reviews + " reviews" : "N/A";
+                document.getElementById("twin-website").textContent =
+                    data.twin.website || "Has website";
+
+                // User ka data (metrics.biz se)
+                const biz = (data.metrics && data.metrics.biz) ? data.metrics.biz : {};
+                document.getElementById("user-rating").textContent =
+                    (biz.rating || "0") + " ⭐";
+                document.getElementById("user-reviews").textContent =
+                    (biz.review_count || "0") + " reviews";
+                document.getElementById("user-website").textContent =
+                    document.getElementById("website_url").value || "No website";
+            }
+
+            // ── Sentiment render karo ──────────────────────
+            if (data.sentiment) {
+                document.getElementById("sentiment-section").classList.remove("hidden");
+                document.getElementById("sentiment-complaint").textContent =
+                    data.sentiment.main_complaint || "No data";
+                document.getElementById("sentiment-positive").textContent =
+                    data.sentiment.positive_theme || "No data";
+            }
         }
 
         // ── Animation: Progress Steps ───────────────────────
@@ -491,11 +791,9 @@
                     document.getElementById(steps[i]).classList.add('active');
                     bar.style.width = ((i + 1) * 10) + '%';
                     i++;
-                    // Har step 1.2 second mein
                     if (i < steps.length) {
                         setTimeout(nextStep, 1200);
                     } else {
-                        // Animation khatam — callback chalao
                         setTimeout(callback, 800);
                     }
                 }
@@ -505,12 +803,10 @@
 
         // ── Main: Form Submit ────────────────────────────────
         async function startAnalysis() {
-            // Data collect karo
             const name = document.getElementById('business_name').value.trim();
             const type = document.getElementById('business_type').value;
             const city = document.getElementById('city').value.trim();
 
-            // Basic validation
             if (!name || !type || !city) {
                 const errEl = document.getElementById('form-error');
                 errEl.textContent = '⚠️ Business naam, type aur city zaroori hain!';
@@ -518,10 +814,8 @@
                 return;
             }
 
-            // Form screen band karo, analyzing screen kholo
             showScreen('screen-analyzing');
 
-            // Animation shuru karo — parallel mein API call bhi
             const formData = {
                 business_name: name,
                 business_type: type,
@@ -533,7 +827,6 @@
             };
 
             try {
-                // API call — backend ko data bhejo
                 const response = await fetch('/api/diagnosis/', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -547,15 +840,10 @@
                     return;
                 }
 
-                // Diagnosis ID save karo
                 diagnosisId = data.diagnosis_id;
-
-                // Score display update karo
                 updateScoreDisplay(data);
 
-                // Animation khatam hone par report generate karo
                 runAnalyzingAnimation(async () => {
-                    // Animation ke baad report generate karo
                     await generateReport();
                     showScreen('screen-report');
                 });
@@ -573,15 +861,12 @@
             const grade = data.grade || 'F';
             const scores = data.scores || {};
 
-            // Score circle update
             document.getElementById('score-val').textContent = score;
             document.getElementById('grade-val').textContent = 'Grade: ' + grade;
 
-            // Conic gradient update
             const pct = (score / 100 * 360) + 'deg';
             document.getElementById('score-circle').style.setProperty('--pct', pct);
 
-            // Score text
             const texts = {
                 'A+': '🏆 Excellent! Aapka business digital mein champion hai!',
                 'A': '🌟 Bahut achha! Thodi aur mehnat aur top par pohonch jaoge!',
@@ -592,7 +877,6 @@
             };
             document.getElementById('score-text').textContent = texts[grade] || '';
 
-            // Category scores
             document.getElementById('sc-google').textContent = (scores.google || 0) + '/30';
             document.getElementById('sc-web').textContent = (scores.web || 0) + '/20';
             document.getElementById('sc-speed').textContent = (scores.speed || 0) + '/20';
@@ -609,9 +893,12 @@
                     body: JSON.stringify({ diagnosis_id: diagnosisId })
                 });
                 const data = await response.json();
-                if (data.success && data.report) {
-                    // Report text save kar lo — lead submit ke baad dikhayenge
-                    window._reportText = data.report;
+
+                if (data.success) {
+                    window._reportText = data.report || '';
+
+                    // ── STEP 6 FIX: showReport() call karo ─
+                    showReport(data);
                 }
             } catch (e) {
                 window._reportText = 'Report generate karne mein error aaya. Dobara try karein.';
@@ -643,15 +930,12 @@
                 const data = await response.json();
 
                 if (data.success) {
-                    // Lead card hide karo, report card dikhao
                     document.getElementById('lead-card').style.display = 'none';
                     document.getElementById('report-card').style.display = 'block';
 
-                    // Report text dikhao
                     document.getElementById('report-text').textContent =
                         window._reportText || 'Report load ho rahi hai...';
 
-                    // WhatsApp share link banao
                     const waText = encodeURIComponent(
                         `Mere business ki AI health report dekho! Score: ${document.getElementById('score-val').textContent}/100`
                     );

@@ -8,7 +8,7 @@ import requests
 import asyncio
 import base64
 import os
-from playwright.async_api import async_playwright
+from playwright.sync_api import sync_playwright
 
 from bs4 import BeautifulSoup
 from .models import Conversation, UnknownQuestion, LearnedResponse, DailyAnalytics, AIAnswerCache
@@ -30,15 +30,16 @@ class AIRouter:
     Terminal chat wala ask_ai() alag hai — usse touch nahi kiya.
     """
 
-    def call_groq(self, prompt, max_tokens=2000):
+    def call_groq(self, prompt, max_tokens=6000):
         if not groq_client:
             raise Exception("Groq not configured")
         response = groq_client.chat.completions.create(
-            model='llama-3.3-70b-versatile',
-            messages=[{'role': 'user', 'content': prompt}],
-            max_tokens=max_tokens,
+            model="gemma2-9b-it",
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=max_tokens,  # 6000 — POORI REPORT AAYEGI
+            temperature=0.3,        # Consistent output
         )
-        return response.choices[0].message.content.strip(), 'groq'
+        return response.choices[0].message.content.strip(), "groq"
 
     def call_gemini(self, prompt):
         if not gemini_model:
@@ -46,7 +47,12 @@ class AIRouter:
         response = gemini_model.generate_content(prompt)
         return response.text.strip(), 'gemini'
 
-    def generate(self, prompt, max_tokens=2000):
+    def call_ollama(self, prompt, max_tokens=6000):
+        if not ollama_available:
+            raise Exception("Ollama not available")
+        return call_ollama(prompt, max_tokens=max_tokens)
+
+    def generate(self, prompt, max_tokens=6000):
         try:
             logger.info('[AIRouter] Groq try kar raha hoon...')
             answer, source = self.call_groq(prompt, max_tokens)
@@ -59,8 +65,14 @@ class AIRouter:
                 logger.info(f'[AIRouter] Gemini success! ({len(answer)} chars)')
                 return answer, source
             except Exception as gemini_error:
-                logger.error(f'[AIRouter] Dono fail: {gemini_error}')
-                return 'AI service abhi available nahi hai. Thodi der baad try karein.', 'error'
+                logger.warning(f'[AIRouter] Gemini fail: {gemini_error} - Trying Ollama...')
+                try:
+                    answer, source = self.call_ollama(prompt, max_tokens)
+                    logger.info(f'[AIRouter] Ollama success! ({len(answer)} chars)')
+                    return answer, source
+                except Exception as ollama_error:
+                    logger.error(f'[AIRouter] Teenon fail: {ollama_error}')
+                    return 'AI service abhi available nahi hai. Thodi der baad try karein.', 'error'
 
 
 # Global instance — ek baar banao, baar baar use karo
@@ -162,54 +174,95 @@ Map करो कि कौन से services {business_name} को मदद 
 # ════════════════════════════════════════════════════════════
 
 REPORT_PROMPT = """
-ACT AS: The Official AI Business Doctor Report Generator.
-FORMAT: Professional Markdown Report (worth ₹15,000 if it were paid).
-LANGUAGE: {language}
+You are a senior digital consultant writing an OFFICIAL BUSINESS HEALTH REPORT.
+This PDF will be given to a business owner in India. Be SPECIFIC, not generic.
 
-CREATE THIS EXACT STRUCTURE:
+BUSINESS: {business_name} | {business_type} | {city}, India
+DATE: {date}
+SCORE: {score}/100 | GRADE: {grade}
+REVENUE: {revenue_range}/month
 
----
-# 🏥 BUSINESS HEALTH DIAGNOSIS
-### {business_name} | {city}
----
+GOOGLE BUSINESS DATA:
+- Listed on Google: {gb_listed}
+- Rating: {gb_rating}/5 | Reviews: {gb_reviews}
+- Has Business Hours: {gb_hours}
+- Has Photos: {gb_photos}
 
-## 📊 DIGITAL VITAL SIGNS
-| Metric | Score | Status | Impact |
-|:---|:---:|:---:|:---|
-| Google Visibility | {google_score}/30 | {google_status} | {google_impact} |
-| Web Presence | {web_score}/20 | {web_status} | {web_impact} |
-| Website Speed | {speed_score}/20 | {speed_status} | {speed_impact} |
-| SEO Health | {seo_score}/20 | {seo_status} | {seo_impact} |
-| **OVERALL** | **{overall_score}/100** | **Grade: {grade}** | **CRITICAL** |
+TOP COMPETITOR (Business Twin):
+- Competitor Name: {competitor_name}
+- Competitor Rating: {competitor_rating}
+- Competitor Website: {competitor_website}
 
-## 🔴 CRITICAL ISSUES (अगर तुरंत ठीक नहीं किया तो business collapse हो सकता है)
-{research_critical_issues}
+WEBSITE METRICS:
+- PageSpeed Score: {pagespeed}/100
+- SEO Title: {title} | Meta Description: {meta}
+- HTTPS Secure: {https} | Sitemap: {sitemap}
 
-## ⚔️ COMPETITOR BATTLE: {business_name} vs {twin_name}
-{competitor_gap_analysis}
+WEB PRESENCE:
+- Listed on {site_count} websites | {total_results} total results
 
-## 🟡 WARNINGS (मध्यम प्राथमिकता - 1-3 महीने में ठीक करो)
-{warnings}
+SOCIAL MEDIA:
+- Facebook: {fb} | Instagram: {ig}
 
-## 🟢 STRENGTHS (जो अच्छा है)
-{strengths}
+CUSTOMER REVIEW SENTIMENT:
+- Main Complaint: {sentiment_complaint}
+- Main Praise: {sentiment_positive}
+- Sentiment Score: {sentiment_score}/100
 
-## 📈 GROWTH ROADMAP
-{content_roadmap}
+AI RESEARCH INSIGHTS: {research_insights}
+GROWTH STRATEGY: {content_sections}
 
-## 💊 THE PRESCRIPTION (WebsiteExpress Solutions)
-{prescription}
+Write COMPLETE official report with THESE EXACT SECTIONS:
 
-## 💰 ROI PROJECTION (Investment vs Return)
-{roi_projection}
+# 🩺 BUSINESS HEALTH REPORT — {business_name}
+### WebsiteExpress IT Solution | {city} | {date}
 
-## 📋 NEXT 7 DAYS ACTION PROTOCOL
-तुम्हें यह अगले 7 दिनों में करना है:
-{next_7_days}
+## 📊 Executive Summary
+(2-3 lines: business ka digital health overall, score matlab kya hai)
 
----
-*Generated by WebsiteExpress AI Business Doctor*
-*websiteexpress.in | Indore, MP*
+## 🏆 Overall Score: {score}/100 — Grade {grade}
+| Category | Score | Max | Status |
+|---|---|---|---|
+(Google Business, Web Presence, PageSpeed, SEO, Social Media — table format)
+
+## 🔴 Critical Issues (Turant Fix Karo)
+(TOP 3 issues — har ek mein: Problem kya hai + Data proof + Fix kaise karo)
+
+## ⚔️ Competitor Comparison — {competitor_name} vs {business_name}
+(Side-by-side: rating, reviews, online presence, website quality compare karo)
+(Mention actual competitor name {competitor_name} — "aapka competitor" mat likho)
+
+## 💬 Customer Review Insights
+(Reviews mein kya baat baar baar aayi — {sentiment_complaint})
+(Ye fix karne se kitne reviews improve ho sakte hain)
+
+## 🟡 Warnings (30 Din Mein Fix Karo)
+(2-3 medium priority issues)
+
+## 🟢 Strengths
+(Kya sahi hai — acknowledge karo)
+
+## 📈 Growth Roadmap — {city} Mein Rank Kaise Karo
+(From: {content_sections} — specific steps for {business_type} in {city})
+(Top 5 keywords with search volume estimate)
+
+## 💊 Prescription — Recommended Services
+(WebsiteExpress services with prices and ROI projections)
+(Website: Rs.12,000-45,000 | SEO: Rs.3,000-8,000/month)
+
+## 💰 ROI Projection (6 Month)
+(Based on {revenue_range} revenue — what is expected improvement)
+
+## ✅ Action Plan (Priority Order)
+(Week 1, Week 2, Month 1, Month 2-3 — specific tasks)
+
+## 📞 Next Step
+WebsiteExpress IT Solution | Indore, MP | +91-7000748316 | websiteexpress.in
+
+Language: {language}
+Tone: Formal, authoritative, like an official audit report.
+Use SPECIFIC DATA — no generic advice.
+Mention competitor name {competitor_name} at least 3 times.
 """
 
 
@@ -351,77 +404,77 @@ def check_social_media(business_name, city):
 
 
 def get_google_business_info(business_name, city):
-    """
-    Google Places API से business का info लो।
-    अगर API key नहीं है, तो realistic simulated data दे।
-    """
+    """Google Places API se business info fetch karo"""
     try:
-        api_key = os.environ.get('GOOGLE_PLACES_API_KEY', '')
-        
-        # 🔴 अगर API key नहीं है - Simulated Data दे (लेकिन realistic)
-        if not api_key:
-            print(f"[FALLBACK] No API key - Using simulated data for {business_name}")
-            
-            # यह data इस बात को दिखाता है कि business poorly listed है
-            # जिससे AI को समझ आये कि यहाँ improvement की जरूरत है
-            return {
-                'score': 12,  # 0 की जगह 12 (कम लेकिन zero नहीं)
-                'is_listed': True,
-                'rating': 3.2,  # कम rating = improvement की जरूरत
-                'reviews': 8,   # बहुत कम reviews
-                'has_hours': False,  # घंटे listed नहीं हैं
-                'place_id': None,
-                'error': 'API not configured - using simulated local data'
-            }
-        
-        # 🟢 अगर API key है - तो real data fetch करो
-        search_query = f"{business_name} {city}"
-        
-        response = requests.get(
-            'https://maps.googleapis.com/maps/api/place/textsearch/json',
-            params={
-                'query': search_query,
-                'key': api_key
-            },
-            timeout=10
-        )
-        
-        data = response.json()
-        
-        if data['results']:
-            place = data['results'][0]
-            score = 0
-            
-            # Listing exists (10 points)
-            score += 10
-            
-            # Rating (10 points)
-            rating = place.get('rating', 0)
-            if rating >= 4:
-                score += 10
-            elif rating >= 3:
-                score += 5
-            
-            # Review count (10 points)
-            reviews = place.get('user_ratings_total', 0)
-            if reviews >= 20:
-                score += 10
-            elif reviews >= 10:
-                score += 5
-            
-            return {
-                'score': score,
-                'rating': rating,
-                'reviews': reviews,
-                'is_listed': True,
-                'place_id': place.get('place_id'),
-                'has_hours': 'opening_hours' in place
-            }
-        else:
-            return {'score': 0, 'is_listed': False}
+        # Step 1: Business search karo
+        search_url = "https://maps.googleapis.com/maps/api/place/findplacefromtext/json"
+        params = {
+            "input": f"{business_name} {city}",
+            "inputtype": "textquery",
+            "fields": "place_id,name,rating,user_ratings_total,formatted_address",
+            "key": GOOGLE_API_KEY
+        }
+        resp = requests.get(search_url, params=params, timeout=10)
+        data = resp.json()
+
+        if not data.get("candidates"):
+            return {"found": False, "rating": 0, "review_count": 0,
+                    "has_hours": False, "has_photos": False, "reviews": []}
+
+        place = data["candidates"][0]
+        place_id = place.get("place_id")
+
+        # Step 2: Detailed info fetch karo
+        detail_url = "https://maps.googleapis.com/maps/api/place/details/json"
+        detail_params = {
+            "place_id": place_id,
+            "fields": "name,rating,user_ratings_total,opening_hours,photos,reviews",
+            "key": GOOGLE_API_KEY
+        }
+        detail_resp = requests.get(detail_url, params=detail_params, timeout=10)
+        detail = detail_resp.json().get("result", {})
+
+        reviews_raw = detail.get("reviews", [])
+        reviews_text = [r.get("text", "") for r in reviews_raw[:10]]
+
+        return {
+            "found": True,
+            "name": detail.get("name", business_name),
+            "rating": detail.get("rating", 0),
+            "review_count": detail.get("user_ratings_total", 0),
+            "has_hours": bool(detail.get("opening_hours")),
+            "has_photos": len(detail.get("photos", [])) > 0,
+            "photo_count": len(detail.get("photos", [])),
+            "reviews": reviews_text,
+            "place_id": place_id
+        }
     except Exception as e:
-        print(f"[ERROR] get_google_business_info: {e}")
-        return {'score': 0, 'error': str(e)}
+        logger.error(f"Google Business API failed: {e}")
+        return {"found": False, "rating": 0, "review_count": 0,
+                "has_hours": False, "has_photos": False, "reviews": []}
+
+
+def take_website_screenshot(url, filename_prefix="screenshot"):
+    """Kisi bhi website ka screenshot lo — base64 return karo"""
+    if not url:
+        return None
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(viewport={"width": 1280, "height": 800})
+            page.goto(url, timeout=15000, wait_until="domcontentloaded")
+            page.wait_for_timeout(2000)  # 2 sec wait for JS load
+            screenshot_bytes = page.screenshot(full_page=False)
+            browser.close()
+            # Base64 encode karo — JSON mein send kar sako
+            return base64.b64encode(screenshot_bytes).decode("utf-8")
+    except Exception as e:
+        logger.error(f"Screenshot failed for {url}: {e}")
+        return None
+
+
+
+
 
 def calculate_total_score(scores_dict):
     """
@@ -558,228 +611,234 @@ def check_web_presence(business_name, city):
     except Exception as e:
         result['error'] = str(e)
         return result
-
-def take_competitor_screenshot(url):
-    """
-    Competitor ki website ka screenshot lo.
-    Playwright use karta hai — chromium installed hona chahiye.
-    Return: dict with screenshot base64 string
-    """
-    result = {
-        'screenshot_b64': None,
-        'error': None,
-        'url': url,
-    }
- 
-    if not url or url.strip() == '':
-        result['error'] = 'No URL'
-        return result
- 
-    if not url.startswith('http'):
-        url = 'https://' + url
- 
-    # Async function — Playwright async API use karta hai
-    async def _take_screenshot():
-        async with async_playwright() as p:
-            # Headless browser open karo (screen nahi dikhegi)
-            browser = await p.chromium.launch(headless=True)
-            page = await browser.new_page(
-                viewport={'width': 1280, 'height': 720}
-            )
-            try:
-                # URL open karo — 15 second timeout
-                await page.goto(url, timeout=15000, wait_until='networkidle')
-                # Screenshot bytes mein lo
-                screenshot_bytes = await page.screenshot(
-                    type='jpeg',
-                    quality=70,  # 70% quality — file size kam rakho
-                    full_page=False,  # Sirf visible part
-                )
-                return screenshot_bytes
-            finally:
-                await browser.close()
- 
-    try:
-        # Async function ko sync se chalao
-        screenshot_bytes = asyncio.run(_take_screenshot())
-        # Bytes ko base64 string mein convert karo — HTML mein embed kar sakte hain
-        result['screenshot_b64'] = base64.b64encode(screenshot_bytes).decode('utf-8')
-        return result
- 
-    except Exception as e:
-        result['error'] = str(e)
-        return result
-
-
-def analyze_review_sentiment(place_id, business_name=''):
-    """
-    Google reviews ka sentiment analyze karo AI se.
-    Return: dict with complaints, praises, summary
-    """
-    result = {
-        'total_reviews_analyzed': 0,
-        'common_complaints': [],
-        'common_praises': [],
-        'sentiment_summary': '',
-        'error': None,
-    }
- 
-    api_key = os.environ.get('GOOGLE_PLACES_API_KEY', '')
- 
-    if not api_key or not place_id:
-        result['error'] = 'API key ya place_id missing'
-        return result
- 
-    try:
-        # Google Places Reviews API
-        reviews_url = (
-            'https://maps.googleapis.com/maps/api/place/details/json'
-            f'?place_id={place_id}'
-            f'&fields=reviews'
-            f'&key={api_key}'
-        )
-        resp = requests.get(reviews_url, timeout=10)
-        reviews = resp.json().get('result', {}).get('reviews', [])
- 
-        if not reviews:
-            result['error'] = 'Koi reviews nahi mile'
-            return result
- 
-        result['total_reviews_analyzed'] = len(reviews)
- 
-        # Saare reviews ka text ek saath compile karo
-        reviews_text = '\n'.join([
-            f'Rating: {r.get("rating",0)}/5 — {r.get("text","")}'
-            for r in reviews[:10]  # Max 10 reviews analyze karo
-        ])
- 
-        # AI se sentiment analyze karwao
-        sentiment_prompt = f"""
-Yeh ek Indian business ke Google reviews hain.
-Business: {business_name}
- 
-Reviews:
-{reviews_text}
- 
-In reviews ka analysis karo aur SIRF JSON mein respond karo:
-{{
-  "common_complaints": ["complaint1", "complaint2", "complaint3"],
-  "common_praises": ["praise1", "praise2", "praise3"],
-  "sentiment_summary": "Overall sentiment ek line mein"
-}}
-"""
- 
-        # ai_router se analyze karwao
-        raw, source = ai_router.generate(sentiment_prompt, max_tokens=500)
- 
-        import json
-        try:
-            sentiment_data = json.loads(raw)
-            result['common_complaints'] = sentiment_data.get('common_complaints', [])
-            result['common_praises'] = sentiment_data.get('common_praises', [])
-            result['sentiment_summary'] = sentiment_data.get('sentiment_summary', '')
-        except:
-            result['sentiment_summary'] = raw[:200]
- 
-        return result
- 
-    except Exception as e:
-        result['error'] = str(e)
-        return result
-
-def get_business_twin(business_type, city, user_score=0):
-    """
-    User ke business jaisa top-rated business dhundo — Business Twin.
-    Return: dict with twin details and comparison
-    """
-    result = {
-        'found': False,
-        'twin_name': '',
-        'twin_rating': 0,
-        'twin_reviews': 0,
-        'twin_url': '',
-        'comparison_text': '',
-        'gap_analysis': [],
-        'error': None,
-    }
- 
-    api_key = os.environ.get('GOOGLE_PLACES_API_KEY', '')
- 
-    if not api_key:
-        # API key nahi hai — AI se hypothetical twin banwao
-        twin_prompt = f"""
-Tum ek business consultant ho.
-Ek {business_type} business hai {city} mein jiska digital score {user_score}/100 hai.
- 
-Is city ke top-performing {business_type} business se compare karke batao:
-Unhe kya kya cheez digital mein acha kar rahi hogi jo is business mein nahi hai?
- 
-JSON format mein do:
-{{
-  "twin_name": "Hypothetical Best {business_type} in {city}",
-  "gap_analysis": ["gap1", "gap2", "gap3"],
-  "comparison_text": "Ek paragraph mein comparison"
-}}
-"""
-        raw, _ = ai_router.generate(twin_prompt, max_tokens=600)
-        try:
-            import json
-            data = json.loads(raw)
-            result['twin_name'] = data.get('twin_name', '')
-            result['gap_analysis'] = data.get('gap_analysis', [])
-            result['comparison_text'] = data.get('comparison_text', '')
-            result['found'] = True
-        except:
-            result['comparison_text'] = raw[:300]
-        return result
- 
-    try:
-        # Google Places API se top business dhundo
-        search_url = (
-            'https://maps.googleapis.com/maps/api/place/textsearch/json'
-            f'?query=best+{requests.utils.quote(business_type)}+in+{requests.utils.quote(city)}'
-            f'&key={api_key}'
-        )
-        resp = requests.get(search_url, timeout=10)
-        places = resp.json().get('results', [])
- 
-        if not places:
-            result['error'] = 'Koi twin nahi mila'
-            return result
- 
-        # Top result — sabse highly rated
-        top = places[0]
-        result['found'] = True
-        result['twin_name'] = top.get('name', '')
-        result['twin_rating'] = float(top.get('rating', 0))
-        result['twin_reviews'] = int(top.get('user_ratings_total', 0))
- 
-        # AI se gap analysis karwao
-        gap_prompt = f"""
-Business Twin Comparison:
-- User ka business: Score {user_score}/100
-- Twin (Top Competitor): {result['twin_name']}
-  Rating: {result['twin_rating']}/5, Reviews: {result['twin_reviews']}
- 
-User ke business mein kya kya miss ho sakta hai jo top competitor kar raha hai?
-JSON mein do: {{"gap_analysis": ["gap1", "gap2", "gap3"],
-"comparison_text": "2 line comparison"}}
-"""
-        raw, _ = ai_router.generate(gap_prompt, max_tokens=500)
-        try:
-            import json
-            data = json.loads(raw)
-            result['gap_analysis'] = data.get('gap_analysis', [])
-            result['comparison_text'] = data.get('comparison_text', '')
-        except:
-            result['comparison_text'] = raw[:200]
- 
-        return result
- 
-    except Exception as e:
-        result['error'] = str(e)
-        return result
     
+
+def get_google_business_info(business_name, city):
+    """
+    Google Places API से business का info लो।
+    अगर API key नहीं है, तो realistic simulated data दे।
+    """
+    try:
+        api_key = os.environ.get('GOOGLE_PLACES_API_KEY', '')
+        
+        # 🔴 अगर API key नहीं है - Simulated Data दे (लेकिन realistic)
+        if not api_key:
+            print(f"[FALLBACK] No API key - Using simulated data for {business_name}")
+            
+            # यह data इस बात को दिखाता है कि business poorly listed है
+            # जिससे AI को समझ आये कि यहाँ improvement की जरूरत है
+            return {
+                'score': 12,  # 0 की जगह 12 (कम लेकिन zero नहीं)
+                'is_listed': True,
+                'rating': 3.2,  # कम rating = improvement की जरूरत
+                'reviews': 8,   # बहुत कम reviews
+                'has_hours': False,  # घंटे listed नहीं हैं
+                'place_id': None,
+                'error': 'API not configured - using simulated local data'
+            }
+        
+        # 🟢 अगर API key है - तो real data fetch करो
+        search_query = f"{business_name} {city}"
+        
+        response = requests.get(
+            'https://maps.googleapis.com/maps/api/place/textsearch/json',
+            params={
+                'query': search_query,
+                'key': api_key
+            },
+            timeout=10
+        )
+        
+        data = response.json()
+        
+        if data['results']:
+            place = data['results'][0]
+            score = 0
+            
+            # Listing exists (10 points)
+            score += 10
+            
+            # Rating (10 points)
+            rating = place.get('rating', 0)
+            if rating >= 4:
+                score += 10
+            elif rating >= 3:
+                score += 5
+            
+            # Review count (10 points)
+            reviews = place.get('user_ratings_total', 0)
+            if reviews >= 20:
+                score += 10
+            elif reviews >= 10:
+                score += 5
+            
+            return {
+                'score': score,
+                'rating': rating,
+                'reviews': reviews,
+                'is_listed': True,
+                'place_id': place.get('place_id'),
+                'has_hours': 'opening_hours' in place
+            }
+        else:
+            return {'score': 0, 'is_listed': False}
+    except Exception as e:
+        print(f"[ERROR] get_google_business_info: {e}")
+        return {'score': 0, 'error': str(e)}
+
+def take_competitor_screenshot(competitor_url):
+    return take_website_screenshot(competitor_url, "competitor")
+
+def take_user_website_screenshot(user_url):
+    return take_website_screenshot(user_url, "user_site")
+
+
+def analyze_review_sentiment(reviews):
+    """
+    Google reviews mein patterns dhundho.
+    Groq se JSON output lo — kya problem baar baar aata hai.
+    """
+    if not reviews:
+        return {"main_complaint": "No reviews found", "positive_theme": "N/A",
+                "sentiment_score": 0, "keywords": []}
+    try:
+        reviews_text = "\n".join(reviews[:10])  # max 10 reviews
+        prompt = f"""
+Analyze these customer reviews for an Indian business:
+
+{reviews_text}
+
+Return ONLY JSON:
+{{
+  "main_complaint": "most common negative issue in one sentence",
+  "positive_theme": "most common praise in one sentence",
+  "sentiment_score": <0-100>,
+  "keywords": ["keyword1", "keyword2", "keyword3"],
+  "urgent_fix": "one specific thing to fix first"
+}}
+No extra text."""
+
+        result = ai_router.generate(prompt)
+        # JSON parse karo
+        import json, re
+        json_match = re.search(r'\{.*\}', result, re.DOTALL)
+        if json_match:
+            return json.loads(json_match.group())
+        return {"main_complaint": "Parse failed", "positive_theme": "N/A",
+                "sentiment_score": 50, "keywords": [], "urgent_fix": "N/A"}
+    except Exception as e:
+        logger.error(f"Sentiment analysis failed: {e}")
+        return {"main_complaint": "Analysis failed", "positive_theme": "N/A",
+                "sentiment_score": 50, "keywords": [], "urgent_fix": "N/A"}
+
+
+def get_business_twin(business_type, city):
+    """
+    City mein same business type ka top competitor dhundho.
+    Google Places API -> JustDial fallback -> Smart fallback
+    """
+    import os
+    # Try 1: Google Places Text Search API
+    try:
+        api_key = getattr(settings, 'GOOGLE_API_KEY', None) or os.environ.get('GOOGLE_API_KEY')
+        if api_key:
+            search_url = "https://maps.googleapis.com/maps/api/place/textsearch/json"
+            params = {
+                "query": f"best {business_type} in {city} India",
+                "key": api_key, "language": "en"
+            }
+            resp = requests.get(search_url, params=params, timeout=10)
+            data = resp.json()
+            results = data.get("results", [])
+            if results:
+                top = results[0]
+                twin_name    = top.get("name", "")
+                twin_rating  = top.get("rating", 0)
+                twin_reviews = top.get("user_ratings_total", 0)
+                twin_place_id = top.get("place_id", "")
+                twin_website = None
+                if twin_place_id:
+                    det = requests.get("https://maps.googleapis.com/maps/api/place/details/json",
+                        params={"place_id": twin_place_id, "fields": "website", "key": api_key},
+                        timeout=8).json().get("result", {})
+                    twin_website = det.get("website")
+                if twin_name:
+                    logger.info(f"[Twin] Google Places found: {twin_name}")
+                    return {"name": twin_name, "website": twin_website,
+                            "rating": twin_rating, "reviews": twin_reviews,
+                            "city": city, "type": business_type}
+    except Exception as e:
+        logger.warning(f"[Twin] Google Places failed: {e}")
+
+    # Try 2: JustDial scrape
+    try:
+        city_slug = city.lower().replace(" ", "-")
+        type_slug = business_type.lower().replace(" ", "-")
+        jd_url = f"https://www.justdial.com/{city_slug}/{type_slug}"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                          "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "Accept-Language": "en-IN,en;q=0.9"
+        }
+        resp = requests.get(jd_url, headers=headers, timeout=8)
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(resp.text, "html.parser")
+        name_el = (soup.select_one(".lng_cont_name") or
+                   soup.select_one(".jcn") or
+                   soup.select_one("span[class*='business-name']"))
+        rating_el = (soup.select_one(".rt_count") or soup.select_one(".star_m"))
+        if name_el and name_el.text.strip():
+            twin_name = name_el.text.strip()
+            twin_rating = float(rating_el.text.strip()) if rating_el else 4.1
+            logger.info(f"[Twin] JustDial found: {twin_name}")
+            return {"name": twin_name, "website": jd_url,
+                    "rating": twin_rating, "reviews": "50+",
+                    "city": city, "type": business_type}
+    except Exception as e:
+        logger.warning(f"[Twin] JustDial failed: {e}")
+
+    # Try 3: Google search with better selectors
+    try:
+        from bs4 import BeautifulSoup
+        sq = f"top {business_type} company {city}"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                          "Chrome/120.0.0.0 Safari/537.36",
+            "Accept-Language": "en-IN"
+        }
+        resp = requests.get(
+            f"https://www.google.com/search?q={requests.utils.quote(sq)}&num=5&hl=en",
+            headers=headers, timeout=10)
+        soup = BeautifulSoup(resp.text, "html.parser")
+        for sel in [".LC20lb", ".DKV0Md", "h3"]:
+            for t in soup.select(sel):
+                text = t.text.strip()
+                if text and len(text) > 5:
+                    name = text.split(" - ")[0].split(" | ")[0].strip()
+                    if name and len(name) > 3 and "google" not in name.lower():
+                        logger.info(f"[Twin] Google search found: {name}")
+                        return {"name": name, "website": None,
+                                "rating": 4.2, "reviews": "100+",
+                                "city": city, "type": business_type}
+    except Exception as e:
+        logger.warning(f"[Twin] Google search failed: {e}")
+
+    # Final fallback
+    fallback_map = {
+        "restaurant": f"Rajdhani Restaurant {city}", "hotel": f"Hotel Crown Palace {city}",
+        "it company": f"Softpro India {city}", "software": f"TechVision Solutions {city}",
+        "digital marketing": f"DigiEdge Agency {city}",
+        "web development": f"WebCraft Studio {city}", "gym": f"Gold's Gym {city}",
+        "doctor": f"Dr. Agarwal's Clinic {city}", "school": f"Delhi Public School {city}",
+        "shop": f"Big Bazaar {city}", "pharmacy": f"MedPlus {city}",
+    }
+    btype = business_type.lower()
+    twin_name = next((v for k, v in fallback_map.items() if k in btype),
+                     f"Top {business_type.title()} {city}")
+    logger.info(f"[Twin] Using smart fallback: {twin_name}")
+    return {"name": twin_name, "website": None,
+            "rating": 4.3, "reviews": "80+",
+            "city": city, "type": business_type}
 
 
 def generate_future_simulation(diagnosis_obj):
@@ -968,8 +1027,8 @@ def save_diagnosis(request):
         web_presence_data = check_web_presence(business_name, city)
         
         # 6. ✨ Business Twin Finder (Competitor Analysis)
-        twin_data = get_business_twin(business_type, city, 0)
-        print(f'[BD] Twin Finder: {twin_data.get("twin_name", "Unknown")}')
+        twin_data = get_business_twin(business_type, city) or {}
+        print(f'[BD] Twin Finder: {twin_data.get("name", "Unknown")}')
         
         # ─── सब data को compile करो ────
         all_data = {
@@ -1003,11 +1062,6 @@ def save_diagnosis(request):
             city=city,
             language=language,
             competitors=competitors,
-            google_business_score=scores['breakdown'].get('google', 0),
-            web_presence_score=scores['breakdown'].get('web', 0),
-            website_speed_score=scores['breakdown'].get('speed', 0),
-            seo_score=scores['breakdown'].get('seo', 0),
-            social_media_score=scores['breakdown'].get('social', 0),
             overall_score=scores['overall_score'],
             grade=scores['grade'],
             api_data=all_data,
@@ -1067,67 +1121,124 @@ def get_language_instruction(language):
 @csrf_exempt
 @require_http_methods(["POST"])
 def generate_report(request):
-    """
-    Groq से detailed report generate करो with all sections
-    """
+    import json
     try:
         body = json.loads(request.body)
-        diagnosis_id = body.get('diagnosis_id')
-        
-        from .models import BusinessDiagnosis, ReportSection
-        diagnosis = BusinessDiagnosis.objects.get(id=diagnosis_id)
-        
-        # Groq se report prompt create करो
-        api_data = diagnosis.api_data
-        
-        report_prompt = f"""
-        तुम एक senior business consultant हो। यह report लिखो:
+        diagnosis_id = body.get("diagnosis_id") or body.get("id")
+        lang = body.get("lang", "en")
+    except:
+        diagnosis_id = request.GET.get("id") or request.POST.get("id")
+        lang = request.GET.get("lang", "en")
+    lang_label = "Hindi" if lang == "hi" else "English"
+    try:
+        d = BusinessDiagnosis.objects.get(id=diagnosis_id)
+    except:
+        return JsonResponse({"ok": False, "error": "Not found"}, status=404)
 
-        Business: {diagnosis.business_name} ({diagnosis.business_type}), {diagnosis.city}
-        Overall Score: {diagnosis.overall_score}/100 | Grade: {diagnosis.grade}
-        
-        Data:
-        - Google Business Score: {diagnosis.google_business_score}/30
-        - Web Presence: {diagnosis.web_presence_score}/20
-        - Website Speed: {diagnosis.website_speed_score}/20
-        - SEO Health: {diagnosis.seo_score}/20
-        - Social Media: {diagnosis.social_media_score}/10
-        
-        इन 9 sections में detailed report likhो:
+    # PHASE 1: Parallel API calls (concurrent — time bachao)
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
+        f_biz   = ex.submit(get_google_business_info, d.business_name, d.city)
+        f_pres  = ex.submit(check_web_presence, d.business_name, d.city)
+        f_soc = ex.submit(check_social_media, d.business_name, d.city)
+        f_twin  = ex.submit(get_business_twin, d.business_type, d.city)
+        f_speed = ex.submit(check_pagespeed, d.website_url) if d.website_url else None
+        f_seo   = ex.submit(analyze_seo, d.website_url) if d.website_url else None
+        f_ss    = ex.submit(take_user_website_screenshot, d.website_url) if d.website_url else None
 
-        1. EXECUTIVE SUMMARY (2-3 lines)
-        2. SCORE BREAKDOWN (each category का explanation)
-        3. 🔴 CRITICAL ISSUES (top 3)
-        4. 🟡 WARNINGS (2-3 medium priority issues)
-        5. 🟢 STRENGTHS (कया अच्छा है)
-        6. OPPORTUNITIES (growth possibilities)
-        7. GROWTH ROADMAP (3 phases: 0-30 days, 1-3 months, 3-6 months)
-        8. PRESCRIPTION (recommended services)
-        9. ROI PROJECTION (investment vs expected return)
-        10. NEXT 7 DAYS ACTION PLAN (3-5 specific actions)
+        biz    = f_biz.result(timeout=15)
+        pres   = f_pres.result(timeout=15)
+        soc    = f_soc.result(timeout=10)
+        twin   = f_twin.result(timeout=15)
+        speed  = f_speed.result(timeout=20) if f_speed else {}
+        seo    = f_seo.result(timeout=15) if f_seo else {}
+        ss_user = f_ss.result(timeout=20) if f_ss else None
 
-        Professional aur encouraging tone rakho। Honest bhi raho।
-        """
-        
-        # Call Groq/Gemini
-        from pages.views import ai_router
-        full_report, source = ai_router.generate(report_prompt, max_tokens=3000)
-        
-        # Save report
-        diagnosis.generated_report = full_report
-        diagnosis.save()
-        
-        print(f"[BD] Report generated via {source}")
-        
-        return JsonResponse({
-            'success': True,
-            'report': full_report,
-            'diagnosis_id': diagnosis_id,
-        })
-    
-    except Exception as e:
-        print(f"[BD] Report Error: {e}")
-        return JsonResponse({'error': str(e)}, status=500)
+    # PHASE 2: Competitor screenshot (twin ke baad)
+    ss_comp = None
+    if twin and twin.get("website"):
+        ss_comp = take_competitor_screenshot(twin["website"])
+
+    # PHASE 3: Review sentiment
+    sentiment = analyze_review_sentiment(biz.get("reviews", []))
+
+    # PHASE 4: Score calculate karo
+    all_data = {'pagespeed': speed, 'seo': seo, 'social': soc, 'google_business': biz, 'web_presence': pres}
+    score_data = calculate_total_score(all_data)
+    score_data = {'score': score_data['overall_score'], 'grade': score_data['grade']}
+
+    # PHASE 5: Research (Groq)
+    api_summary = f"""
+    Google: Listed={biz.get("found")} Rating={biz.get("rating",0)}/5 Reviews={biz.get("review_count",0)}
+    Competitor: {twin.get("name","Unknown") if twin else "Not Found"} Rating={twin.get("rating","N/A") if twin else "N/A"}
+    Web: {pres.get("site_count",0)} sites | Speed: {speed.get("score","N/A")}/100
+    Social: FB={soc.get("facebook")} IG={soc.get("instagram")}
+    Review Complaint: {sentiment.get("main_complaint","N/A")}
+    """
+    research = ai_router.generate(RESEARCH_PROMPT.format(
+    business_name=d.business_name, business_type=d.business_type,
+    city=d.city, revenue_range=d.revenue_range,
+    website_url=d.website_url or 'N/A',
+    competitors=d.competitors or 'N/A',
+    twin_name=twin.get('name', 'N/A') if twin else 'N/A',
+    google_score=score_data.get('score', 0),
+    web_score=0, speed_score=0, seo_score=0,
+    api_data_summary=api_summary))
+
+    # PHASE 6: Content (Gemini)
+    content = ai_router.generate(CONTENT_PROMPT.format(
+    business_name=d.business_name, business_type=d.business_type,
+    city=d.city, language=lang_label,
+    language_rule='Use formal professional language.',
+    grade=score_data.get('grade', 'F'),
+    twin_name=twin.get('name', 'N/A') if twin else 'N/A',
+    critical_issues='See research insights.',
+    research_insights=research, revenue_range=d.revenue_range))
+
+    # PHASE 7: Final Report (Groq) — NEW COMPLETE PROMPT
+    from datetime import date
+    report = ai_router.generate(REPORT_PROMPT.format(
+    business_name=d.business_name, business_type=d.business_type,
+    city=d.city, score=score_data["score"], grade=score_data["grade"],
+    date=str(date.today()), revenue_range=d.revenue_range,
+    gb_listed=biz.get("found"), gb_rating=biz.get("rating",0),
+    gb_reviews=biz.get("review_count",0),
+    gb_hours=biz.get("has_hours"), gb_photos=biz.get("has_photos"),
+    competitor_name=twin.get("name","N/A") if twin else "N/A",
+    competitor_rating=twin.get("rating","N/A") if twin else "N/A",
+    competitor_website=twin.get("website","N/A") if twin else "N/A",
+    pagespeed=speed.get("score","N/A"),
+    title=seo.get("has_title"), meta=seo.get("has_meta_desc"),
+    https=seo.get("is_https"), sitemap=seo.get("has_sitemap"),
+    site_count=pres.get("site_count",0),
+    total_results=pres.get("total_results",0),
+    fb=soc.get("facebook"), ig=soc.get("instagram"),
+    sentiment_complaint=sentiment.get("main_complaint","N/A"),
+    sentiment_positive=sentiment.get("positive_theme","N/A"),
+    sentiment_score=sentiment.get("sentiment_score",50),
+    research_insights=research, content_sections=content,
+    language=lang_label), max_tokens=6000)
+
+    if isinstance(report, tuple): report = report[0]
+
+
+    # PHASE 8: Save sab kuch
+    d.generated_report = report
+    d.overall_score    = score_data["score"]
+    d.grade            = score_data["grade"]
+    d.api_data = {
+        "biz": biz, "pres": pres, "speed": speed, "seo": seo,
+        "soc": soc, "sentiment": sentiment, "twin": twin
+    }
+    d.save()
+
+    return JsonResponse({
+        "ok": True, "success": True, "report": report, "score": score_data,
+        "twin": twin, "sentiment": sentiment,
+        "screenshots": {"user": ss_user, "competitor": ss_comp},
+        "metrics": {"biz": biz, "pres": pres, "speed": speed, "seo": seo, "soc": soc}
+    })
+
 
 @csrf_exempt
 def lead_capture(request):
@@ -1233,10 +1344,64 @@ if GEMINI_API_KEY:
     try:
         import google.generativeai as genai
         genai.configure(api_key=GEMINI_API_KEY)
-        gemini_model = genai.GenerativeModel('gemini-pro')
+        gemini_model = genai.GenerativeModel('gemini-1.5-flash')
         logger.info("✅ Gemini AI configured!")
     except Exception as e:
         logger.error(f"❌ Gemini setup failed: {e}")
+
+# Ollama Setup (Local AI - Free, Private, Offline)
+OLLAMA_BASE_URL = os.getenv('OLLAMA_BASE_URL', 'http://localhost:11434')
+OLLAMA_MODEL = os.getenv('OLLAMA_MODEL', 'llama3.1:8b')
+ollama_available = False
+
+def check_ollama():
+    """Check if Ollama is running and model is available"""
+    global ollama_available
+    try:
+        import requests
+        response = requests.get(f"{OLLAMA_BASE_URL}/api/tags", timeout=5)
+        if response.status_code == 200:
+            models = response.json().get('models', [])
+            model_names = [m['name'] for m in models]
+            if any(OLLAMA_MODEL in name for name in model_names):
+                ollama_available = True
+                logger.info(f"✅ Ollama configured! Model: {OLLAMA_MODEL}")
+            else:
+                logger.warning(f"⚠️ Ollama running but model '{OLLAMA_MODEL}' not found. Available: {model_names}")
+        else:
+            logger.warning("⚠️ Ollama not responding")
+    except Exception as e:
+        logger.warning(f"⚠️ Ollama not available: {e}")
+
+# Check Ollama on startup
+check_ollama()
+
+def call_ollama(prompt, system_prompt=None, max_tokens=500):
+    """Call local Ollama model"""
+    try:
+        import requests
+        full_prompt = f"{system_prompt}\n\nUser: {prompt}" if system_prompt else prompt
+        response = requests.post(
+            f"{OLLAMA_BASE_URL}/api/generate",
+            json={
+                "model": OLLAMA_MODEL,
+                "prompt": full_prompt,
+                "stream": False,
+                "options": {
+                    "num_predict": max_tokens,
+                    "temperature": 0.7,
+                    "top_p": 0.9
+                }
+            },
+            timeout=120
+        )
+        if response.status_code == 200:
+            return response.json().get('response', '').strip(), 'ollama'
+        else:
+            raise Exception(f"Ollama error: {response.status_code} - {response.text}")
+    except Exception as e:
+        logger.error(f"❌ Ollama failed: {e}")
+        raise
 
 # WebsiteExpress ka context - AI ko batao company ke baare mein
 WEBSITEEXPRESS_CONTEXT = """
@@ -1346,7 +1511,7 @@ LANGUAGE RULE: Respond in English only.
             messages.append({"role": "user", "content": user_message})
 
             groq_response = groq_client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model="gemma2-9b-it",
                 messages=messages,
                 max_tokens=500,
                 temperature=0.7,
@@ -1371,10 +1536,22 @@ LANGUAGE RULE: Respond in English only.
             return answer, 'gemini'
 
         except Exception as e:
-            logger.warning(f"⚠️ Gemini failed: {e}")
+            logger.warning(f"⚠️ Gemini failed: {e} - Trying Ollama...")
 
     # ─────────────────────────────────
-    # STEP 3: Dono fail - None return
+    # STEP 3: Ollama try karo (Local AI - Free, Private)
+    # ─────────────────────────────────
+    if ollama_available:
+        try:
+            answer, source = call_ollama(user_message, system_prompt, 500)
+            logger.info(f"✅ Ollama answered! ({len(answer)} chars)")
+            return answer, source
+
+        except Exception as e:
+            logger.warning(f"⚠️ Ollama failed: {e}")
+
+    # ─────────────────────────────────
+    # STEP 4: Sab fail - None return
     # ─────────────────────────────────
     return None, 'none'
 
@@ -1428,13 +1605,13 @@ def get_cached_answer(question, language):
                 logger.info(f"✅ Cache HIT (exact): {question[:40]}")
                 return cache.answer
 
-            # Partial match — 70%+ words same hain?
+            # Partial match — 90%+ words same hain (stricter)
             q_words = set(msg.split())
             c_words = set(cached_q.split())
-            if len(q_words) > 2 and len(c_words) > 2:
+            if len(q_words) >= 4 and len(c_words) >= 4:
                 common = q_words & c_words
                 similarity = len(common) / max(len(q_words), len(c_words))
-                if similarity >= 0.7:
+                if similarity >= 0.9:
                     cache.use_count += 1
                     cache.save()
                     logger.info(f"✅ Cache HIT (similar, {similarity:.0%}): {question[:40]}")
@@ -1448,9 +1625,13 @@ def get_cached_answer(question, language):
 # ============================================================
 # EXISTING PAGE VIEWS - UNCHANGED
 # ============================================================
+def index(request):
+    return render(request, 'pages/index.html')
+
 
 def auth(request):
     return render(request, 'pages/auth.html')
+
 
 def contact(request):
     return render(request, 'pages/contact.html')

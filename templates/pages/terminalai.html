@@ -1284,7 +1284,7 @@
         // ===== CHECK TERMINAL HEALTH ON LOAD =====
         async function checkTerminalHealth() {
             try {
-                const response = await fetch('/api/terminal-health', {
+                const response = await fetch('/api/terminal-health/', {
                     method: 'GET',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1743,7 +1743,7 @@ WebsiteExpress specializes in complete digital solutions for your business.
             try {
                 console.log('🔤 Sending to API:', input.substring(0, 50) + '...');
 
-                const response = await fetch('/api/ai-reply/', {
+                const response = await fetch('/api/ai/chat/', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1752,7 +1752,8 @@ WebsiteExpress specializes in complete digital solutions for your business.
                     body: JSON.stringify({
                         message: input,
                         session_id: sessionId,
-                        language: currentLanguage
+                        language: currentLanguage,
+                        use_tools: true
                     })
                 });
 

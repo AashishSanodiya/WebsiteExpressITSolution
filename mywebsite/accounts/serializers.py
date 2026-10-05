@@ -4,10 +4,15 @@ from .models import CustomUser
 
 class UserSerializer(serializers.ModelSerializer):
     """User data return करने के लिए"""
+    full_name = serializers.SerializerMethodField()
+    
     class Meta:
         model = CustomUser
-        fields = ('id', 'email', 'first_name', 'last_name', 'phone', 'username')
+        fields = ('id', 'email', 'first_name', 'last_name', 'full_name', 'phone', 'username')
         read_only_fields = ('id',)
+    
+    def get_full_name(self, obj):
+        return f"{obj.first_name} {obj.last_name}".strip()
 
 
 class LoginSerializer(serializers.Serializer):

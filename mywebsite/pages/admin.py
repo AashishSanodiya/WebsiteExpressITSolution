@@ -83,7 +83,8 @@ class BusinessLeadAdmin(admin.ModelAdmin):
     list_display = ['name', 'phone', 'diagnosis', 'action_taken', 'created_at']
     list_filter = ['action_taken', 'created_at', 'notified_owner']
     search_fields = ['name', 'phone', 'email', 'diagnosis__business_name']
-    readonly_fields = ['created_at', 'last_activity']
+    readonly_fields = ['created_at']   # 'last_activity' nahi hai model mein
+    ordering = ['-created_at']
     
     fieldsets = (
         ('Contact Info', {
@@ -106,11 +107,11 @@ class BusinessLeadAdmin(admin.ModelAdmin):
 
 @admin.register(MonthlyReport)
 class MonthlyReportAdmin(admin.ModelAdmin):
-    # FIXED: 'score' → 'current_score', 'prev_score' → 'previous_score', 'created_at' → 'generated_at'
-    list_display = ['lead', 'month', 'year', 'current_score', 'previous_score', 'is_sent', 'generated_at']
-    list_filter = ['is_sent', 'month', 'year']
+    list_display = ['lead', 'month', 'score', 'prev_score', 'is_sent', 'created_at']
+    list_filter = ['is_sent', 'month']
     search_fields = ['lead__name', 'lead__phone']
-    readonly_fields = ['generated_at', 'sent_at']
+    readonly_fields = ['created_at']   # 'generated_at', 'sent_at' nahi hain
+    ordering = ['-created_at']
     
     fieldsets = (
         ('Report Period', {
@@ -127,8 +128,7 @@ class MonthlyReportAdmin(admin.ModelAdmin):
         }),
     )
     
-    # FIXED: ordering अब correct fields use कर रहा है
-    ordering = ['-year', '-month']
+
 
 
 # ═══════════════════════════════════════════════════════════
@@ -165,12 +165,11 @@ class CompetitorAnalysisAdmin(admin.ModelAdmin):
 
 @admin.register(OwnerNotification)
 class OwnerNotificationAdmin(admin.ModelAdmin):
-    list_display = ['lead', 'notification_type', 'email_sent', 'whatsapp_sent', 'created_at']
-    list_filter = ['notification_type', 'email_sent', 'whatsapp_sent', 'created_at']
+    list_display = ['lead', 'email_sent', 'sent_at']
+    list_filter = ['email_sent']
     search_fields = ['lead__name', 'message']
-    readonly_fields = ['created_at', 'sent_at', 'opened_at']
-    
-    ordering = ['-created_at']
+    readonly_fields = ['sent_at']
+    ordering = ['-sent_at']
 
 # ═══════════════════════════════════════════════════════════
 # API CALL LOG ADMIN

@@ -2,6 +2,14 @@
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
+import logging
+
+# Suppress verbose DEBUG logs from external libraries BEFORE they're imported
+logging.basicConfig(level=logging.INFO)
+for logger_name in ['httpx', 'httpcore', 'huggingface_hub', 'sentence_transformers', 
+                    'chromadb', 'urllib3', 'urllib3.connectionpool', 'httpcore.http11',
+                    'httpcore.connection', 'openai', 'groq', 'google_genai']:
+    logging.getLogger(logger_name).setLevel(logging.WARNING)
 
 
 def main():

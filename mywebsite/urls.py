@@ -10,6 +10,7 @@ urlpatterns = [
     path('', include('pages.urls')),
     path('', include('portfolios.urls')),  # ← PORTFOLIOS APP KA URL
     path('api/', include('contact.urls')),
+    path('api/ai/', include('ai_core.urls')),  # ← AI CORE API ENDPOINTS
 ]
 
 # Serve media files in development

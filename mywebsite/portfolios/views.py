@@ -12,7 +12,12 @@ import logging
 logger = logging.getLogger(__name__)
 
 # ===== GEMINI API SETUP =====
-GEMINI_API_KEY = "AIzaSyBjDb-TpvAUwlmLtURKSCZp2lRb-U35baE"
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
 
 GEMINI_AVAILABLE = False
 
@@ -20,15 +25,15 @@ if GEMINI_API_KEY and GEMINI_API_KEY.startswith("AIzaSy"):
     try:
         genai.configure(api_key=GEMINI_API_KEY)
         GEMINI_AVAILABLE = True
-        logger.info("✅ [SUCCESS] Gemini API configured!")
-        print("✅ [SUCCESS] Gemini API configured!")
+        logger.info("[SUCCESS] Gemini API configured!")
+        print("[SUCCESS] Gemini API configured!")
     except Exception as e:
-        logger.error(f"❌ [ERROR] Gemini config failed: {e}")
-        print(f"❌ [ERROR] Gemini config failed: {e}")
+        logger.error(f"[ERROR] Gemini config failed: {e}")
+        print(f"[ERROR] Gemini config failed: {e}")
         GEMINI_AVAILABLE = False
 else:
-    logger.warning("⚠️ [WARNING] GEMINI_API_KEY not valid!")
-    print("⚠️ [WARNING] GEMINI_API_KEY not valid!")
+    logger.warning("[WARNING] GEMINI_API_KEY not valid!")
+    print("[WARNING] GEMINI_API_KEY not valid!")
 
 # ===== WEBSITE DATA =====
 WEBSITE_DATA = {
